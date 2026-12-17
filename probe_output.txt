@@ -1,0 +1,77 @@
+[https://itunes.apple.com/us/rss/customerreviews/page=1/id=310633997/so...] status=200 content-type=text/javascript; charset=UTF-8
+entries_on_page: 50 (entry[0] is app metadata)
+actual_reviews: 50
+
+===== APPLE first review =====
+{
+  "author": {
+    "uri": {
+      "label": "https://itunes.apple.com/us/reviews/id1972125918"
+    },
+    "name": {
+      "label": "Full gol"
+    },
+    "label": ""
+  },
+  "updated": {
+    "label": "2026-12-15T11:47:05-07:00"
+  },
+  "im:rating": {
+    "label": "5"
+  },
+  "im:version": {
+    "label": "26.49.74"
+  },
+  "id": {
+    "label": "14917266601"
+  },
+  "title": {
+    "label": "Request to hide the full number: there is no number hiding request for username or PIN."
+  },
+  "content": {
+    "label": "WhatsApp officials, when will your ridiculous updates for me end, and when will the weekly bug-fix updates end? Why are you still not implementing full number hiding on Signal? When I use WhatsApp, I don't want messages and calls from strangers. Scammers don't send messages using the username; they send them using the mobile number. On the username pin section, you have this statement: \"Anyone who knows your mobile number can send you and call you.\" How does this number hiding work? Why don't you block scammers directly? Even the full number hiding feature isn't tested. You test everything except user security in the beta version. You don't test full number hiding. It's been a whole year, what a pity, very unfortunate. I use Signal, and it gives me peace of mind because my number isn't visible. Even people who know my number can't send messages when I'm using it. It's a very good application.",
+    "attributes": {
+      "type": "text"
+    }
+  },
+  "link": {
+    "attributes": {
+      "rel": "related",
+      "href": "https://itunes.apple.com/us/review?id=310633997&type=Purple%20Software"
+    }
+  },
+  "im:voteSum": {
+    "label": "0"
+  },
+  "im:contentType": {
+    "attributes": {
+      "term": "Application",
+      "label": "Application"
+    }
+  },
+  "im:voteCount": {
+    "label": "0"
+  }
+}
+APPLE field keys: ['author', 'content', 'id', 'im:contentType', 'im:rating', 'im:version', 'im:voteCount', 'im:voteSum', 'link', 'title', 'updated']
+returned: 2 has_continuation_token: True
+
+===== GOOGLE_PLAY first review =====
+{
+  "reviewId": "544aa068-6502-47b3-984b-b079d0f747ae",
+  "userName": "Nshuti Abraham",
+  "userImage": "https://play-lh.googleusercontent.com/a-/ALV-UjVVI3teq_PrnGPJDxq9CyC8ZRbrnNap9nd37S8B_8Z2ax_HPm0s",
+  "content": "love it",
+  "score": 5,
+  "thumbsUpCount": 0,
+  "reviewCreatedVersion": "2.26.30.97",
+  "at": "2026-12-15 22:40:18",
+  "replyContent": null,
+  "repliedAt": null,
+  "appVersion": "2.26.30.97"
+}
+GPLAY field keys: ['appVersion', 'at', 'content', 'repliedAt', 'replyContent', 'reviewCreatedVersion', 'reviewId', 'score', 'thumbsUpCount', 'userImage', 'userName']
+types: {'reviewId': 'str', 'userName': 'str', 'userImage': 'str', 'content': 'str', 'score': 'int', 'thumbsUpCount': 'int', 'reviewCreatedVersion': 'str', 'at': 'datetime', 'replyContent': 'NoneType', 'repliedAt': 'NoneType', 'appVersion': 'str'}
+TRUSTPILOT status: 403 html_len: 991
+NO __NEXT_DATA__ — first 500 chars of HTML:
+<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Verifying Connection</title><link rel="stylesheet" href="/interstitial/interstitial.css" /><script src="https://a7d575be72e8.edge.sdk.awswaf.com/a7d575be72e8/b5180ee838be/challenge.js" defer></script></head><body><div class="container"><div id="loading-state"><div class="interstitial-spinner" id="spinner"></div><h1>Verifying your connection...</h1><p class="
