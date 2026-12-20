@@ -1,0 +1,97 @@
+# probe: trusted_shops  run_at: 2026-12-19T19:37:03-06:00
+
+===== robots.txt and platform terms (German) =====
+[robots] https://api.trustedshops.com/rest/public/v2/shops/X/reviews.json -> ALLOWED for '*' agents
+[robots] https://www.trustedshops.de/agb-onlineplattform/ -> ALLOWED for '*' agents
+[GET https://www.trustedshops.de/agb-onlineplattform/] status=200 content-type=text/html; charset=UTF-8
+[terms] https://www.trustedshops.de/agb-onlineplattform/: 1 quote(s) for ['Crawler', 'Scrap', 'Robot', 'Data-Mining', 'auslesen', 'automatisiertes Erfassen']
+   > ...bgegeben werden kann. Die Trusted Shops Bewertungsplattform (auch eTrusted Plattform) ist modular aufgebaut und ermöglicht bestimmten registrierten Nutzern ein automatisiertes Erfassen, Analysieren und Managen transaktionalen sowie nicht-transaktionalen Feedbacks mittels der von Trusted Shops angebotenen Schnittstellen an definierten Touchpoi...
+
+===== Coverage: member shops in the public sitemap (trustedshops.de) =====
+[GET https://www.trustedshops.de/ts_sitemaps/profile.xml] status=200 content-type=text/xml
+member_shop_profiles: 14384
+
+===== Sample 25 random shops =====
+[GET https://api.trustedshops.com/rest/public/v2/shops/X5D545C8346B93B5651CB1F41B78A2555/qualit] status=200 content-type=application/json
+  nordkurier-shop.de                  total=99 last_365d=99 avg=4.73
+[GET https://api.trustedshops.com/rest/public/v2/shops/X2ADF07C4F35A1F6EC1044BEB9D37A966/qualit] status=200 content-type=application/json
+  bilmag.de                           total=60 last_365d=60 avg=4.8
+[GET https://api.trustedshops.com/rest/public/v2/shops/X72936B4A645D10F182DA84305C7DB993/qualit] status=200 content-type=application/json
+  hartmanndirect.com/de-de/shop       total=1224 last_365d=474 avg=4.46
+[GET https://api.trustedshops.com/rest/public/v2/shops/XBE0CCF6A4D548C34B8CA8F785F855BF6/qualit] status=200 content-type=application/json
+  de.nunutrading.com                  total=13 last_365d=13 avg=4.54
+[GET https://api.trustedshops.com/rest/public/v2/shops/X0DBA94A315532180CE6C30BD0E769BF3/qualit] status=200 content-type=application/json
+  verpackungen-kaufen.de              total=172 last_365d=1 avg=5.0
+[GET https://api.trustedshops.com/rest/public/v2/shops/X14CB145B8C796ABAC8516ABF10AEB44A/qualit] status=200 content-type=application/json
+  raleo.de                            total=721 last_365d=426 avg=4.87
+[GET https://api.trustedshops.com/rest/public/v2/shops/XEF727CB157C62C162DBED8A8E02C4623/qualit] status=200 content-type=application/json
+  badgematic.de                       total=2694 last_365d=415 avg=4.93
+[GET https://api.trustedshops.com/rest/public/v2/shops/X9B72BEDF5D2EB3C1633429C12D3D989D/qualit] status=200 content-type=application/json
+  colorbase.de                        total=3618 last_365d=773 avg=4.58
+[GET https://api.trustedshops.com/rest/public/v2/shops/X1A48F547EF17914B7285FB1FE63EE104/qualit] status=200 content-type=application/json
+  gartenstuhl-kissen.de               total=1092 last_365d=123 avg=4.33
+[GET https://api.trustedshops.com/rest/public/v2/shops/X6A27CE076BE1F2A14897FFC2F6AD719D/qualit] status=200 content-type=application/json
+  mappenmeister.de                    total=1 last_365d=0 avg=0.0
+[GET https://api.trustedshops.com/rest/public/v2/shops/XA9425DED5DDAC474870BCF97DB5BE8F9/qualit] status=200 content-type=application/json
+  clou-shop.eu                        total=593 last_365d=110 avg=4.38
+[GET https://api.trustedshops.com/rest/public/v2/shops/X10B062D41B5E6A4F4C5F2CAA955F773A/qualit] status=200 content-type=application/json
+  imt-shop.de                         total=240 last_365d=3 avg=5.0
+[GET https://api.trustedshops.com/rest/public/v2/shops/X937466E760818BE611B2E8EEDF52786B/qualit] status=200 content-type=application/json
+  deporvillage.de                     total=2517 last_365d=2517 avg=4.44
+[GET https://api.trustedshops.com/rest/public/v2/shops/X3CE982615D6F187CF585AE7FCC791BC3/qualit] status=200 content-type=application/json
+  kultkosmetik.de                     total=1132 last_365d=111 avg=4.85
+[GET https://api.trustedshops.com/rest/public/v2/shops/X0A529ED6B5835EAA21D8C8E61684DAB7/qualit] status=200 content-type=application/json
+  louvre-cologne-shop.de              total=713 last_365d=96 avg=4.95
+[GET https://api.trustedshops.com/rest/public/v2/shops/X181C459855C1B8705928697E40655040/qualit] status=200 content-type=application/json
+  stw-balkon.de                       total=0 last_365d=0 avg=0.0
+[GET https://api.trustedshops.com/rest/public/v2/shops/X7DDD34ACDFA518E94EACC6C75820F3F4/qualit] status=200 content-type=application/json
+  porkert-original.de                 total=94 last_365d=37 avg=4.59
+[GET https://api.trustedshops.com/rest/public/v2/shops/X79892A499DC8761645F8F4C69A3D8E31/qualit] status=200 content-type=application/json
+  hydro2go.de                         total=1153 last_365d=94 avg=4.83
+[GET https://api.trustedshops.com/rest/public/v2/shops/X13F0810DDD4ECC4E34F4F0FBC5C41F48/qualit] status=200 content-type=application/json
+  Gluehbirnebillig.de                 total=37174 last_365d=2569 avg=3.93
+[GET https://api.trustedshops.com/rest/public/v2/shops/X441F69614114DE7881717BAF1945A96D/qualit] status=200 content-type=application/json
+  messer-holdorf.de                   total=2762 last_365d=257 avg=4.91
+[GET https://api.trustedshops.com/rest/public/v2/shops/X194EEF5D240BA8E5306C51C973476630/qualit] status=200 content-type=application/json
+  ecoon.de                            total=594 last_365d=24 avg=4.67
+[GET https://api.trustedshops.com/rest/public/v2/shops/X9FCBB84C0540170753736EE234A3B6E1/qualit] status=200 content-type=application/json
+  Drahtexpress.de                     total=2730 last_365d=640 avg=4.84
+[GET https://api.trustedshops.com/rest/public/v2/shops/X7B54B290D816C203AD74B46C85959B49/qualit] status=200 content-type=application/json
+  reuter.de - Bad, Leuchten, Wohnen   total=75316 last_365d=12129 avg=4.59
+[GET https://api.trustedshops.com/rest/public/v2/shops/X10F0FB715A57714B26E495A8DCA80DDA/qualit] status=200 content-type=application/json
+  abraxas-online.de                   total=605 last_365d=97 avg=4.8
+[GET https://api.trustedshops.com/rest/public/v2/shops/XF1128400E69FCD4408ACCCB511434B3E/qualit] status=200 content-type=application/json
+  aromahopping.de                     total=51 last_365d=15 avg=4.93
+with_reviews=24/25 median_total=713 max=75316
+
+===== Reviews for reuter.de - Bad, Leuchten, Wohnen (total=75316, last 365 days=12129) =====
+[GET https://api.trustedshops.com/rest/public/v2/shops/X7B54B290D816C203AD74B46C85959B49/review] status=200 content-type=application/json
+asked {'page': 0, 'size': 10} -> server used [{'name': 'page', 'value': '0'}, {'name': 'size', 'value': '10'}, {'name': 'startDate', 'value': '2025-12-20'}, {'name': 'endDate', 'value': '2026-12-19'}] got=10
+[GET https://api.trustedshops.com/rest/public/v2/shops/X7B54B290D816C203AD74B46C85959B49/review] status=200 content-type=application/json
+asked {'page': 5, 'size': 100} -> server used [{'name': 'page', 'value': '0'}, {'name': 'size', 'value': '10'}, {'name': 'startDate', 'value': '2025-12-20'}, {'name': 'endDate', 'value': '2026-12-19'}] got=10
+[GET https://api.trustedshops.com/rest/public/v2/shops/X7B54B290D816C203AD74B46C85959B49/review] status=200 content-type=application/json
+asked {'startDate': '2023-01-01', 'endDate': '2023-12-31'} -> server used [{'name': 'page', 'value': '0'}, {'name': 'size', 'value': '10'}, {'name': 'startDate', 'value': '2025-12-20'}, {'name': 'endDate', 'value': '2026-12-19'}] got=10
+same first review every time (parameters ignored): True
+with_comment_text=4 of 10
+
+===== Reviews for Gluehbirnebillig.de (total=37174, last 365 days=2569) =====
+[GET https://api.trustedshops.com/rest/public/v2/shops/X13F0810DDD4ECC4E34F4F0FBC5C41F48/review] status=200 content-type=application/json
+asked {'page': 0, 'size': 10} -> server used [{'name': 'page', 'value': '0'}, {'name': 'size', 'value': '10'}, {'name': 'startDate', 'value': '2025-12-20'}, {'name': 'endDate', 'value': '2026-12-19'}] got=10
+[GET https://api.trustedshops.com/rest/public/v2/shops/X13F0810DDD4ECC4E34F4F0FBC5C41F48/review] status=200 content-type=application/json
+asked {'page': 5, 'size': 100} -> server used [{'name': 'page', 'value': '0'}, {'name': 'size', 'value': '10'}, {'name': 'startDate', 'value': '2025-12-20'}, {'name': 'endDate', 'value': '2026-12-19'}] got=10
+[GET https://api.trustedshops.com/rest/public/v2/shops/X13F0810DDD4ECC4E34F4F0FBC5C41F48/review] status=200 content-type=application/json
+asked {'startDate': '2023-01-01', 'endDate': '2023-12-31'} -> server used [{'name': 'page', 'value': '0'}, {'name': 'size', 'value': '10'}, {'name': 'startDate', 'value': '2025-12-20'}, {'name': 'endDate', 'value': '2026-12-19'}] got=10
+same first review every time (parameters ignored): True
+with_comment_text=7 of 10
+
+===== Sample review with text (trimmed) =====
+{
+  "date": "2026-12-20T00:48:28+01:00",
+  "overall": "5.00",
+  "comment": "Unkomplizierte Abwicklung des Auftrages und schnelle Lieferung. Alles war in Ordnung.",
+  "criteria": {
+    "DELIVERY": "5",
+    "GOODS": "5",
+    "SERVICE": "5"
+  }
+}

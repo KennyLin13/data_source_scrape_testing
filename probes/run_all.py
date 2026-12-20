@@ -4,13 +4,13 @@ Usage (from repo root):  python -m probes.run_all [source ...]"""
 import contextlib, datetime, io, sys, time
 from pathlib import Path
 
-from probes import (apple_appstore, google_play, steam, cfpb, bestbuy, feefo, reviews_io,
+from probes import (okendo, trusted_shops, apple_appstore, google_play, steam, cfpb, bestbuy, feefo, reviews_io,
                     nhtsa, openfda, inside_airbnb, bluesky, datasets, restricted_sites)
 from probes.common import run, PAUSE
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 
-PROBES = {m.NAME: m.main for m in (feefo, reviews_io, nhtsa, openfda, inside_airbnb, bluesky,
+PROBES = {m.NAME: m.main for m in (feefo, okendo, trusted_shops, reviews_io, nhtsa, openfda, inside_airbnb, bluesky,
                                    apple_appstore, google_play, steam, cfpb, bestbuy, datasets)}
 PROBES.update(restricted_sites.PROBES)
 

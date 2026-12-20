@@ -1,0 +1,100 @@
+# probe: okendo  run_at: 2026-12-19T19:36:29-06:00
+
+===== Terms and docs =====
+[robots] https://okendo.io/legal-end-users/ -> ALLOWED for '*' agents
+[GET https://okendo.io/legal-end-users/] status=200 content-type=text/html; charset=UTF-8
+[terms] https://okendo.io/legal-end-users/: 1 quote(s) for ['currently available, published interfaces']
+   > ...wise attempt to breach or circumvent any security or authentication measures; access or search or attempt to access or search the Services by any means (automated or otherwise) other than through our currently available, published interfaces that are provided by Okendo (and only pursuant to those terms and conditions); scrape the Services, and particularly scrape Content (as defined below) from the Services, without the express prior wri...
+[robots] https://docs.okendo.io/robots.txt -> status 404
+[GET https://docs.okendo.io/on-site/storefront-rest-api] status=404 content-type=text/html
+[terms] could not read https://docs.okendo.io/on-site/storefront-rest-api
+[robots] https://api.okendo.io/robots.txt -> status 403
+
+===== Discovery: find a store ID from a brand homepage =====
+[robots] https://www.rhodeskin.com/ -> ALLOWED for '*' agents
+[GET https://www.rhodeskin.com/] status=200 content-type=text/html; charset=utf-8
+[GET https://api.okendo.io/v1/stores/8da6df3c-158d-4380-a3f0-27db973b0355/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/00ccb555-356b-4a1c-8d2d-2b6e3880f22b/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/e0598d9e-2569-48dc-8744-cc39eb4bf102/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/f06e6c50-85a8-45c8-87d0-21a2b65856fe/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/7b44aa65-e072-42a4-8594-17bbfd843785/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/483d496b-3f1a-4609-aea7-8eee3b6b7a2a/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/a26ae9b9-933b-40bf-bbc6-bf1220bbc4dc/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/06fa8282-42ff-403e-b67c-1936776aed11/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/4f178def-3156-47ae-b7c0-225e0080f56b/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/2632fe16-c075-4321-a88b-50b567f42507/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/019be67b-1a2f-7589-97a3-72f1751f443e/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/bb689e69-ea70-4661-8fb7-ad24a2e23c29/review_aggregate] status=404 content-type=application/json
+[GET https://api.okendo.io/v1/stores/c1425370-2bd7-4f51-9691-b5e1139324d4/review_aggregate] status=200 content-type=application/json
+rhodeskin.com -> c1425370-2bd7-4f51-9691-b5e1139324d4
+
+===== Review counts per brand (review_aggregate, no key) =====
+[GET https://api.okendo.io/v1/stores/2d5f0f02-fdee-4a3d-8b6c-e3922b07c7c9/review_aggregate] status=200 content-type=application/json
+  Skims (apparel)                reviews=325328
+[GET https://api.okendo.io/v1/stores/c1425370-2bd7-4f51-9691-b5e1139324d4/review_aggregate] status=200 content-type=application/json
+  Rhode (skincare)               reviews=105901
+[GET https://api.okendo.io/v1/stores/f5a962cb-2c86-4987-972a-037d29deb2eb/review_aggregate] status=200 content-type=application/json
+  Purdy & Figg (home cleaning)   reviews=75235
+[GET https://api.okendo.io/v1/stores/de9e3aaf-f3d4-4008-b02a-fbc4b56856d5/review_aggregate] status=200 content-type=application/json
+  Manly Bands (jewelry)          reviews=29117
+[GET https://api.okendo.io/v1/stores/2436f702-5490-40a5-b724-024af7e5953c/review_aggregate] status=200 content-type=application/json
+  Osea (skincare)                reviews=28969
+[GET https://api.okendo.io/v1/stores/7e01b438-4182-41a3-b642-09a4aadb8a07/review_aggregate] status=200 content-type=application/json
+  Tula (skincare)                reviews=50804
+
+===== Pagination depth (Rhode): 5 pages x 100 via nextUrl =====
+[GET https://api.okendo.io/v1/stores/c1425370-2bd7-4f51-9691-b5e1139324d4/reviews?limit=100&ord] status=200 content-type=application/json
+page=1 got=100 oldest=2026-12-17T19:11:06.048Z
+[GET https://api.okendo.io/v1/stores/c1425370-2bd7-4f51-9691-b5e1139324d4/reviews?limit=100&ord] status=200 content-type=application/json
+page=2 got=100 oldest=2026-12-16T17:56:29.975Z
+[GET https://api.okendo.io/v1/stores/c1425370-2bd7-4f51-9691-b5e1139324d4/reviews?lastEvaluated] status=200 content-type=application/json
+page=3 got=100 oldest=2026-12-16T04:46:10.319Z
+[GET https://api.okendo.io/v1/stores/c1425370-2bd7-4f51-9691-b5e1139324d4/reviews?lastEvaluated] status=200 content-type=application/json
+page=4 got=100 oldest=2026-12-15T23:37:24.220Z
+[GET https://api.okendo.io/v1/stores/c1425370-2bd7-4f51-9691-b5e1139324d4/reviews?lastEvaluated] status=200 content-type=application/json
+page=5 got=100 oldest=2026-12-14T17:33:20.125Z
+unique=500 with_text=500
+
+===== History: oldest reviews (orderBy=date asc) =====
+[GET https://api.okendo.io/v1/stores/c1425370-2bd7-4f51-9691-b5e1139324d4/reviews] status=200 content-type=application/json
+oldest: ['2022-06-29T19:22:31.330Z', '2022-06-29T19:22:33.834Z', '2022-06-29T19:23:39.769Z']
+
+===== Sample review (trimmed) =====
+{
+  "rating": 5,
+  "title": "Obsessed",
+  "body": "Need this as permanent!! Love the scent and taste.",
+  "dateCreated": "2026-12-15T23:30:50.666Z",
+  "productId": "shopify-9646534721774",
+  "productName": "peptide present passionfruit jelly",
+  "isRecommended": true,
+  "isIncentivized": false,
+  "helpfulCount": 0,
+  "languageCode": "en",
+  "reviewer": {
+    "attributes": [
+      {
+        "title": "Age Range",
+        "type": "single-value",
+        "value": "35 - 44"
+      },
+      {
+        "title": "Biggest Skin Concern",
+        "type": "multi-value",
+        "value": [
+          "Acne Scars",
+          "Hyperpigmentation"
+        ]
+      },
+      {
+        "title": "What is your skin type?",
+        "type": "multi-value",
+        "value": [
+          "Combination"
+        ]
+      }
+    ],
+    "displayName": "Elizabeth H.",
+    "isVerified": true
+  }
+}
