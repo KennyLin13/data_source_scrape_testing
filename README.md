@@ -7,13 +7,15 @@ permitted** method. Every claim was tested by a probe on **2026-12-19**.
 
 ## Recommendation
 
-| Role | Source | Why | Details |
-|---|---|---|---|
-| **Primary: products + services** | **Feefo** | Verified-buyer reviews with separate product and service ratings, SKUs, documented keyless API, 3,760 merchants across retail, travel, insurance, finance, property. UK-centric. | [feefo](docs/data_retrieved.md#feefo) |
-| **Primary: consumer products** | **Okendo** | Published keyless API behind thousands of Shopify brands; deep history (back to 2022), 100% review text, product IDs, verified-buyer flag. Skims alone: 325k reviews. US DTC brands, products only. | [okendo](docs/data_retrieved.md#okendo) |
-| Services complement | Inside Airbnb | 124 cities, quarterly, CC BY 4.0, real hospitality reviews. No star ratings. | [inside_airbnb](docs/data_retrieved.md#inside-airbnb) |
-| Product-complaint complement | NHTSA | Public US data, updated daily, owner narratives per vehicle model. | [nhtsa](docs/data_retrieved.md#nhtsa-vehicle-complaints) |
-| Development only | Amazon Reviews 2023, Google Local 2021 | Large and rich, but research-only / no licence. | [datasets](docs/datasets.md) |
+| Role | Source | Why | New data | Details |
+|---|---|---|---|---|
+| **Primary: products + services** | **Feefo** | Verified-buyer reviews with separate product and service ratings, SKUs, documented keyless API, 3,760 merchants across retail, travel, insurance, finance, property. UK-centric. | **Continuous**: newest reviews 1–5 days old; older reviews stay available | [feefo](docs/data_retrieved.md#feefo) |
+| **Primary: consumer products** | **Okendo** | Published keyless API behind thousands of Shopify brands; deep history (back to 2022), 100% review text, product IDs, verified-buyer flag. Skims alone: 325k reviews. US DTC brands, products only. | **Continuous**: newest review same day; ~150/day for one brand (Rhode); older reviews stay available | [okendo](docs/data_retrieved.md#okendo) |
+| Services complement | Inside Airbnb | 124 cities, CC BY 4.0, real hospitality reviews. No star ratings. | **Quarterly** snapshots (latest Sep–Nov 2026); full review history in each | [inside_airbnb](docs/data_retrieved.md#inside-airbnb) |
+| Product-complaint complement | NHTSA | Public US data, owner narratives per vehicle model. | **Daily**: bulk file updated 2026-12-19; newest complaint filed 2 days earlier | [nhtsa](docs/data_retrieved.md#nhtsa-vehicle-complaints) |
+| Development only | Amazon Reviews 2023, Google Local 2021 | Large and rich, but research-only / no licence. | None (fixed snapshots) | [datasets](docs/datasets.md) |
+
+*New-data column is based on the newest timestamps and recent review rates seen in a single run on 2026-12-19; a second run a few days later would confirm the rate directly.*
 
 **Before scaling:** get written OK from Feefo (and ideally Okendo) for commercial / ML use.
 
