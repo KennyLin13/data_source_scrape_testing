@@ -1,4 +1,4 @@
-# probe: cfpb  run_at: 2026-12-19T18:27:26-06:00
+# probe: cfpb  run_at: 2026-12-19T19:02:12-06:00
 
 ===== Most recent complaints =====
 [GET https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/] status=200 content-type=application/json

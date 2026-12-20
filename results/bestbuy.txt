@@ -1,4 +1,13 @@
-# probe: bestbuy  run_at: 2026-12-19T18:27:54-06:00
+# probe: bestbuy  run_at: 2026-12-19T19:02:20-06:00
+
+===== Official docs: is a Reviews API documented? =====
+[robots] https://bestbuyapis.github.io/robots.txt -> status 404
+[GET https://bestbuyapis.github.io/api-documentation/] status=200 content-type=text/html; charset=utf-8
+[terms] https://bestbuyapis.github.io/api-documentation/: 0 quote(s) for ['v1/reviews', 'Reviews API']
+[robots] https://bestbuyapis.github.io/robots.txt -> status 404
+[GET https://bestbuyapis.github.io/api-documentation/] status=200 content-type=text/html; charset=utf-8
+[terms] https://bestbuyapis.github.io/api-documentation/: 1 quote(s) for ['customerReviewAverage']
+   > ...r characters, the wildcard can only represent string data. For example, to find Canon products with customer reviews of 4.x, you cannot use (manufacturer=canon&customerReviewAverage=4.*) as the search string. You would have to use a search string like this: (manufacturer=canon&customerReviewAverage>4&customerReviewAverage . Filtered produc...
 
 ===== Reviews endpoint without a key =====
 [GET https://api.bestbuy.com/v1/reviews(sku=6418599)] status=403 content-type=application/json

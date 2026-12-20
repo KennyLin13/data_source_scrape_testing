@@ -1,28 +1,36 @@
-# probe: google_play  run_at: 2026-12-19T18:26:52-06:00
+# probe: google_play  run_at: 2026-12-19T19:01:30-06:00
+
+===== robots.txt for the endpoints the library calls, and Google Terms =====
+[robots] https://play.google.com/_/PlayStoreUi/data/batchexecute -> DISALLOWED for '*' agents
+[robots] https://play.google.com/store/getreviews -> DISALLOWED for '*' agents
+[robots] https://policies.google.com/robots.txt -> status 404
+[GET https://policies.google.com/terms?hl=en-US] status=200 content-type=text/html; charset=utf-8
+[terms] https://policies.google.com/terms?hl=en-US: 1 quote(s) for ['using automated means to access content']
+   > ...l property or privacy rights reverse engineering our services or underlying technology, such as our machine learning models, to extract trade secrets or other proprietary information, except as allowed by applicable law using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages (for example, robots.txt files that disallow crawling, training, or other activities) using AI-generated content from our servi...
 
 ===== Pagination depth test: 5 pages x 200 for com.whatsapp =====
-page=1 got=200 running_total=200 oldest_so_far=2026-12-18 14:29:37 more=True
-page=2 got=200 running_total=400 oldest_so_far=2026-12-18 12:27:39 more=True
-page=3 got=200 running_total=600 oldest_so_far=2026-12-18 10:58:23 more=True
-page=4 got=200 running_total=800 oldest_so_far=2026-12-18 09:33:40 more=True
-page=5 got=200 running_total=1000 oldest_so_far=2026-12-18 08:20:45 more=True
+page=1 got=200 running_total=200 oldest_so_far=2026-12-18 15:01:33 more=True
+page=2 got=200 running_total=400 oldest_so_far=2026-12-18 12:50:53 more=True
+page=3 got=200 running_total=600 oldest_so_far=2026-12-18 11:18:15 more=True
+page=4 got=200 running_total=800 oldest_so_far=2026-12-18 09:49:09 more=True
+page=5 got=200 running_total=1000 oldest_so_far=2026-12-18 08:32:32 more=True
 
 ===== Other categories (coverage check: bank, airline, retailer) =====
-com.chase.sig.android: got=3 first='good'
+com.chase.sig.android: got=3 first='thank you Chase for your service Merry Christmas Happy New Year'
 com.delta.mobile.android: got=3 first='better service oriented to customers'
-com.walmart.android: got=3 first='great 👍'
+com.walmart.android: got=3 first='Walmart online us the only way to fly.'
 
 ===== Sample review (raw) =====
 {
-  "reviewId": "1c8314e5-1530-4ca4-9da9-ffe8defd9b87",
-  "userName": "Jack Jenkins",
-  "userImage": "https://play-lh.googleusercontent.com/a-/ALV-UjXiOBhGbEM0LHzT2NhnO9RyBF2dev1ZVHHbuxs9hvzkgmbdyj9c",
-  "content": "great 👍",
+  "reviewId": "64a418a0-47d9-49b3-b5eb-0015d9bf1f4c",
+  "userName": "Zachary Carter",
+  "userImage": "https://play-lh.googleusercontent.com/a/ACg8ocKtPytDDOhvQT319bvdEaIqZu2xoQqrDDKgXDp4HQZuH7vS1A=mo",
+  "content": "Walmart online us the only way to fly.",
   "score": 5,
   "thumbsUpCount": 0,
-  "reviewCreatedVersion": "26.42.3",
-  "at": "2026-12-18 18:18:25",
-  "replyContent": "Keeping the happy moments rolling!",
-  "repliedAt": "2026-12-19 02:39:18",
-  "appVersion": "26.42.3"
+  "reviewCreatedVersion": "26.48",
+  "at": "2026-12-18 18:44:52",
+  "replyContent": "Glad to be your go-to for everyday finds!",
+  "repliedAt": "2026-12-19 02:44:32",
+  "appVersion": "26.48"
 }

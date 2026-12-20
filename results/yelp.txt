@@ -1,11 +1,20 @@
-# probe: yelp  run_at: 2026-12-19T18:28:15-06:00
+# probe: yelp  run_at: 2026-12-19T19:03:11-06:00
 
-===== yelp: documented terms (claim, not tested) =====
-Terms forbid scraping. Fusion API returns 3 excerpts (~160 chars) per business; paid plans only after trial.
-
-===== yelp: robots.txt check for a review page =====
+===== yelp: robots.txt for a review page =====
 [robots] https://www.yelp.com/biz/tartine-bakery-san-francisco -> DISALLOWED for '*' agents
-Review page NOT fetched: terms forbid automated access.
+Review page NOT fetched.
+
+===== yelp: terms / docs text =====
+[robots] https://terms.yelp.com/tos/en_us/20200101_en_us/ -> ALLOWED for '*' agents
+[GET https://terms.yelp.com/tos/en_us/20200101_en_us/] status=200 content-type=text/html; charset=UTF-8
+[terms] https://terms.yelp.com/tos/en_us/20200101_en_us/: 1 quote(s) for ['Use any robot, spider']
+   > ...ions of, publicly display, sell, trade, or in any way exploit the Service or Service Content (other than Your Content), except as expressly authorized by Yelp; Use any robot, spider, Service search/retrieval application, or other automated device, process or means to access, retrieve, copy, scrape, or index any portion of the Service or an...
+
+===== yelp: terms / docs text =====
+[robots] https://docs.developer.yelp.com/docs/fusion-faq -> ALLOWED for '*' agents
+[GET https://docs.developer.yelp.com/docs/fusion-faq] status=200 content-type=text/html; charset=utf-8
+[terms] https://docs.developer.yelp.com/docs/fusion-faq: 1 quote(s) for ['Three review excerpts']
+   > ...least one review, photo, or other user-contributed enhancement. How can I get access to full review text? The Yelp Places API does not return full review text. Three review excerpts from individual business of approximately 160 characters each are returned by default from each Reviews API endpoint request. Can I change which reviews are re...
 
 ===== yelp: official API without credentials =====
 [GET https://api.yelp.com/v3/businesses/tartine-bakery-san-francisco/reviews] status=400 content-type=application/json

@@ -1,0 +1,84 @@
+# probe: feefo  run_at: 2026-12-19T18:58:48-06:00
+
+===== Documentation: are unauthenticated GET calls documented? =====
+[robots] https://help.feefo.com/knowledge-base/api-integration -> ALLOWED for '*' agents
+[GET https://help.feefo.com/knowledge-base/api-integration] status=200 content-type=text/html; charset=UTF-8
+[terms] https://help.feefo.com/knowledge-base/api-integration: 2 quote(s) for ['merchant_identifier=']
+   > ...a secure URL that depends on the parameters you include. Here's an example URL structure: https://api.feefo.com/api/20/reviews/summary/all?merchant_identifier=example-retail-merchant&p1=v1&p2=v2&p3=v3 ... By manually changing specific sections of the URL, you can select the version of our API and o...
+   > ...s Reviews API returns review data in JSON format. For example, the following request: https://api.feefo.com/api/version/reviews/summary/all?merchant_identifier=example-retail-merchant The response will include various details such as the merchant identifier, review count, rating information for serv...
+[robots] https://api.feefo.com/api/20/reviews/all -> ALLOWED for '*' agents
+
+===== Summary: cotswold-outdoor (outdoor clothing retailer (products)) =====
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+total_reviews: 14092 avg: 4.6 | service ratings: 8969 | product ratings: 17739
+
+===== Summary: simply-business (business insurance (service)) =====
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+total_reviews: 320 avg: 4.6 | service ratings: 320 | product ratings: 0
+
+===== Product reviews (with SKU) - page 1 and page 50 =====
+[GET https://api.feefo.com/api/20/reviews/product] status=200 content-type=application/json;charset=utf-8
+page=1 got=25 total=15773 product_ratings=25 with_text=18
+[GET https://api.feefo.com/api/20/reviews/product] status=200 content-type=application/json;charset=utf-8
+page=50 got=28 total=15773 product_ratings=28 with_text=24
+
+===== Sample product review (trimmed) =====
+{
+  "product_title": "Wash + Repel Clothing 2-In-1 - 300ml",
+  "sku": "1806374",
+  "rating": 5,
+  "review": "Easy to use product. Revives by putting back water repelling in my gortex jacket as well as cleaning it.",
+  "created_at": "2026-11-25T08:10:26.103Z",
+  "verified": "feefoVerified"
+}
+
+===== Service reviews - insurance merchant =====
+[GET https://api.feefo.com/api/20/reviews/all] status=200 content-type=application/json;charset=utf-8
+- rating=5 date=2026-12-18T12:08:31.600Z text='Fine'
+- rating=5 date=2026-12-11T22:28:39.773Z text='Very good'
+- rating=5 date=2026-12-11T19:34:33.074Z text='Very good customer service, very helpful and dedicated .'
+
+===== Coverage: sample 20 merchants from Feefo's public sitemap =====
+[GET https://www.feefo.com/consumer-sitemap.xml] status=200 content-type=text/xml;charset=utf-8
+merchants_in_sitemap: 3760
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  quickmove-properties: 23
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  bulmers-letting: 3
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  alpine-travel: 29
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  spr-centre: 11
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  esupply: 23
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  diva-pro-styling-germany: 22
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  dcs-beyond-debt-mediators: 68
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  chappell-matthews-estate-agents: 9
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  spc-supplies: 0
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  brightwater-holidays: 284
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  royal-academy-online-shop: 1596
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  sportsbreaks: 1338
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  wipertech-nz: 2041
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  nationwide-vehicle-contracts: 2400
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  bluecrest-wellness: 7012
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  party-village: 0
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  inntravel-ltd: 380
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  ann-summers: 0
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  anglian-electrics: 0
+[GET https://api.feefo.com/api/20/reviews/summary/all] status=200 content-type=application/json;charset=utf-8
+  borderway-finance-limited: 114
+active=20/20 review_counts=[0, 0, 0, 0, 3, 9, 11, 22, 23, 23, 29, 68, 114, 284, 380, 1338, 1596, 2041, 2400, 7012]

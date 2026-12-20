@@ -1,0 +1,15 @@
+# probe: trustpilot  run_at: 2026-12-19T19:03:34-06:00
+
+===== trustpilot: robots.txt for a review page =====
+[robots] https://www.trustpilot.com/review/amazon.com -> DISALLOWED for '*' agents
+Review page NOT fetched.
+
+===== trustpilot: terms / docs text =====
+[robots] https://legal.trustpilot.com/for-reviewers/end-user-terms-and-conditions -> ALLOWED for '*' agents
+[GET https://legal.trustpilot.com/for-reviewers/end-user-terms-and-conditions] status=200 content-type=text/html; charset=utf-8
+[terms] https://legal.trustpilot.com/for-reviewers/end-user-terms-and-conditions: 1 quote(s) for ['screen scrapers']
+   > ...g a review, or otherwise using or accessing, whether directly or indirectly (including, for example, through use of automated technologies such as AI agents or screen scrapers), our platform. When we say “ Trustpilot ”, “ we ”, “ our ” or “ us ”, we mean the Trustpilot entity that you contract with under these terms, which depends on...
+
+===== trustpilot: official API without credentials =====
+[GET https://api.trustpilot.com/v1/business-units/find?name=amazon.com] status=403 content-type=text/html
+body (first 300 chars): <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1"> <TITLE>ERROR: The request could not be satisfied</TITLE> </HEAD><BODY> <H1>403 ERROR</H1> <H2>The request could 

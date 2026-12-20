@@ -1,0 +1,46 @@
+# probe: datasets  run_at: 2026-12-19T19:02:29-06:00
+
+===== Amazon Reviews 2023 (McAuley Lab, Hugging Face) =====
+[GET https://huggingface.co/api/datasets/McAuley-Lab/Amazon-Reviews-2023] status=200 content-type=application/json; charset=utf-8
+gated: False licence_tags: none
+[GET https://huggingface.co/api/datasets/McAuley-Lab/Amazon-Reviews-2023/tree/main/raw/review_c] status=200 content-type=application/json; charset=utf-8
+category_files: 34 total_GB: 275.4
+[GET https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/review_ca] status=206 content-type=application/octet-stream
+status: 206 total_size_bytes: 929451412
+fields: ['rating', 'title', 'text', 'images', 'asin', 'parent_asin', 'user_id', 'timestamp', 'helpful_vote', 'verified_purchase']
+sample: {'rating': '5.0', 'title': 'Work great', 'text': 'work great. use a new one every month', 'asin': 'B01N0TQ0OH', 'parent_asin': 'B01N0TQ0OH', 'user_id': 'AGKHLEW2SOWHNMFQIJGBECAF7INQ', 'timestamp': '1519317108692', 'helpful_vote': '0', 'verified_purchase': 'True'}
+[robots] https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/discussions/1 -> ALLOWED for '*' agents
+[GET https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/discussions/1] status=200 content-type=text/html; charset=utf-8
+[terms] https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/discussions/1: 2 quote(s) for ['not in a position', 'research purposes']
+   > ...er":true},"createdAt":"2024-03-08T23:03:45.000Z","type":"comment","data":{"edited":false,"hidden":false,"latest":{"raw":"It is important to clarify that we are not in a position to assign a license to this dataset or dictate the terms of its usage. We have made the dataset available primarily for research purposes. While the dataset ha...
+   > ...o clarify that we are not in a position to assign a license to this dataset or dictate the terms of its usage. We have made the dataset available primarily for research purposes. While the dataset has been widely used within academia, we must emphasize that its use comes with a responsibility to adhere to ethical guidelines and any app...
+
+===== Google Local Reviews 2021 (McAuley Lab, UCSD) =====
+[robots] https://mcauleylab.ucsd.edu/robots.txt -> status 404
+[GET https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/] status=200 content-type=text/html
+[terms] https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/: 1 quote(s) for ['licen', 'academic', 'non-commercial', 'research']
+   > ...ndations An Yan, Zhankui He, Jiacheng Li, Tianyang Zhang, Julian Mcauley The 46th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR) , 2023 pdf Contact Jiacheng Li (j9li@eng.ucsd.edu) Directory Files com...
+[GET https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/review-Alaska.json.gz] status=206 content-type=application/gzip
+status: 206 total_size_bytes: 88826188
+fields: ['user_id', 'name', 'time', 'rating', 'text', 'pics', 'resp', 'gmap_id']
+sample: {'user_id': '109129804842686204152', 'name': 'Nicki Gore', 'time': '1566331951619', 'rating': '5', 'text': 'We always stay here when in Valdez for silver salmon fishing. The elderly couple that run it are amazing to talk to, extremely helpful. The campsites ', 'resp': 'None', 'gmap_id': '0x56b646ed2220b77f:0xd8975e316de80952'}
+
+===== Yelp Open Dataset =====
+[robots] https://business.yelp.com/data/resources/open-dataset/ -> ALLOWED for '*' agents
+[GET https://business.yelp.com/data/resources/open-dataset/] status=200 content-type=text/html; charset=UTF-8
+[terms] https://business.yelp.com/data/resources/open-dataset/: 1 quote(s) for ['non-commercial', 'academic', 'personal', 'educational']
+   > ...g / Resources / Yelp Open Dataset Yelp Open Dataset The Yelp Open Dataset is a subset of Yelp data that is intended for educational use. It provides real-world data related to businesses including reviews, photos, check-ins, and attributes like hours,...
+[GET https://huggingface.co/api/datasets/Yelp/yelp_review_full] status=200 content-type=application/json; charset=utf-8
+HF mirror Yelp/yelp_review_full licence_tags: ['license:other']
+Full dataset download sits behind a licence-acceptance form: not downloaded.
+
+===== CFPB complaint narratives archive (2011 - 2026-08-14) =====
+[robots] https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/ -> ALLOWED for '*' agents
+[GET https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-c] status=200 content-type=text/html; charset=utf-8
+[terms] https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/: 1 quote(s) for ['Archive of consumer complaints received']
+   > ...eports, Logs, and Frequently Requested Records Category: Narratives CFPB Consumer Complaint Database Narratives Archive Archive of consumer complaints received December 1, 2011 through August 14, 2026 that were previously published in the Consumer Complaint Database. Full Record...
+[GET https://files.consumerfinance.gov/f/documents/CCDB_Export_12_July_2025_through_August_2025] status=206 content-type=application/zip
+status: 206 total_size_bytes: 84153614
+first_file_in_zip: CCDB_Export_12_July_2025_through_August_2025.csv | columns: ['Date received', 'Product', 'Sub-product', 'Issue', 'Sub-issue', 'Consumer complaint narrative', 'Company public response', 'Company', 'State', 'ZIP code', 'Tags', 'Submitted via', 'Date sent to company', 'Company response to consumer', 'Timely response?', 'Complaint ID']
+rows_in_first_400KB=4033 with_narrative=979
+sample: 2025-08-13 Collection Management Holdings, LLC | Debt collection | I was notified on XX/XX/XXXX XXXX by XXXX @ XXXX XXXX that a had a collection for bad dept was reported to XXXX and XXXX. The representative helped me contact the collection agency to acquire information about the dept. The XXXX agency ( XXXX acct XXXX XXXXXXXX phone XXXX ( XXXX ) XXXX stated they purchased the dept. from another agency who tried collection for a physician service at a XXXX in XXX

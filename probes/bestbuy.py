@@ -3,13 +3,17 @@
 library says reviews were removed. Without a key we can only confirm the
 endpoint answers and asks for one. Set BESTBUY_API_KEY to run the full test."""
 import os, time
-from probes.common import get, probe_unauth_api, section, dump, PAUSE
+from probes.common import get, probe_unauth_api, section, dump, quote_terms, PAUSE
 
 NAME = "bestbuy"
 URL = "https://api.bestbuy.com/v1/reviews(sku=6418599)"
 
 
 def main():
+    section("Official docs: is a Reviews API documented?")
+    quote_terms("https://bestbuyapis.github.io/api-documentation/", ["v1/reviews", "Reviews API"], 2, 120)
+    quote_terms("https://bestbuyapis.github.io/api-documentation/", ["customerReviewAverage"], 1, 160)
+    time.sleep(PAUSE)
     section("Reviews endpoint without a key")
     probe_unauth_api(URL, params={"format": "json"})
     time.sleep(PAUSE)

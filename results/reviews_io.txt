@@ -1,0 +1,51 @@
+# probe: reviews_io  run_at: 2026-12-19T18:59:30-06:00
+
+===== robots.txt and terms =====
+[robots] https://api.reviews.io/merchant/reviews -> ALLOWED for '*' agents
+[robots] https://www.reviews.io/legal/termsconditions -> ALLOWED for '*' agents
+[GET https://www.reviews.io/legal/termsconditions] status=200 content-type=text/html; charset=utf-8
+[terms] https://www.reviews.io/legal/termsconditions: 0 quote(s) for ['scrap', 'robot', 'automated', 'data mining']
+
+===== Merchant reviews without a key =====
+[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
+lookfantastic: stats={'total_reviews': 1439, 'average_rating': '1.28'} total_pages=480 newest=2026-12-13 20:06:44
+[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
+boohoo: stats={'total_reviews': 1803, 'average_rating': '2.13'} total_pages=601 newest=2026-08-07 03:19:57
+[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
+gymshark: stats={'total_reviews': 211, 'average_rating': '1.69'} total_pages=71 newest=2026-12-10 20:21:20
+[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
+superdry: stats={'total_reviews': 253, 'average_rating': '3.34'} total_pages=85 newest=2026-03-14 08:32:28
+[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
+the-body-shop: stats={'total_reviews': 219, 'average_rating': '3.48'} total_pages=73 newest=2026-11-29 09:29:58
+
+===== Pagination: page 0 vs page 5 for lookfantastic =====
+[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
+page=0 got=20
+[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
+page=5 got=20
+overlap: 0
+
+===== Sample review (raw) =====
+{
+  "store_review_id": 31521790,
+  "title": "",
+  "comments": "Ότι πιο απαράδεκτο υπάρχει σε κατάστημα body shop στην κυπρο... Δεν κάνουν αλλαγές σε προϊόν που είχα αγοράσει την ίδια ώρα και άλλαξα γνώμη αφού πλήρωσα μέσα στο κατάστημα,επίσης η πωλήτρια ούτε καν με ενημέρωσε ότι δεν γίνεται αλλαγή ενώ σε όλα τα καταστήματα της Ελλάδος γίνονται...και η απάντηση της ήταν έπρεπε να με ρωτήσετε εσείς.",
+  "date_created": "2026-11-29 09:29:58",
+  "order_number": "",
+  "rating": 1,
+  "user_id": 78679376,
+  "store_branch_id": null,
+  "timeago": "2 weeks ago",
+  "date_formatted": "29th November 2026",
+  "reviewer": {
+    "first_name": "Δεσποινα",
+    "last_name": "Σταυρου",
+    "verified_buyer": "no",
+    "address": ""
+  },
+  "ratings": [],
+  "branch": null,
+  "images": [],
+  "tags": [],
+  "replies": []
+}

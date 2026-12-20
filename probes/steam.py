@@ -3,7 +3,7 @@
 Docs: https://partner.steamgames.com/doc/store/getreviews
 Claims to verify: public, no key, cursor pagination; old appreviews URL retired."""
 import time
-from probes.common import get, section, dump, PAUSE
+from probes.common import get, section, dump, robots_allows, quote_terms, PAUSE
 
 NAME = "steam"
 APP = 730  # Counter-Strike 2 (Dota 2 / 570 oddly returned only 2 reviews on 2026-12-19)
@@ -12,6 +12,11 @@ OLD = f"https://store.steampowered.com/appreviews/{APP}?json=1"
 
 
 def main():
+    section("robots.txt and Steam Web API terms")
+    robots_allows(NEW)
+    quote_terms("https://steamcommunity.com/dev/apiterms", ["presenting the Steam Data", "100,000"], 2, 160)
+    time.sleep(PAUSE)
+
     section("Legacy endpoint (documented as replaced)")
     r = get(OLD, allow_redirects=False)
     print("redirects_to:", r.headers.get("location"))

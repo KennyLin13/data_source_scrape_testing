@@ -3,13 +3,19 @@
 Claim to verify: deep pagination with continuation tokens (real backfill)."""
 import time
 from google_play_scraper import reviews, Sort
-from probes.common import section, dump, PAUSE
+from probes.common import section, dump, robots_allows, quote_terms, PAUSE
 
 NAME = "google_play"
 APP = "com.whatsapp"
 
 
 def main():
+    section("robots.txt for the endpoints the library calls, and Google Terms")
+    robots_allows("https://play.google.com/_/PlayStoreUi/data/batchexecute")  # used by google-play-scraper
+    robots_allows("https://play.google.com/store/getreviews")
+    quote_terms("https://policies.google.com/terms?hl=en-US", ["using automated means to access content"], 1, 220)
+    time.sleep(PAUSE)
+
     section(f"Pagination depth test: 5 pages x 200 for {APP}")
     token, total, oldest = None, 0, None
     for i in range(5):

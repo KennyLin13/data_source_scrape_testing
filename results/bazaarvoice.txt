@@ -1,0 +1,15 @@
+# probe: bazaarvoice  run_at: 2026-12-19T19:04:02-06:00
+
+===== bazaarvoice: robots.txt for a review page =====
+[robots] https://api.bazaarvoice.com/robots.txt -> status 404
+Review page NOT fetched.
+
+===== bazaarvoice: terms / docs text =====
+[robots] https://developers.bazaarvoice.com/v1.0-ConversationsAPI/docs/getting-started -> ALLOWED for '*' agents
+[GET https://developers.bazaarvoice.com/v1.0-ConversationsAPI/docs/getting-started] status=200 content-type=text/html; charset=utf-8
+[terms] https://developers.bazaarvoice.com/v1.0-ConversationsAPI/docs/getting-started: 1 quote(s) for ['passkey', 'client']
+   > ...d Product Recommendations. Notifications API Manage end-user subscriptions to email notifications triggered by the Bazaarvoice platform. Transactions API Allow clients to seamlessly share transaction data and automate the collection of user generated content powering APO and more. Product Sentiments (PS)API Builds consumer i...
+
+===== bazaarvoice: official API without credentials =====
+[GET https://api.bazaarvoice.com/data/reviews.json?apiversion=5.4&filter=productid:1] status=200 content-type=application/json
+body (first 300 chars): {"Includes":{},"HasErrors": true,"Offset": null,"TotalResults": null,"Locale": null,"Results":[],"Errors":[{"Message": "The passKey provided is invalid.","Code": "ERROR_PARAM_INVALID_API_KEY"}],"Limit": null}

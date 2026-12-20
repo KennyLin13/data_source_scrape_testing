@@ -8,7 +8,9 @@ Ground rules every probe follows:
   * Keep it small: a handful of requests per source, with a pause between them.
   * Never try to get around a block (no browser spoofing, proxies or CAPTCHA solving).
 """
+import html
 import json
+import re
 import time
 import urllib.robotparser
 from urllib.parse import urlparse
@@ -62,6 +64,38 @@ def probe_unauth_api(url, **kw):
     r = get(url, **kw)
     print("body (first 300 chars):", r.text[:300].replace("\n", " "))
     return r
+
+
+def page_text(url):
+    """Fetch a page (robots permitting) and return visible text, or None."""
+    if robots_allows(url) is False:
+        print(f"[text] skipped {url}: robots.txt disallows")
+        return None
+    r = get(url)
+    if r.status_code != 200:
+        return None
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", r.text, flags=re.S | re.I)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return re.sub(r"\s+", " ", t)
+
+
+def quote_terms(url, keywords, max_hits=4, width=160):
+    """Fetch a terms/docs page and print short quotes around each keyword,
+    so claims about terms or docs are backed by the page text we read."""
+    t = page_text(url)
+    if t is None:
+        print(f"[terms] could not read {url}")
+        return []
+    hits = []
+    for m in re.finditer("|".join(keywords), t, flags=re.I):
+        s = max(0, m.start() - width)
+        hits.append("..." + t[s:m.end() + width].strip() + "...")
+        if len(hits) >= max_hits:
+            break
+    print(f"[terms] {url}: {len(hits)} quote(s) for {keywords}")
+    for h in hits:
+        print("   >", h)
+    return hits
 
 
 def run(label, fn):

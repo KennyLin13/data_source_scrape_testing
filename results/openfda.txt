@@ -1,0 +1,29 @@
+# probe: openfda  run_at: 2026-12-19T19:00:12-06:00
+
+===== Licence =====
+[robots] https://open.fda.gov/robots.txt -> status 403
+[GET https://open.fda.gov/terms/] status=200 content-type=text/html; charset=utf-8
+[terms] https://open.fda.gov/terms/: 2 quote(s) for ['CC0 1.0', 'even for commercial purposes']
+   > ...data, documentation, code, and related materials on openFDA is public domain and made available with a Creative Commons CC0 1.0 Universal dedication. In short, FDA waives all rights to the work worldwide under copyright law, including all related...
+   > ...l related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute, and perform the work, even for commercial purposes, all without asking permission. FDA makes no warranties about the work, and disclaims liability for all uses of the wor...
+
+===== Reports received in the last 60 days (20261020-20261219) =====
+[GET https://api.fda.gov/device/event.json] status=200 content-type=application/json; charset=utf-8
+total: 364887 last_updated: 2026-12-09
+
+===== Consumer device example: insulin pumps, last 60 days =====
+[GET https://api.fda.gov/device/event.json] status=200 content-type=application/json; charset=utf-8
+total: 19
+
+===== Sample report (trimmed) =====
+{
+  "date_received": "20261023",
+  "brand": [
+    "Unknown Minimed App (with FLEX)"
+  ],
+  "event_type": "Malfunction",
+  "text": [
+    "It was reported to Minimed that the customer reported Loss of Communication between pump and mobile. The customer reported no adverse event. The event involved product(s) UNK_MMAPPFLEX. Troubleshooting was not performed. No harm requiring medical intervention was reported. No product return is required for UNK_MMAPPFLEX.",
+    "Currently it is unknown whether or not the device may have caused or contributed to the event as no product has been returned. No conclusion can be drawn at this time. We therefore consider this report complete to the best of our knowledge.\\\\Medtronic submits this report to comply with FDA regulations 21 CFR Parts 4 and 803. Medtronic has made reasonable efforts to provide as much relevant informa"
+  ]
+}

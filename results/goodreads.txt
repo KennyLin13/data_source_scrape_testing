@@ -1,8 +1,16 @@
-# probe: goodreads  run_at: 2026-12-19T18:28:41-06:00
+# probe: goodreads  run_at: 2026-12-19T19:04:29-06:00
 
-===== goodreads: documented terms (claim, not tested) =====
-Public API closed to new keys since Dec 2020. Terms forbid scraping.
-
-===== goodreads: robots.txt check for a review page =====
+===== goodreads: robots.txt for a review page =====
 [robots] https://www.goodreads.com/book/show/4671.The_Great_Gatsby -> ALLOWED for '*' agents
-Review page NOT fetched: terms forbid automated access.
+Review page NOT fetched.
+
+===== goodreads: terms / docs text =====
+[robots] https://www.goodreads.com/about/terms -> ALLOWED for '*' agents
+[GET https://www.goodreads.com/about/terms] status=200 content-type=text/html; charset=utf-8
+[terms] https://www.goodreads.com/about/terms: 1 quote(s) for ['data mining, robots']
+   > ...use of any part of the Service or its contents; any downloading, copying, or other use of account information for the benefit of any third party; or any use of data mining, robots, or similar data gathering and extraction tools. All rights not expressly granted to you in this Agreement are reserved and retained by us or our licensors, su...
+
+===== goodreads: terms / docs text =====
+[robots] https://www.goodreads.com/api -> DISALLOWED for '*' agents
+[text] skipped https://www.goodreads.com/api: robots.txt disallows
+[terms] could not read https://www.goodreads.com/api

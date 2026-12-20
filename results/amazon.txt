@@ -1,8 +1,10 @@
-# probe: amazon  run_at: 2026-12-19T18:28:00-06:00
+# probe: amazon  run_at: 2026-12-19T19:02:45-06:00
 
-===== amazon: documented terms (claim, not tested) =====
-Conditions of Use forbid robots/data mining. Product Advertising API does not return review text.
-
-===== amazon: robots.txt check for a review page =====
+===== amazon: robots.txt for a review page =====
 [robots] https://www.amazon.com/product-reviews/B0BSHF7WHW/ -> ALLOWED for '*' agents
-Review page NOT fetched: terms forbid automated access.
+Review page NOT fetched.
+
+===== amazon: terms / docs text =====
+[robots] https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 -> ALLOWED for '*' agents
+[GET https://www.amazon.com/gp/help/customer/display.html?nodeId=508088] status=403 content-type=text/html;charset=UTF-8
+[terms] could not read https://www.amazon.com/gp/help/customer/display.html?nodeId=508088

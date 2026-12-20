@@ -1,0 +1,18 @@
+# probe: inside_airbnb  run_at: 2026-12-19T19:00:22-06:00
+
+===== Licence and refresh cadence =====
+[robots] https://insideairbnb.com/get-the-data/ -> ALLOWED for '*' agents
+[GET https://insideairbnb.com/get-the-data/] status=200 content-type=text/html
+[terms] https://insideairbnb.com/get-the-data/: 2 quote(s) for ['quarterly datasets', 'CC BY 4.0']
+   > ...o help keep data publicly accessible. Support Inside Airbnb Inside Airbnb provides public access to quarterly datasets for cities and regions, covering approximately the last 12 months. These datasets are available to...
+   > ...atasets are available to download and use under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence. In addition to city and regional datasets, Inside Airbnb provides country-level datasets...
+
+===== Available review files =====
+[GET https://insideairbnb.com/get-the-data/] status=200 content-type=text/html
+cities_with_reviews_csv: 124 snapshot_dates: 2026-09-14 -> 2026-11-09
+
+===== Download one small city: https://data.insideairbnb.com/united-states/ny/albany/2026-09-14/data/reviews.csv.gz =====
+[GET https://data.insideairbnb.com/united-states/ny/albany/2026-09-14/data/reviews.csv.gz] status=200 content-type=application/x-gzip
+size_bytes: 2827571 reviews: 30251 date_range: 2014-07-01 -> 2026-09-14
+columns: ['listing_id', 'id', 'date', 'reviewer_id', 'reviewer_name', 'comments']
+sample: {'listing_id': '1766631627977800990', 'id': '1773983899323980520', 'date': '2026-09-13', 'reviewer_id': '27442057', 'reviewer_name': 'Matthew', 'comments': 'Nice place tucked into a quiet alley in the hip district of Albany.  All the furnishings are new and clean.'}

@@ -1,12 +1,14 @@
-# probe: ebay  run_at: 2026-12-19T18:28:09-06:00
+# probe: ebay  run_at: 2026-12-19T19:03:02-06:00
 
-===== ebay: documented terms (claim, not tested) =====
-User Agreement forbids scraping. Official APIs (Browse, Catalog, Feedback) return listings and seller feedback, not product review text.
-
-===== ebay: robots.txt check for a review page =====
+===== ebay: robots.txt for a review page =====
 [robots] https://www.ebay.com/urw/product-reviews/19034243329 -> DISALLOWED for '*' agents
-Review page NOT fetched: terms forbid automated access.
+Review page NOT fetched.
+
+===== ebay: terms / docs text =====
+[robots] https://www.ebay.com/help/policies/member-behaviour-policies/user-agreement?id=4259 -> ALLOWED for '*' agents
+[GET https://www.ebay.com/help/policies/member-behaviour-policies/user-agreement?id=4259] status=200 content-type=text/html; charset=utf-8
+[terms] https://www.ebay.com/help/policies/member-behaviour-policies/user-agreement?id=4259: 0 quote(s) for ['use any robot, spider, scraper']
 
 ===== ebay: official API without credentials =====
 [GET https://api.ebay.com/buy/browse/v1/item_summary/search?q=headphones] status=403 content-type=text/html
-body (first 300 chars): <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Error Page | eBay</title></head><body><p><strong>SORRY</strong></p><p>Something went wrong on our end</p><p><code>0.3917
+body (first 300 chars): <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Error Page | eBay</title></head><body><p><strong>SORRY</strong></p><p>Something went wrong on our end</p><p><code>0.463b

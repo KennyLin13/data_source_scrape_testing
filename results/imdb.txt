@@ -1,12 +1,17 @@
-# probe: imdb  run_at: 2026-12-19T18:28:34-06:00
+# probe: imdb  run_at: 2026-12-19T19:04:20-06:00
 
-===== imdb: documented terms (claim, not tested) =====
-Conditions of Use forbid scraping. Official datasets are non-commercial and contain ratings aggregates, not review text.
-
-===== imdb: robots.txt check for a review page =====
+===== imdb: robots.txt for a review page =====
 [robots] https://www.imdb.com/title/tt0111161/reviews/ -> DISALLOWED for '*' agents
-Review page NOT fetched: terms forbid automated access.
+Review page NOT fetched.
 
-===== imdb: official API without credentials =====
-[GET https://datasets.imdbws.com/] status=200 content-type=text/html
-body (first 300 chars): <!DOCTYPE html> <html>   <head>     <title>IMDb Data Files Download</title>     <meta name="robots" content="noindex" />     <style>       body {         font-family: Arial, sans-serif;         margin: 40px;         background-color: #f0f0f0;         color: #333;       }       h3 {         color: #0
+===== imdb: terms / docs text =====
+[robots] https://www.imdb.com/conditions -> DISALLOWED for '*' agents
+[text] skipped https://www.imdb.com/conditions: robots.txt disallows
+[terms] could not read https://www.imdb.com/conditions
+
+===== imdb: terms / docs text =====
+[robots] https://developer.imdb.com/non-commercial-datasets/ -> ALLOWED for '*' agents
+[GET https://developer.imdb.com/non-commercial-datasets/] status=200 content-type=text/html
+[terms] https://developer.imdb.com/non-commercial-datasets/: 2 quote(s) for ['personal and non-commercial', 'title.ratings.tsv']
+   > ...Documentation Contact Us IMDb Non-Commercial Datasets Subsets of IMDb data are available for access to customers for personal and non-commercial use. You can hold local copies of this data, and it is subject to our terms and conditions. Please refer to the Non-Commercial Licensing and copyright/license...
+   > ...at person was in job (string) - the specific job title if applicable, else '\N' characters (string) - the name of the character played if applicable, else '\N' title.ratings.tsv.gz tconst (string) - alphanumeric unique identifier of the title averageRating â weighted average of all the individual user ratings numVotes - number of vot...

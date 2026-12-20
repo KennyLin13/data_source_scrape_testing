@@ -1,0 +1,15 @@
+# probe: google_places  run_at: 2026-12-19T19:03:44-06:00
+
+===== google_places: robots.txt for a review page =====
+[robots] https://www.google.com/maps/place/Tartine+Bakery -> DISALLOWED for '*' agents
+Review page NOT fetched.
+
+===== google_places: terms / docs text =====
+[robots] https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places -> ALLOWED for '*' agents
+[GET https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/plac] status=200 content-type=text/html; charset=utf-8
+[terms] https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places: 1 quote(s) for ['A maximum of 5 reviews']
+   > ...will usually be the website for the individual store, not the overall chain. reviews[] object ( Review ) List of reviews about this place, sorted by relevance. A maximum of 5 reviews can be returned. photos[] object ( Photo ) Information (including references) about photos of this place. A maximum of 10 photos can be returned. adrFormatAddr...
+
+===== google_places: official API without credentials =====
+[GET https://places.googleapis.com/v1/places/ChIJj61dQgK6j4AR4GeTYWZsKWw?fields=reviews] status=403 content-type=application/json; charset=UTF-8
+body (first 300 chars): {   "error": {     "code": 403,     "message": "Permission denied on the service.",     "status": "PERMISSION_DENIED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.ErrorInfo",         "reason": "ACCESS_DENIED",         "domain": "googleapis.com",         "metadata": {   

@@ -1,0 +1,28 @@
+# probe: bluesky  run_at: 2026-12-19T19:00:31-06:00
+
+===== Terms =====
+[robots] https://bsky.social/about/support/tos -> ALLOWED for '*' agents
+[GET https://bsky.social/about/support/tos] status=200 content-type=text/html; charset=utf-8
+[terms] https://bsky.social/about/support/tos: 1 quote(s) for ['scrap', 'automated', 'machine learning', 'train']
+   > ...uest removal from those services, contact them directly. 4. Proactive Moderation and Illegal Content We proactively use automated tools and human moderation to detect and act on prohibited content. Bluesky prioritizes the swift removal of terrorism...
+
+===== searchPosts q='customer service' =====
+[GET https://api.bsky.app/xrpc/app.bsky.feed.searchPosts] status=200 content-type=application/json; charset=utf-8
+got: 24 cursor: True
+- 2026-12-20T00:44:39.289Z "We're also on the lookout for a basic ticketing system, which will allow our customer service team to take some (much-de"
+- 2026-12-20T00:42:49.059620+00:00 'Millions are using AI bots to make customer service phone calls, offering convenience alongside emerging challenges for '
+- 2026-12-20T00:41:14.495Z 'In my dealings with customer service AI they are very stubborn. I think the fact they can’t help you really pisses them '
+
+===== searchPosts q='Delta Air Lines' =====
+[GET https://api.bsky.app/xrpc/app.bsky.feed.searchPosts] status=200 content-type=application/json; charset=utf-8
+got: 24 cursor: True
+- 2026-12-20T00:35:43.714781+00:00 '🇺🇸 N601DT - Airbus A321 271NXSL - Delta Air Lines Inc DAL798/DL798, John F Kennedy (JFK) to Phoenix Sky Harbor (PHX) - 4'
+- 2026-12-20T00:29:52.518862+00:00 '🇺🇸 N114DU - Airbus A220 100 - Delta Air Lines DAL2895/DL2895, Salt Lake City (SLC) to St Louis Lambert (STL) - 3.6 mi aw'
+- 2026-12-20T00:04:15.019868024Z 'Will a standard 55 × 40 × 20 cm carry-on fit on Delta Air Lines? ❌ No. Delta’s limit is 56 × 35 × 23 cm (about 22 × 14 ×'
+
+===== searchPosts q='Samsung washer' =====
+[GET https://api.bsky.app/xrpc/app.bsky.feed.searchPosts] status=200 content-type=application/json; charset=utf-8
+got: 21 cursor: True
+- 2026-12-18T19:17:48.557Z 'I love that the classical washing machine jingle is about a fish! www.apartmenttherapy.com/samsung-wash...'
+- 2026-12-18T14:00:27Z "New post: SmartThings went paid, my country can't pay, so the appliances went local\n\nSamsung ended free access to the Sm"
+- 2026-12-17T04:47:49.720Z 'Samsung DC97-15494E Washer/Dryer Clutch Assembly\n\nThe Samsung DC97-15494E Washer/Dryer Clutch Assembly regulates the tra'

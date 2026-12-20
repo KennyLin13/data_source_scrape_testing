@@ -1,11 +1,19 @@
-# probe: tripadvisor  run_at: 2026-12-19T18:28:21-06:00
+# probe: tripadvisor  run_at: 2026-12-19T19:03:23-06:00
 
-===== tripadvisor: documented terms (claim, not tested) =====
-Terms forbid scraping. Content API returns up to 5 most recent reviews per location, no pagination.
-
-===== tripadvisor: robots.txt check for a review page =====
+===== tripadvisor: robots.txt for a review page =====
 [robots] https://www.tripadvisor.com/Hotel_Review-g60763-d93589-Reviews.html -> ALLOWED for '*' agents
-Review page NOT fetched: terms forbid automated access.
+Review page NOT fetched.
+
+===== tripadvisor: terms / docs text =====
+[robots] https://tripadvisor.mediaroom.com/robots.txt -> status 404
+[GET https://tripadvisor.mediaroom.com/us-terms-of-use] status=200 content-type=text/html; charset=UTF-8
+[terms] https://tripadvisor.mediaroom.com/us-terms-of-use: 1 quote(s) for ['using any robot, spider, scraper']
+   > ...te, transmit, broadcast, display, sell, license, copy or otherwise exploit any Content of the Services, including but not limited to, user profiles and photos, using any robot, spider, scraper or other automated means or any manual process for any purpose not in accordance with this Agreement or without our express written permission; (iii) violate t...
+
+===== tripadvisor: terms / docs text =====
+[robots] https://tripadvisor-content-api.readme.io/reference/getlocationreviews -> DISALLOWED for '*' agents
+[text] skipped https://tripadvisor-content-api.readme.io/reference/getlocationreviews: robots.txt disallows
+[terms] could not read https://tripadvisor-content-api.readme.io/reference/getlocationreviews
 
 ===== tripadvisor: official API without credentials =====
 [GET https://api.content.tripadvisor.com/api/v1/location/93589/reviews?language=en] status=401 content-type=application/json

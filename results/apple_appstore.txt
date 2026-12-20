@@ -1,8 +1,15 @@
-# probe: apple_appstore  run_at: 2026-12-19T18:29:50-06:00
+# probe: apple_appstore  run_at: 2026-12-19T19:00:44-06:00
+
+===== robots.txt and Apple Media Services terms =====
+[robots] https://itunes.apple.com/us/rss/customerreviews/page=2/id=310633997/sortby=mostrecent/json -> ALLOWED for '*' agents
+[robots] https://www.apple.com/legal/internet-services/itunes/us/terms.html -> ALLOWED for '*' agents
+[GET https://www.apple.com/legal/internet-services/itunes/us/terms.html] status=200 content-type=text/html; charset=utf-8
+[terms] https://www.apple.com/legal/internet-services/itunes/us/terms.html: 1 quote(s) for ['to scrape, copy']
+   > ...inety (90) days. - You may not manipulate play counts, downloads, ratings, or reviews via any means — such as (i) using a bot, script, or automated process; or (ii) providing or accepting any kind of compensation or incentive. - You may not use any software, device, automated process, or any similar or equivalent manual process to scrape, copy, or perform measurement, analysis, or monitoring of, any portion of the Content or Services. Additionally, you may not use the Services, Content, or any outputs from the Services or Content, to train, fine-tune, or improve any artificial intelligence model or other software. - It is your responsibility not to lose, destroy, or...
 
 ===== Page-depth test (us): reviews per page, pages 1-11 =====
 [GET https://itunes.apple.com/us/rss/customerreviews/page=1/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
-page=1 reviews=0
+page=1 reviews=50 oldest=2026-12-17T21:21:57-07:00
 [GET https://itunes.apple.com/us/rss/customerreviews/page=2/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
 page=2 reviews=50 oldest=2026-12-17T09:32:59-07:00
 [GET https://itunes.apple.com/us/rss/customerreviews/page=3/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
@@ -23,7 +30,7 @@ page=9 reviews=50 oldest=2026-12-13T09:52:28-07:00
 page=10 reviews=50 oldest=2026-12-12T09:00:03-07:00
 [GET https://itunes.apple.com/us/rss/customerreviews/page=11/id=310633997/sortby=mostrecent/jso] status=400 content-type=text/javascript; charset=UTF-8
 page=11 reviews=0
-total_reachable: 450
+total_reachable: 500
 
 ===== Quirk check: feed URL with no page number =====
 [GET https://itunes.apple.com/us/rss/customerreviews/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8

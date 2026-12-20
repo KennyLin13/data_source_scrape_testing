@@ -1,11 +1,14 @@
-# probe: reddit  run_at: 2026-12-19T18:28:28-06:00
+# probe: reddit  run_at: 2026-12-19T19:04:11-06:00
 
-===== reddit: documented terms (claim, not tested) =====
-Data API needs OAuth app registration; free tier is non-commercial only, commercial use needs a separate agreement. No star ratings.
-
-===== reddit: robots.txt check for a review page =====
+===== reddit: robots.txt for a review page =====
 [robots] https://www.reddit.com/r/BuyItForLife/top/ -> DISALLOWED for '*' agents
-Review page NOT fetched: terms forbid automated access.
+Review page NOT fetched.
+
+===== reddit: terms / docs text =====
+[robots] https://redditinc.com/policies/data-api-terms -> ALLOWED for '*' agents
+[GET https://redditinc.com/policies/data-api-terms] status=200 content-type=text/html; charset=UTF-8
+[terms] https://redditinc.com/policies/data-api-terms: 1 quote(s) for ['for commercial purposes']
+   > ...ight to charge fees for future use or access to the Data APIs, rates to be determined at Reddit's sole discretion. If you are interested in using the Data APIs for commercial purposes, research in excess of rate limits, or for any use that is not expressly permitted under the Data API Terms, then you will need to enter into a separate agreem...
 
 ===== reddit: official API without credentials =====
 [GET https://oauth.reddit.com/r/BuyItForLife/top] status=403 content-type=text/html

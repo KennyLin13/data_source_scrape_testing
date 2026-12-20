@@ -1,4 +1,12 @@
-# probe: steam  run_at: 2026-12-19T18:30:30-06:00
+# probe: steam  run_at: 2026-12-19T19:01:56-06:00
+
+===== robots.txt and Steam Web API terms =====
+[robots] https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/ -> DISALLOWED for '*' agents
+[robots] https://steamcommunity.com/dev/apiterms -> ALLOWED for '*' agents
+[GET https://steamcommunity.com/dev/apiterms] status=200 content-type=text/html; charset=UTF-8
+[terms] https://steamcommunity.com/dev/apiterms: 2 quote(s) for ['presenting the Steam Data', '100,000']
+   > ...team and games available via Steam ("Steam Data"). The Steam Web APIs consist of multiple application program interfaces for retrieving various Steam Data, and presenting the Steam Data to end users via a web site, software application, or service owned and operated by you and identified in the your API key sign up form (the "Application"). Th...
+   > ...versions of any Steam game. You may not use the Steam Web API or Steam Data for unsolicited marketing communications. You are limited to one hundred thousand (100,000) calls to the Steam Web API per day. If you become aware that any user of your implementation is in material breach of these API Terms of Use, any provisions y...
 
 ===== Legacy endpoint (documented as replaced) =====
 [GET https://store.steampowered.com/appreviews/730?json=1] status=302 content-type=text/html; charset=UTF-8
@@ -6,7 +14,7 @@ redirects_to: https://store.steampowered.com/
 
 ===== Current endpoint: 3 pages with cursor =====
 [GET https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/] status=200 content-type=application/json; charset=UTF-8
-query_summary: {'num_reviews': 20, 'review_score': 8, 'review_score_desc': 'Very Positive', 'total_positive': 1306468, 'total_negative': 232256, 'total_reviews': 1538724}
+query_summary: {'num_reviews': 20, 'review_score': 8, 'review_score_desc': 'Very Positive', 'total_positive': 1306470, 'total_negative': 232257, 'total_reviews': 1538727}
 page=1 got=20 new_unique=20 next_cursor='AoIFQFZWIaAAAAB+0pWcBw=='
 [GET https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/] status=200 content-type=application/json; charset=UTF-8
 page=2 got=20 new_unique=20 next_cursor='AoIFQFZhheAAAAB26cCgBw=='

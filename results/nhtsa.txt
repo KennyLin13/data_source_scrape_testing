@@ -1,0 +1,38 @@
+# probe: nhtsa  run_at: 2026-12-19T18:59:51-06:00
+
+===== Licence / access metadata (data.gov) =====
+[robots] https://catalog.data.gov/dataset/nhtsas-office-of-defects-investigation-odi-complaints-nhtsa-api -> ALLOWED for '*' agents
+[GET https://catalog.data.gov/dataset/nhtsas-office-of-defects-investigation-odi-complaints-nht] status=200 content-type=text/html; charset=utf-8
+[terms] https://catalog.data.gov/dataset/nhtsas-office-of-defects-investigation-odi-complaints-nhtsa-api: 2 quote(s) for ['accessLevel public', 'Dataset Last Updated']
+   > ...rtment of Transportation | Catalog Last Checked: October 15, 2026 at 08:49 PM | Dataset Last Updated: September 03, 2026 Complaint information entered into NHTSA-ODI's vehicle owne...
+   > ...asets complaints email paper phone safercar.gov Complete Metadata @type Dataset accessLevel public bureauCode [ "021:18" ] contactPoint [ { "fn" : "NHTSA-Datahub" , "@type" : "Ki...
+
+===== Model-name lookup (needed: names must match exactly) =====
+[GET https://api.nhtsa.gov/products/vehicle/models] status=200 content-type=application/json;charset=UTF-8
+tesla 2023 models: ['MODEL 3', 'MODEL 3', 'MODEL Y (All Variants)', 'MODEL S (ALL VARIANTS)', 'MODEL X (ALL VARIANTS)', 'MODEL S (ALL VARIANTS) LATER RELEASE']
+
+===== Complaints by vehicle =====
+[GET https://api.nhtsa.gov/complaints/complaintsByVehicle] status=200 content-type=application/json;charset=UTF-8
+2022 toyota camry: complaints=72 newest_filed=12/16/2026
+[GET https://api.nhtsa.gov/complaints/complaintsByVehicle] status=200 content-type=application/json;charset=UTF-8
+2023 tesla MODEL 3: complaints=445 newest_filed=12/12/2026
+[GET https://api.nhtsa.gov/complaints/complaintsByVehicle] status=200 content-type=application/json;charset=UTF-8
+2021 ford ESCAPE: complaints=395 newest_filed=12/17/2026
+
+===== Sample complaint (raw) =====
+{
+  "odiNumber": 11785809,
+  "manufacturer": "Toyota Motor Corporation",
+  "crash": true,
+  "fire": false,
+  "numberOfInjuries": 0,
+  "numberOfDeaths": 0,
+  "dateOfIncident": "12/15/2026",
+  "dateComplaintFiled": "12/16/2026",
+  "vin": "4T1T11AK7NU",
+  "components": "AIR BAGS,ENGINE",
+  "summary": "Air bags: on April 14 2026 I was involved in a mother vehicle accident and my air bags did NOT deploy even though my vehicle was hit hard on the front right side of my vehicle. I also received 10 herniated discs from this accident as well. Both my claim and lawsuit from the accident has been closed.   Engine: I own a 2022 Toyota Camry SE Nightshade with approximately 89,994 miles. I purchased the vehicle through Carvana in October of 2024 with 40,636 miles.  On December 15th 2026, I began noticing engine oil leaking from underneath the passenger side of my vehicle. I brought my vehicle to South Dade Toyota for an inspection, where the dealership confirmed that the engine oil pan seal is what’s causing the leaking.  I am concerned that the oil pan seal may have prematurely failed due to a manufacturing, material, or sealing defect. An engine oil leak presents a potential safety hazard, as excessive oil loss could result in engine damage, sudden engine failure, loss of motive power while driving, or a potential vehicle fire.  The issue has been confirmed by an authorized Toyota dealership, and I have given South Dade Toyota a repair authorization to fix the repairs and I will pay out
+
+===== Bulk flat file (HEAD only) =====
+[GET https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip] status=200 content-type=application/octet-stream
+size_bytes: 379939393 last_modified: Sat, 19 Dec 2026 10:13:58 GMT

@@ -1,0 +1,14 @@
+# probe: etsy  run_at: 2026-12-19T19:03:53-06:00
+
+===== etsy: robots.txt for a review page =====
+[robots] https://www.etsy.com/shop/CaitlynMinimalist/reviews -> ALLOWED for '*' agents
+Review page NOT fetched.
+
+===== etsy: terms / docs text =====
+[robots] https://www.etsy.com/legal/api -> ALLOWED for '*' agents
+[GET https://www.etsy.com/legal/api] status=403 content-type=text/html;charset=utf-8
+[terms] could not read https://www.etsy.com/legal/api
+
+===== etsy: official API without credentials =====
+[GET https://openapi.etsy.com/v3/application/shops/1/reviews] status=403 content-type=application/json
+body (first 300 chars): {"error":"Invalid API key: should be in the format 'keystring:shared_secret'."} 

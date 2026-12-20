@@ -1,8 +1,17 @@
-# probe: walmart  run_at: 2026-12-19T18:28:05-06:00
+# probe: walmart  run_at: 2026-12-19T19:02:52-06:00
 
-===== walmart: documented terms (claim, not tested) =====
-Terms of Use forbid automated access. Official Reviews API is for Marketplace sellers about their own items only.
-
-===== walmart: robots.txt check for a review page =====
+===== walmart: robots.txt for a review page =====
 [robots] https://www.walmart.com/reviews/product/5113175776 -> ALLOWED for '*' agents
-Review page NOT fetched: terms forbid automated access.
+Review page NOT fetched.
+
+===== walmart: terms / docs text =====
+[robots] https://www.walmart.com/help/article/walmart-com-terms-of-use/3b75080af40340d6bbd596f116fae5a0 -> ALLOWED for '*' agents
+[GET https://www.walmart.com/help/article/walmart-com-terms-of-use/3b75080af40340d6bbd596f116fa] status=200 content-type=text/html; charset=utf-8
+[terms] https://www.walmart.com/help/article/walmart-com-terms-of-use/3b75080af40340d6bbd596f116fae5a0: 0 quote(s) for ['scrap', 'data mining', 'spider']
+
+===== walmart: terms / docs text =====
+[robots] https://developer.walmart.com/us-marketplace/docs/reviews-api-overview -> ALLOWED for '*' agents
+[GET https://developer.walmart.com/us-marketplace/docs/reviews-api-overview] status=200 content-type=text/html; charset=utf-8
+[terms] https://developer.walmart.com/us-marketplace/docs/reviews-api-overview: 2 quote(s) for ['seller', 'Marketplace']
+   > ...uides My Account Home Guides API Reference Changelog MCP What's New Recipes Help Deprecation Guide Reviews API overview Getting Started Introduction to Walmart Marketplace APIs Developer portal login experience Get an access token using Token API Retrieve access token details Get started as a seller Get started as an approved Sol...
+   > ...d Introduction to Walmart Marketplace APIs Developer portal login experience Get an access token using Token API Retrieve access token details Get started as a seller Get started as an approved Solution Provider Register and publish on the Walmart App Store Update a published app on the Walmart App Store Marketplace API supp...

@@ -3,7 +3,7 @@
 Claims to verify: ~10 pages x 50 = 500 review cap per storefront; the cap is
 per country, so looping countries multiplies volume."""
 import time
-from probes.common import get, section, dump, PAUSE
+from probes.common import get, section, dump, robots_allows, quote_terms, PAUSE
 
 NAME = "apple_appstore"
 APP_ID = "310633997"  # WhatsApp
@@ -19,6 +19,12 @@ def reviews_on(cc, page):
 
 
 def main():
+    section("robots.txt and Apple Media Services terms")
+    robots_allows(URL.format(cc="us", page=2, app=APP_ID))
+    quote_terms("https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+                ["to scrape, copy"], 1, 330)
+    time.sleep(PAUSE)
+
     section("Page-depth test (us): reviews per page, pages 1-11")
     counts = {}
     for page in range(1, 12):

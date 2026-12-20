@@ -1,0 +1,9 @@
+# probe: cpsc_saferproducts  run_at: 2026-12-19T19:04:38-06:00
+
+===== cpsc_saferproducts: robots.txt for a review page =====
+[robots] https://www.saferproducts.gov/robots.txt -> status 404
+Review page NOT fetched.
+
+===== cpsc_saferproducts: official API without credentials =====
+[GET https://www.saferproducts.gov/webapi/Cpsc.Cpsrms.Web.Api.svc/Incidents?$top=1&$format=json] status=401 content-type=text/html
+body (first 300 chars): <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmlns="http://www.w3.org/1999/xhtml"> <head> <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/> <title>401 - Unauthorized: Access is denied due to invalid cr
