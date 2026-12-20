@@ -1,0 +1,8 @@
+# probe: goodreads  run_at: 2026-12-19T18:28:41-06:00
+
+===== goodreads: documented terms (claim, not tested) =====
+Public API closed to new keys since Dec 2020. Terms forbid scraping.
+
+===== goodreads: robots.txt check for a review page =====
+[robots] https://www.goodreads.com/book/show/4671.The_Great_Gatsby -> ALLOWED for '*' agents
+Review page NOT fetched: terms forbid automated access.

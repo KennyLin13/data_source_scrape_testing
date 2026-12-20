@@ -1,0 +1,94 @@
+# probe: apple_appstore  run_at: 2026-12-19T18:29:50-06:00
+
+===== Page-depth test (us): reviews per page, pages 1-11 =====
+[GET https://itunes.apple.com/us/rss/customerreviews/page=1/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+page=1 reviews=0
+[GET https://itunes.apple.com/us/rss/customerreviews/page=2/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+page=2 reviews=50 oldest=2026-12-17T09:32:59-07:00
+[GET https://itunes.apple.com/us/rss/customerreviews/page=3/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+page=3 reviews=50 oldest=2026-12-16T18:20:39-07:00
+[GET https://itunes.apple.com/us/rss/customerreviews/page=4/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+page=4 reviews=50 oldest=2026-12-16T07:58:31-07:00
+[GET https://itunes.apple.com/us/rss/customerreviews/page=5/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+page=5 reviews=50 oldest=2026-12-15T20:16:27-07:00
+[GET https://itunes.apple.com/us/rss/customerreviews/page=6/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+page=6 reviews=50 oldest=2026-12-15T10:52:16-07:00
+[GET https://itunes.apple.com/us/rss/customerreviews/page=7/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+page=7 reviews=50 oldest=2026-12-14T20:03:40-07:00
+[GET https://itunes.apple.com/us/rss/customerreviews/page=8/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+page=8 reviews=50 oldest=2026-12-13T21:54:41-07:00
+[GET https://itunes.apple.com/us/rss/customerreviews/page=9/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+page=9 reviews=50 oldest=2026-12-13T09:52:28-07:00
+[GET https://itunes.apple.com/us/rss/customerreviews/page=10/id=310633997/sortby=mostrecent/jso] status=200 content-type=text/javascript; charset=UTF-8
+page=10 reviews=50 oldest=2026-12-12T09:00:03-07:00
+[GET https://itunes.apple.com/us/rss/customerreviews/page=11/id=310633997/sortby=mostrecent/jso] status=400 content-type=text/javascript; charset=UTF-8
+page=11 reviews=0
+total_reachable: 450
+
+===== Quirk check: feed URL with no page number =====
+[GET https://itunes.apple.com/us/rss/customerreviews/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+reviews: 50
+
+===== Per-country test: does each storefront give different reviews? =====
+[GET https://itunes.apple.com/us/rss/customerreviews/page=2/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+cc=us reviews=50 sample_title='About my account'
+[GET https://itunes.apple.com/gb/rss/customerreviews/page=2/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+cc=gb reviews=50 sample_title='Love having this on my desktop [MAC]'
+[GET https://itunes.apple.com/de/rss/customerreviews/page=2/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+cc=de reviews=50 sample_title='Reiter für Archivierte und Versteckte Chats ist schrecklich'
+[GET https://itunes.apple.com/jp/rss/customerreviews/page=2/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+cc=jp reviews=50 sample_title='Annoying app'
+overlap us/gb: 0 of 50
+[GET https://itunes.apple.com/us/rss/customerreviews/page=2/id=310633997/sortby=mostrecent/json] status=200 content-type=text/javascript; charset=UTF-8
+
+===== Sample review (raw) =====
+{
+  "author": {
+    "uri": {
+      "label": "https://itunes.apple.com/us/reviews/id1671646072"
+    },
+    "name": {
+      "label": "Fargo 1910"
+    },
+    "label": ""
+  },
+  "updated": {
+    "label": "2026-12-17T21:01:19-07:00"
+  },
+  "im:rating": {
+    "label": "1"
+  },
+  "im:version": {
+    "label": "26.49.75"
+  },
+  "id": {
+    "label": "14927001777"
+  },
+  "title": {
+    "label": "About my account"
+  },
+  "content": {
+    "label": "Subject: Request for Urgent Review of WhatsApp Business Account\n\nDear WhatsApp Support Team,\n\nMy WhatsApp Business account has been showing “Your account is in review” for the past 8 days.\n\nI kindly request that your team review my account and provide an update. WhatsApp Business is very important for communicating with my customers and managing my business.\n\nIf I have unknowingly violated any policy, I sincerely apologize. I would appreciate another opportunity to use my account.\n\nThank you for your time and assistance.\n\nKind regards.",
+    "attributes": {
+      "type": "text"
+    }
+  },
+  "link": {
+    "attributes": {
+      "rel": "related",
+      "href": "https://itunes.apple.com/us/review?id=310633997&type=Purple%20Software"
+    }
+  },
+  "im:voteSum": {
+    "label": "0"
+  },
+  "im:contentType": {
+    "attributes": {
+      "term": "Application",
+      "label": "Application"
+    }
+  },
+  "im:voteCount": {
+    "label": "0"
+  }
+}

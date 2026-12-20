@@ -1,0 +1,12 @@
+# probe: yelp  run_at: 2026-12-19T18:28:15-06:00
+
+===== yelp: documented terms (claim, not tested) =====
+Terms forbid scraping. Fusion API returns 3 excerpts (~160 chars) per business; paid plans only after trial.
+
+===== yelp: robots.txt check for a review page =====
+[robots] https://www.yelp.com/biz/tartine-bakery-san-francisco -> DISALLOWED for '*' agents
+Review page NOT fetched: terms forbid automated access.
+
+===== yelp: official API without credentials =====
+[GET https://api.yelp.com/v3/businesses/tartine-bakery-san-francisco/reviews] status=400 content-type=application/json
+body (first 300 chars): {"error": {"code": "VALIDATION_ERROR", "description": "Authorization is a required parameter.", "field": "Authorization", "instance": null}}

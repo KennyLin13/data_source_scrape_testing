@@ -1,0 +1,41 @@
+# probe: steam  run_at: 2026-12-19T18:30:30-06:00
+
+===== Legacy endpoint (documented as replaced) =====
+[GET https://store.steampowered.com/appreviews/730?json=1] status=302 content-type=text/html; charset=UTF-8
+redirects_to: https://store.steampowered.com/
+
+===== Current endpoint: 3 pages with cursor =====
+[GET https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/] status=200 content-type=application/json; charset=UTF-8
+query_summary: {'num_reviews': 20, 'review_score': 8, 'review_score_desc': 'Very Positive', 'total_positive': 1306468, 'total_negative': 232256, 'total_reviews': 1538724}
+page=1 got=20 new_unique=20 next_cursor='AoIFQFZWIaAAAAB+0pWcBw=='
+[GET https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/] status=200 content-type=application/json; charset=UTF-8
+page=2 got=20 new_unique=20 next_cursor='AoIFQFZhheAAAAB26cCgBw=='
+[GET https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/] status=200 content-type=application/json; charset=UTF-8
+page=3 got=20 new_unique=20 next_cursor='AoIFQFZhheAAAABxxMieBw=='
+
+===== Sample review (raw) =====
+{
+  "recommendationid": "243400599",
+  "author": {
+    "steamid": "76561197983864850",
+    "num_reviews": 1,
+    "playtime_forever": 122477,
+    "playtime_last_two_weeks": 1144,
+    "playtime_at_review": 122047,
+    "last_played": 1797620667
+  },
+  "language": "english",
+  "review": "Full of russians and east europe players that dont talk, little to no english and yells into the mic at random! everyone match is a gamble on what you are getting. Cheaters are everywhere!",
+  "timestamp_created": 1796816322,
+  "timestamp_updated": 1796816322,
+  "voted_up": false,
+  "votes_up": 2,
+  "votes_funny": 0,
+  "weighted_vote_score": 0.523809552192688,
+  "comment_count": 0,
+  "steam_purchase": true,
+  "received_for_free": false,
+  "written_during_early_access": false,
+  "primarily_steam_deck": false,
+  "refunded": false
+}

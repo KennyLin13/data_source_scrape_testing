@@ -1,0 +1,12 @@
+# probe: tripadvisor  run_at: 2026-12-19T18:28:21-06:00
+
+===== tripadvisor: documented terms (claim, not tested) =====
+Terms forbid scraping. Content API returns up to 5 most recent reviews per location, no pagination.
+
+===== tripadvisor: robots.txt check for a review page =====
+[robots] https://www.tripadvisor.com/Hotel_Review-g60763-d93589-Reviews.html -> ALLOWED for '*' agents
+Review page NOT fetched: terms forbid automated access.
+
+===== tripadvisor: official API without credentials =====
+[GET https://api.content.tripadvisor.com/api/v1/location/93589/reviews?language=en] status=401 content-type=application/json
+body (first 300 chars): {"message":"Unauthorized"}

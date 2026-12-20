@@ -1,0 +1,28 @@
+# probe: google_play  run_at: 2026-12-19T18:26:52-06:00
+
+===== Pagination depth test: 5 pages x 200 for com.whatsapp =====
+page=1 got=200 running_total=200 oldest_so_far=2026-12-18 14:29:37 more=True
+page=2 got=200 running_total=400 oldest_so_far=2026-12-18 12:27:39 more=True
+page=3 got=200 running_total=600 oldest_so_far=2026-12-18 10:58:23 more=True
+page=4 got=200 running_total=800 oldest_so_far=2026-12-18 09:33:40 more=True
+page=5 got=200 running_total=1000 oldest_so_far=2026-12-18 08:20:45 more=True
+
+===== Other categories (coverage check: bank, airline, retailer) =====
+com.chase.sig.android: got=3 first='good'
+com.delta.mobile.android: got=3 first='better service oriented to customers'
+com.walmart.android: got=3 first='great 👍'
+
+===== Sample review (raw) =====
+{
+  "reviewId": "1c8314e5-1530-4ca4-9da9-ffe8defd9b87",
+  "userName": "Jack Jenkins",
+  "userImage": "https://play-lh.googleusercontent.com/a-/ALV-UjXiOBhGbEM0LHzT2NhnO9RyBF2dev1ZVHHbuxs9hvzkgmbdyj9c",
+  "content": "great 👍",
+  "score": 5,
+  "thumbsUpCount": 0,
+  "reviewCreatedVersion": "26.42.3",
+  "at": "2026-12-18 18:18:25",
+  "replyContent": "Keeping the happy moments rolling!",
+  "repliedAt": "2026-12-19 02:39:18",
+  "appVersion": "26.42.3"
+}

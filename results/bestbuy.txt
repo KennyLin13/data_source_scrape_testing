@@ -1,0 +1,8 @@
+# probe: bestbuy  run_at: 2026-12-19T18:27:54-06:00
+
+===== Reviews endpoint without a key =====
+[GET https://api.bestbuy.com/v1/reviews(sku=6418599)] status=403 content-type=application/json
+body (first 300 chars):              {"errorCode":"403", "errorMessage":"We were unable to locate your API Key."}         
+
+===== Reviews endpoint with a key =====
+SKIPPED: BESTBUY_API_KEY not set (sign up at developer.bestbuy.com)

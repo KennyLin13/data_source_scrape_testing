@@ -1,0 +1,12 @@
+# probe: ebay  run_at: 2026-12-19T18:28:09-06:00
+
+===== ebay: documented terms (claim, not tested) =====
+User Agreement forbids scraping. Official APIs (Browse, Catalog, Feedback) return listings and seller feedback, not product review text.
+
+===== ebay: robots.txt check for a review page =====
+[robots] https://www.ebay.com/urw/product-reviews/19034243329 -> DISALLOWED for '*' agents
+Review page NOT fetched: terms forbid automated access.
+
+===== ebay: official API without credentials =====
+[GET https://api.ebay.com/buy/browse/v1/item_summary/search?q=headphones] status=403 content-type=text/html
+body (first 300 chars): <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Error Page | eBay</title></head><body><p><strong>SORRY</strong></p><p>Something went wrong on our end</p><p><code>0.3917

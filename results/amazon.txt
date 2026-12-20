@@ -1,0 +1,8 @@
+# probe: amazon  run_at: 2026-12-19T18:28:00-06:00
+
+===== amazon: documented terms (claim, not tested) =====
+Conditions of Use forbid robots/data mining. Product Advertising API does not return review text.
+
+===== amazon: robots.txt check for a review page =====
+[robots] https://www.amazon.com/product-reviews/B0BSHF7WHW/ -> ALLOWED for '*' agents
+Review page NOT fetched: terms forbid automated access.

@@ -1,0 +1,8 @@
+# probe: walmart  run_at: 2026-12-19T18:28:05-06:00
+
+===== walmart: documented terms (claim, not tested) =====
+Terms of Use forbid automated access. Official Reviews API is for Marketplace sellers about their own items only.
+
+===== walmart: robots.txt check for a review page =====
+[robots] https://www.walmart.com/reviews/product/5113175776 -> ALLOWED for '*' agents
+Review page NOT fetched: terms forbid automated access.

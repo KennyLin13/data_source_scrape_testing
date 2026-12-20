@@ -1,0 +1,32 @@
+# probe: cfpb  run_at: 2026-12-19T18:27:26-06:00
+
+===== Most recent complaints =====
+[GET https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/] status=200 content-type=application/json
+total_records: 19988450 licence: CC0 last_updated: 2026-12-19T12:00:00-05:00
+returned=25 with_narrative_text=0
+fields: ['company', 'company_public_response', 'company_response', 'complaint_id', 'date_received', 'date_sent_to_company', 'issue', 'product', 'state', 'sub_issue', 'sub_product', 'submitted_via', 'tags', 'timely', 'zip_code']
+
+===== Complaints from before 2026-08-14 =====
+[GET https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/] status=200 content-type=application/json
+total_records: 16875883 licence: CC0 last_updated: 2026-12-19T12:00:00-05:00
+returned=25 with_narrative_text=0
+fields: ['company', 'company_public_response', 'company_response', 'complaint_id', 'date_received', 'date_sent_to_company', 'issue', 'product', 'state', 'sub_issue', 'sub_product', 'submitted_via', 'tags', 'timely', 'zip_code']
+
+===== Sample record (raw) =====
+{
+  "product": "Credit reporting or other personal consumer reports",
+  "date_sent_to_company": "2026-08-02T00:03:11.000Z",
+  "issue": "Incorrect information on your report",
+  "sub_product": "Credit reporting",
+  "zip_code": "94538",
+  "tags": null,
+  "complaint_id": "24858853",
+  "timely": "Yes",
+  "company_response": "Closed with non-monetary relief",
+  "submitted_via": "Web",
+  "company": "EQUIFAX, INC.",
+  "date_received": "2026-08-01T23:59:44.000Z",
+  "state": "CA",
+  "company_public_response": null,
+  "sub_issue": "Information belongs to someone else"
+}
