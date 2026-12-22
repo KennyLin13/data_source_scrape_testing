@@ -1,0 +1,37 @@
+# What to collect and how.
+
+[defaults]
+min_interval_seconds = 1.0
+timeout_seconds = 20
+max_retries = 3
+backoff_seconds = 2.0
+max_pages = 5            # per target and run; 0 = no limit
+respect_robots = true
+
+# Each job is one source. Jobs are off unless enabled = true, and any [defaults]
+# value can be overridden inside a job.
+
+[[jobs]]
+source = "okendo"
+enabled = true
+targets = ["skims", "rhode", "purdy-and-figg", "manly-bands", "osea", "tula"]
+
+[jobs.options.stores]    # target name -> Okendo store ID
+skims = "2d5f0f02-fdee-4a3d-8b6c-e3922b07c7c9"
+rhode = "c1425370-2bd7-4f51-9691-b5e1139324d4"
+purdy-and-figg = "f5a962cb-2c86-4987-972a-037d29deb2eb"
+manly-bands = "de9e3aaf-f3d4-4008-b02a-fbc4b56856d5"
+osea = "2436f702-5490-40a5-b724-024af7e5953c"
+tula = "7e01b438-4182-41a3-b642-09a4aadb8a07"
+
+# Note: Feefo's API docs ask anyone who wants to batch-retrieve and self-host
+# reviews to contact them first. Keep max_pages small until that is settled.
+[[jobs]]
+source = "feefo"
+enabled = true
+targets = ["cotswold-outdoor", "simply-business"]
+min_interval_seconds = 5
+backoff_seconds = 15
+
+[jobs.options]
+since_period = "year"    # "all" = full history (hundreds of thousands per merchant)
