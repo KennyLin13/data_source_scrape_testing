@@ -27,8 +27,13 @@ class BaseSource(ABC):
     # reach reviews already collected.
     newest_first: bool = False
 
-    def __init__(self, options=None):
-        self.options = options or {}   # free-form settings from the config file
+    # Which slice of the reviews this job reads. Progress is tracked per view,
+    # so "latest" and "low_rated" jobs on one business don't confuse each other.
+    view: str = "latest"
+
+    def __init__(self, options=None, businesses=None):
+        self.options = options or {}         # the job's [jobs.options]
+        self.businesses = businesses or {}   # this source's [businesses.<source>] table
 
     @abstractmethod
     def first_request(self, target: str) -> Request:

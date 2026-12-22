@@ -3,7 +3,8 @@
 Its Storefront REST API (api.okendo.io/v1/stores/{store_id}) is the published
 interface the on-site widgets use; it answers without a key. Okendo's end-user
 terms allow automated access only "through our currently available, published
-interfaces that are provided by Okendo"."""
+interfaces that are provided by Okendo", and ban scraping without Okendo's
+written consent."""
 import re, time
 from probes.common import get, section, dump, robots_allows, quote_terms, PAUSE
 

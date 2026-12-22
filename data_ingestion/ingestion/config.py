@@ -20,9 +20,10 @@ class Settings:
 @dataclass
 class Job:
     source: str
-    targets: list[str]
+    targets: list[str]                  # which businesses; all of them if not given
     enabled: bool = False
     options: dict = field(default_factory=dict)
+    businesses: dict = field(default_factory=dict)
     settings: Settings = field(default_factory=Settings)
 
 
@@ -35,7 +36,7 @@ def _reject_unknown(given, allowed, where):
 def load_config(path) -> list[Job]:
     data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     setting_names = {f.name for f in fields(Settings)}
-    _reject_unknown(data, {"defaults", "jobs"}, "config")
+    _reject_unknown(data, {"defaults", "jobs", "businesses"}, "config")
     defaults = data.get("defaults", {})
     _reject_unknown(defaults, setting_names, "[defaults]")
 
@@ -43,9 +44,13 @@ def load_config(path) -> list[Job]:
     for number, entry in enumerate(data.get("jobs", []), 1):
         where = f"job {number}"
         _reject_unknown(entry, {"source", "targets", "enabled", "options"} | setting_names, where)
-        if not entry.get("source") or not isinstance(entry.get("targets"), list) or not entry["targets"]:
-            raise ValueError(f"{where} needs a source and a non-empty list of targets")
+        source = entry.get("source")
+        businesses = data.get("businesses", {}).get(source, {})
+        targets = entry.get("targets", list(businesses))
+        if not source or not targets:
+            raise ValueError(f"{where} needs a source with at least one business")
+        _reject_unknown(targets, businesses, f"{where} targets (not in [businesses.{source}])")
         overrides = {k: v for k, v in entry.items() if k in setting_names}
-        jobs.append(Job(entry["source"], entry["targets"], entry.get("enabled", False),
-                        entry.get("options", {}), Settings(**{**defaults, **overrides})))
+        jobs.append(Job(source, targets, entry.get("enabled", False), entry.get("options", {}), businesses,
+                        Settings(**{**defaults, **overrides})))
     return jobs

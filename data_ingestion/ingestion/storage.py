@@ -1,5 +1,5 @@
 """Where raw reviews and run progress are kept. Replaceable: the pipeline only
-uses the four public methods of a store."""
+uses the public methods of a store."""
 import hashlib
 import json
 import re
@@ -26,13 +26,13 @@ class JsonlStore:
         path = self._folder(source, target) / "seen_ids.txt"
         return set(path.read_text(encoding="utf-8").splitlines()) if path.exists() else set()
 
-    def history_complete(self, source, target) -> bool:
+    def history_complete(self, source, target, view) -> bool:
         """True if the last run left no gap between new and older reviews."""
-        path = self._folder(source, target) / "state.json"
+        path = self._folder(source, target) / f"state-{view}.json"
         return path.exists() and json.loads(path.read_text())["history_complete"]
 
-    def set_history_complete(self, source, target, value: bool):
-        path = self._folder(source, target) / "state.json"
+    def set_history_complete(self, source, target, view, value: bool):
+        path = self._folder(source, target) / f"state-{view}.json"
         path.write_text(json.dumps({"history_complete": value}))
 
     def save(self, source, target, records):
@@ -47,3 +47,9 @@ class JsonlStore:
                                    ensure_ascii=False) + "\n")
         with open(folder / "seen_ids.txt", "a", encoding="utf-8") as f:
             f.writelines(f"{r.record_id}\n" for r in records)
+
+    def save_results(self, results):
+        """One line per business and job, so later steps know what each run did."""
+        with open(self.root / "runs.jsonl", "a", encoding="utf-8") as f:
+            for r in results:
+                f.write(json.dumps({"run_id": self.run_id, **vars(r)}) + "\n")

@@ -13,9 +13,9 @@ Probe: [`probes/feefo.py`](../probes/feefo.py) · Raw output: [`results/feefo.tx
 **What it is:** UK review platform. Merchants invite **verified buyers** to rate the **product and the service separately**.
 
 ### Verified
-- **Docs**: Feefo's help centre shows plain GET calls with only `merchant_identifier` (quoted in results)
+- **Docs**: Feefo's help centre shows plain GET calls with only `merchant_identifier` (quoted in results). It also says the API is "not suitable as a means of batch retrieving review content if you plan to self-host the data" and to "contact us" for that ([source](https://help.feefo.com/knowledge-base/reviews-api-detail), read 2026-12-21)
 - **No key needed**; `robots.txt` allows `api.feefo.com`
-- **Volume**: Cotswold Outdoor: 14,092 reviews (8,969 service ratings, 17,739 product ratings); product pages 1 and 50 both full
+- **Volume**: Cotswold Outdoor: 14,092 reviews in the **last 12 months**, the API's default (8,969 service ratings, 17,739 product ratings); 497,752 in total with `since_period=all` (2026-12-21). Product pages 1 and 50 both full
 - **Services**: Simply Business (insurance): 320 service reviews
 - **Text rate**: 18/25 and 24/28 product ratings on two pages had text
 - **Fields**: product title, **SKU**, rating 1–5, text, ISO timestamp, `feefoVerified`
@@ -24,9 +24,9 @@ Probe: [`probes/feefo.py`](../probes/feefo.py) · Raw output: [`results/feefo.tx
 ### Caveats
 - Many big names (Argos, Screwfix, TUI, Direct Line) return *"'Closed' account"* → only current Feefo customers
 - UK-centric; volume uneven per merchant; sitemap last modified 2023
-- Merchant T&Cs have no scraping clause; no consumer terms page found → **ask Feefo for written OK for commercial / ML use**
+- Merchant T&Cs have no scraping clause; no consumer terms page found → **ask Feefo for written OK to store reviews and for commercial / ML use**
 
-**Use for: primary broad product + service source.**
+**Use for: primary broad product + service source, once Feefo agrees.**
 
 ---
 
@@ -34,7 +34,7 @@ Probe: [`probes/feefo.py`](../probes/feefo.py) · Raw output: [`results/feefo.tx
 ➕ *new: replaces the app stores*
 Probe: [`probes/okendo.py`](../probes/okendo.py) · Raw output: [`results/okendo.txt`](../results/okendo.txt)
 
-**What it is:** review platform behind thousands of Shopify consumer brands (apparel, beauty, home, jewelry, food …). Each brand's reviews are served by Okendo's **Storefront REST API**, the published interface its on-site widgets use.
+**What it is:** review platform behind thousands of Shopify consumer brands (apparel, beauty, home, jewelry, food …). Each brand's reviews are served by Okendo's **Storefront REST API**, the interface its on-site widgets use.
 
 ### Verified
 - **No key needed**: `api.okendo.io/v1/stores/{store_id}/reviews` and `/review_aggregate` answer without authentication
@@ -52,7 +52,7 @@ Probe: [`probes/okendo.py`](../probes/okendo.py) · Raw output: [`results/okendo
 - **Deep pagination**: cursor `nextUrl`, 100 per page; 5 pages = 500 unique reviews; `orderBy=date asc` reaches the **oldest reviews (2022-06-29)** → real history, not a rolling window
 - **Text**: 500 / 500 reviews had a body
 - **Fields**: rating 1–5, title, body, ISO timestamp, product ID + name, `isRecommended`, `isIncentivized`, helpful / unhelpful votes, language, reviewer country, `isVerified` buyer flag, optional reviewer attributes (e.g. age range, skin type)
-- **Terms** (Okendo end-user terms, quoted): no access "by any means (automated or otherwise) **other than through our currently available, published interfaces** that are provided by Okendo" → the Storefront API *is* such an interface. No clause on scraping, commercial use or AI found
+- **Terms** (Okendo end-user terms, quoted): no access "by any means (automated or otherwise) **other than through our currently available, published interfaces** that are provided by Okendo (and only pursuant to those terms and conditions)". The next clause bans: "**scrape the Services, and particularly scrape Content (as defined below) from the Services, without the express prior written consent of Okendo**" ([source](https://okendo.io/legal-end-users/), dated 2025-04-03) → **written consent needed**. Using the keyless API may count as a published interface, but only Okendo can confirm that. *An earlier version of this page wrongly said there was no scraping clause*
 - **Discovery**: a brand's store ID is on its public homepage; `find_store_id()` reads one page (robots permitting) and checks candidates against the API. 6 of 15 brands tried use Okendo
 
 ### Not verified / caveats
@@ -131,13 +131,15 @@ Probe: [`probes/reviews_io.py`](../probes/reviews_io.py) · Raw output: [`result
 ### Verified
 - `api.reviews.io/merchant/reviews?store=…` answers without a key; `robots.txt` allows it; pagination works (no overlap page 0 vs 5)
 - Volume: lookfantastic 1,439 · boohoo 1,803 · superdry 253 · gymshark 211 · the body shop 219
-- Terms page has no scraping / robot clause
+- Terms page has no scraping / robot clause, but bans anything that "harvests or otherwise collects information about others without their express consent" → drop names and user IDs
+- **Docs** for `api.reviews.io/reviews`: `type=store_review` "will work without an apikey" ([source](https://developer.reviews.io/reference/899f58c2c4431ec1000ec59a38b2916b.md), read 2026-12-21)
 
 ### Caveats
 - Low averages (lookfantastic 1.3, gymshark 1.7, boohoo 2.1) and `verified_buyer: "no"` → unclaimed company pages, not merchant-collected reviews
-- Official developer API is documented as needing store + API keys → the keyless endpoint is the public widget feed (**grey**)
+- Some pages are full of adverts posted as reviews (Currys, Samsung)
+- Silent on commercial and AI use → ask before relying on it
 
-**Backup only.**
+**Use for: service reviews of large companies, without reviewer names.**
 
 ---
 

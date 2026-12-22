@@ -2,36 +2,166 @@
 
 [defaults]
 min_interval_seconds = 1.0
-timeout_seconds = 20
+timeout_seconds = 30
 max_retries = 3
 backoff_seconds = 2.0
-max_pages = 5            # per target and run; 0 = no limit
+max_pages = 5            # per business and run, 100 reviews a page; 0 = no limit
 respect_robots = true
 
-# Each job is one source. Jobs are off unless enabled = true, and any [defaults]
-# value can be overridden inside a job.
+# --- Jobs -------------------------------------------------------------------
+# A job reads one source for every business listed for it further down (or only
+# some, with targets = ["skims"]). Jobs are off unless enabled = true, and any
+# [defaults] value can be overridden inside a job.
+
+# Note: Okendo's terms ban scraping without their written consent, which we do
+# not have yet. To stop collecting from Okendo, set enabled = false in its jobs.
+[[jobs]]
+source = "okendo"
+enabled = true
+max_pages = 3
+
+# Most reviews are 5 stars. These jobs collect 1, 2 and 3 stars on purpose, so a
+# model also sees enough unhappy and lukewarm customers.
+[[jobs]]
+source = "okendo"
+enabled = true
+max_pages = 8
+options = { start_rating = 1 }
 
 [[jobs]]
 source = "okendo"
 enabled = true
-targets = ["skims", "rhode", "purdy-and-figg", "manly-bands", "osea", "tula"]
+max_pages = 4
+options = { start_rating = 2 }
 
-[jobs.options.stores]    # target name -> Okendo store ID
-skims = "2d5f0f02-fdee-4a3d-8b6c-e3922b07c7c9"
-rhode = "c1425370-2bd7-4f51-9691-b5e1139324d4"
-purdy-and-figg = "f5a962cb-2c86-4987-972a-037d29deb2eb"
-manly-bands = "de9e3aaf-f3d4-4008-b02a-fbc4b56856d5"
-osea = "2436f702-5490-40a5-b724-024af7e5953c"
-tula = "7e01b438-4182-41a3-b642-09a4aadb8a07"
+[[jobs]]
+source = "okendo"
+enabled = true
+max_pages = 5
+options = { start_rating = 3 }
 
 # Note: Feefo's API docs ask anyone who wants to batch-retrieve and self-host
 # reviews to contact them first. Keep max_pages small until that is settled.
 [[jobs]]
 source = "feefo"
 enabled = true
-targets = ["cotswold-outdoor", "simply-business"]
+max_pages = 5
 min_interval_seconds = 5
 backoff_seconds = 15
+options = { since_period = "year" }
 
-[jobs.options]
-since_period = "year"    # "all" = full history (hundreds of thousands per merchant)
+[[jobs]]
+source = "feefo"
+enabled = true
+max_pages = 6
+min_interval_seconds = 5
+backoff_seconds = 15
+options = { since_period = "all", ratings = [1, 2, 3] }
+
+[[jobs]]
+source = "reviews_io"
+enabled = true
+max_pages = 10
+
+# --- Businesses -------------------------------------------------------------
+# To add one, add a line. The category is used later to check variety.
+
+[businesses.okendo]      # store_id: in the source of the brand's homepage
+kytebaby = { category = "baby_kids", store_id = "830f9883-c8b2-4db3-95ef-fdbd24027bda" }
+littlesleepies = { category = "baby_kids", store_id = "c15499ea-3d11-4da9-886e-c851fc390e32" }
+poshpeanut = { category = "baby_kids", store_id = "c47117d6-4a67-4b38-95ad-48454e730885" }
+drsquatch = { category = "beauty", store_id = "3879f846-c4e9-4a83-b3c9-1279bffa85ad" }
+harrys = { category = "beauty", store_id = "dcf33a5d-d1de-4618-9f28-65b603c231f0" }
+iliabeauty = { category = "beauty", store_id = "550b6084-aac6-4dff-b1a6-c8fa868213a0" }
+kosas = { category = "beauty", store_id = "cd7260c8-fd9a-4a52-8658-a5438ce73cf1" }
+osea = { category = "beauty", store_id = "2436f702-5490-40a5-b724-024af7e5953c" }
+rhode = { category = "beauty", store_id = "c1425370-2bd7-4f51-9691-b5e1139324d4" }
+tula = { category = "beauty", store_id = "7e01b438-4182-41a3-b642-09a4aadb8a07" }
+cutsclothing = { category = "clothing", store_id = "c5fa7ba7-b8ba-473b-a147-cee75ff04513" }
+girlfriend = { category = "clothing", store_id = "4cfbaa63-f2fb-40e2-920f-ed2f072cbf53" }
+honeylove = { category = "clothing", store_id = "2ab0f86f-e062-45b1-8ad0-2cebbc0bec53" }
+knix = { category = "clothing", store_id = "35023709-16fd-43d6-b784-85a821f83db1" }
+outdoorvoices = { category = "clothing", store_id = "b3afddc1-5142-40fd-8da0-9bb8572d023b" }
+skims = { category = "clothing", store_id = "2d5f0f02-fdee-4a3d-8b6c-e3922b07c7c9" }
+tentree = { category = "clothing", store_id = "4e2a00e2-8aba-44d1-85f3-7b28e4d210ab" }
+hellotushy = { category = "electronics", store_id = "60223529-c49c-4836-a91c-b46e5fa99ac8" }
+shopbala = { category = "fitness", store_id = "385f5c45-4293-4089-a170-18ed8f59ec17" }
+graza = { category = "food", store_id = "0d883bfa-7fe3-4872-8bfd-59bb8b4d9477" }
+magicspoon = { category = "food", store_id = "ac20e360-32b7-413e-913c-78f3315140ab" }
+mudwtr = { category = "food", store_id = "9c9e40bd-510e-46f4-bfdd-65b47996cdf6" }
+kizik = { category = "footwear", store_id = "c69221e8-b62e-479c-a840-a633fa863a2b" }
+bearaby = { category = "home", store_id = "8f4e8201-fa6a-4840-ac28-5e86148fb514" }
+blueland = { category = "home", store_id = "e6d9f49e-7e6c-4065-9eab-110a3e81ece4" }
+cozyearth = { category = "home", store_id = "db706fba-ba68-4327-8427-31a0cc53e58b" }
+purdy-and-figg = { category = "home", store_id = "f5a962cb-2c86-4987-972a-037d29deb2eb" }
+manly-bands = { category = "jewelry", store_id = "de9e3aaf-f3d4-4008-b02a-fbc4b56856d5" }
+brumate = { category = "kitchen", store_id = "64fdab67-9789-4d89-bfa4-42a4cef5e5d8" }
+carawayhome = { category = "kitchen", store_id = "e11bac5b-4ad4-4bb9-b962-76af7ccaf3a5" }
+greatjonesgoods = { category = "kitchen", store_id = "153408d3-4c03-4359-b807-84563ef03e34" }
+misen = { category = "kitchen", store_id = "16d5d811-f7ad-4ebb-9062-63b30c6f86e3" }
+simplemodern = { category = "kitchen", store_id = "c03ada8f-65da-41db-a8fa-53a05e2eca46" }
+monos = { category = "outdoor_travel", store_id = "df06533d-e973-4eb5-a5d4-f5ee5d442ce1" }
+rumpl = { category = "outdoor_travel", store_id = "50233c8e-a920-441b-a8b0-e259f467a542" }
+fablepets = { category = "pets", store_id = "d96e9888-bbe3-4eb6-86eb-61b65dba303d" }
+nativepet = { category = "pets", store_id = "15ab5c73-f607-4ce7-92f4-b81d74513896" }
+tuftandpaw = { category = "pets", store_id = "14ec1587-762a-43d4-909b-15a6851ee2f0" }
+wildone = { category = "pets", store_id = "be9bf460-1add-4639-b312-c5e7c68535df" }
+1stphorm = { category = "supplements", store_id = "e73ec6e7-ee2e-40b9-ac31-5e6166363e86" }
+bloomnu = { category = "supplements", store_id = "289a40ef-f60f-4333-9451-c9e99e8b0a7a" }
+ritual = { category = "supplements", store_id = "376f5469-15c3-4f26-8731-b439bf3afbd8" }
+
+[businesses.feefo]       # the merchant's name in its feefo.com/en-GB/reviews/ address
+cotswold-outdoor = { category = "outdoor_travel" }
+simply-business = { category = "insurance" }
+bluecrest-wellness = { category = "health_services" }
+nationwide-vehicle-contracts = { category = "automotive" }
+wipertech-nz = { category = "automotive" }
+royal-academy-online-shop = { category = "retail" }
+sportsbreaks = { category = "travel" }
+brightwater-holidays = { category = "travel" }
+inntravel-ltd = { category = "travel" }
+gullivers-travel = { category = "travel" }
+
+[businesses.reviews_io]  # the store's name in its reviews.io address
+# Left out: currys and samsung, whose pages are full of scam adverts.
+lookfantastic = { category = "retail" }
+boohoo = { category = "retail" }
+gymshark = { category = "retail" }
+superdry = { category = "retail" }
+the-body-shop = { category = "retail" }
+asos = { category = "retail" }
+missguided = { category = "retail" }
+jd-sports = { category = "retail" }
+very = { category = "retail" }
+ikea = { category = "retail" }
+zara = { category = "retail" }
+beauty-bay = { category = "retail" }
+zavvi = { category = "retail" }
+myprotein = { category = "retail" }
+dell = { category = "electronics" }
+ebay = { category = "marketplace" }
+groupon = { category = "marketplace" }
+wowcher = { category = "marketplace" }
+stubhub = { category = "marketplace" }
+ticketmaster = { category = "marketplace" }
+hermes = { category = "delivery" }
+yodel = { category = "delivery" }
+royal-mail = { category = "delivery" }
+dhl = { category = "delivery" }
+parcelforce = { category = "delivery" }
+british-airways = { category = "travel" }
+easyjet = { category = "travel" }
+ryanair = { category = "travel" }
+tui = { category = "travel" }
+just-eat = { category = "food_delivery" }
+vodafone = { category = "telecom" }
+ee = { category = "telecom" }
+three = { category = "telecom" }
+sky = { category = "telecom" }
+bt = { category = "telecom" }
+british-gas = { category = "energy" }
+octopus-energy = { category = "energy" }
+eon = { category = "energy" }
+paypal = { category = "finance" }
+barclays = { category = "finance" }
+halfords = { category = "automotive" }

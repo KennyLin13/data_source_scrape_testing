@@ -1,7 +1,9 @@
 """Feefo: verified-buyer reviews of products and services.
 
-Targets are Feefo merchant identifiers. Each record is one customer's feedback,
-which can hold a service review and several product reviews.
+Businesses are Feefo merchant identifiers. Each record is one customer's
+feedback, which can hold a service review and several product reviews.
+options.since_period: "year" or "all".
+options.ratings: such as [1, 2, 3], to collect only those star ratings.
 
 Feefo's API docs say to contact them before using this API to batch-retrieve
 and self-host reviews."""
@@ -18,6 +20,13 @@ class FeefoSource(BaseSource):
     # order, which is why pages are the maximum size of 100.
     newest_first = True
 
+    def __init__(self, options=None, businesses=None):
+        super().__init__(options, businesses)
+        self.ratings = self.options.get("ratings", [])
+        if self.ratings:
+            self.view = "low_rated"
+            self.newest_first = False   # newest first only within each rating
+
     def first_request(self, target):
         return Request("https://api.feefo.com/api/20/reviews/all", {
             "merchant_identifier": target,
@@ -25,6 +34,7 @@ class FeefoSource(BaseSource):
             "since_period": self.options.get("since_period", "year"),
             "page_size": 100,
             "page": 1,
+            **({"rating": self.ratings[0]} if self.ratings else {}),
         })
 
     def parse_records(self, response, target):
@@ -43,6 +53,8 @@ class FeefoSource(BaseSource):
 
     def next_request(self, response, request, target):
         page = request.params["page"]
-        if page >= response.json()["summary"]["meta"]["pages"]:
-            return None
-        return Request(request.url, {**request.params, "page": page + 1})
+        if page < response.json()["summary"]["meta"]["pages"]:
+            return Request(request.url, {**request.params, "page": page + 1})
+        # This rating is finished: move on to the next one, if any.
+        remaining = [r for r in self.ratings if r > request.params["rating"]]
+        return Request(request.url, {**request.params, "page": 1, "rating": min(remaining)}) if remaining else None

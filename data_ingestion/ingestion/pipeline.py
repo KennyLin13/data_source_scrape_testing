@@ -6,7 +6,7 @@ from ingestion import registry
 from ingestion.http_client import HttpClient
 
 log = logging.getLogger(__name__)
-MAX_EMPTY_PAGES = 3
+MAX_STALLED_PAGES = 3   # pages in a row that are empty or repeat this run's reviews
 
 
 class PaginationError(Exception):
@@ -17,6 +17,7 @@ class PaginationError(Exception):
 class Result:
     source: str
     target: str
+    view: str = ""
     pages: int = 0
     new_records: int = 0
     stopped_because: str = ""
@@ -26,11 +27,11 @@ class Result:
 def collect_target(source, target, client, store, max_pages, result):
     """Collect one target page by page, saving each page as it arrives."""
     known = store.known_ids(source.name, target)
-    can_stop_early = source.newest_first and store.history_complete(source.name, target)
+    can_stop_early = source.newest_first and store.history_complete(source.name, target, source.view)
     # Stays False if this run is interrupted, so the next run looks for the gap.
-    store.set_history_complete(source.name, target, False)
+    store.set_history_complete(source.name, target, source.view, False)
 
-    seen_this_run, empty_pages = set(), 0
+    seen_this_run, stalled_pages = set(), 0
     request = source.first_request(target)
     while True:
         response = client.fetch(request)
@@ -49,17 +50,15 @@ def collect_target(source, target, client, store, max_pages, result):
         if page and can_stop_early and page.keys() <= known:
             result.stopped_because = "caught up with earlier run"
             break
-        if page and page.keys() <= seen_this_run:
-            raise PaginationError("the same reviews came back twice; is the page parameter ignored?")
-        empty_pages = 0 if page else empty_pages + 1
-        if empty_pages == MAX_EMPTY_PAGES:
-            raise PaginationError(f"{MAX_EMPTY_PAGES} empty pages in a row")
+        stalled_pages = stalled_pages + 1 if page.keys() <= seen_this_run else 0
+        if stalled_pages == MAX_STALLED_PAGES:
+            raise PaginationError(f"{MAX_STALLED_PAGES} pages in a row were empty or repeats")
         if max_pages and result.pages >= max_pages:
             result.stopped_because = "max_pages reached"
             return
         seen_this_run |= page.keys()
         request = following
-    store.set_history_complete(source.name, target, True)
+    store.set_history_complete(source.name, target, source.view, True)
 
 
 def run_jobs(jobs, store, make_client=HttpClient) -> list[Result]:
@@ -69,10 +68,10 @@ def run_jobs(jobs, store, make_client=HttpClient) -> list[Result]:
         if not job.enabled:
             log.info("skipping disabled job: %s", job.source)
             continue
-        source = registry.create(job.source, job.options)
+        source = registry.create(job.source, job.options, job.businesses)
         client = make_client(job.settings)
         for target in job.targets:
-            result = Result(job.source, target)
+            result = Result(job.source, target, source.view)
             try:
                 collect_target(source, target, client, store, job.settings.max_pages, result)
             except Exception as error:

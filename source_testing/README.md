@@ -9,15 +9,19 @@ permitted** method. Every claim was tested by a probe on **2026-12-19**.
 
 | Role | Source | Why | New data | Details |
 |---|---|---|---|---|
-| **Primary: products + services** | **Feefo** | Verified-buyer reviews with separate product and service ratings, SKUs, documented keyless API, 3,760 merchants across retail, travel, insurance, finance, property. UK-centric. | **Continuous**: newest reviews 1–5 days old; older reviews stay available | [feefo](docs/data_retrieved.md#feefo) |
-| **Primary: consumer products** | **Okendo** | Published keyless API behind thousands of Shopify brands; deep history (back to 2022), 100% review text, product IDs, verified-buyer flag. Skims alone: 325k reviews. US DTC brands, products only. | **Continuous**: newest review same day; ~150/day for one brand (Rhode); older reviews stay available | [okendo](docs/data_retrieved.md#okendo) |
+| **Primary: products + services** | **Feefo** | Verified-buyer reviews with separate product and service ratings, SKUs, keyless API, 3,760 merchants across retail, travel, insurance, finance, property. UK-centric. **Feefo asks to be contacted before its reviews are stored in bulk.** | **Continuous**: newest reviews 1–5 days old. Returns the last 12 months unless `since_period=all` is set | [feefo](docs/data_retrieved.md#feefo) |
+| **On hold until Okendo consents: consumer products** | **Okendo** | **Terms ban scraping without Okendo's written consent.** Technically strong: keyless API behind thousands of Shopify brands; deep history (back to 2022), 100% review text, product IDs, verified-buyer flag. Skims alone: 325k reviews. US DTC brands, products only. | **Continuous**: newest review same day; ~150/day for one brand (Rhode); older reviews stay available | [okendo](docs/data_retrieved.md#okendo) |
 | Services complement | Inside Airbnb | 124 cities, CC BY 4.0, real hospitality reviews. No star ratings. | **Quarterly** snapshots (latest Sep–Nov 2026); full review history in each | [inside_airbnb](docs/data_retrieved.md#inside-airbnb) |
 | Product-complaint complement | NHTSA | Public US data, owner narratives per vehicle model. | **Daily**: bulk file updated 2026-12-19; newest complaint filed 2 days earlier | [nhtsa](docs/data_retrieved.md#nhtsa-vehicle-complaints) |
 | Development only | Amazon Reviews 2023, Google Local 2021 | Large and rich, but research-only / no licence. | None (fixed snapshots) | [datasets](docs/datasets.md) |
 
 *New-data column is based on the newest timestamps and recent review rates seen in a single run on 2026-12-19; a second run a few days later would confirm the rate directly.*
 
-**Before scaling:** get written OK from Feefo (and ideally Okendo) for commercial / ML use.
+**Before scaling:** get written consent from Okendo and Feefo, covering storage and commercial / ML use.
+
+**Corrected on 2026-12-21:** this page used to say that Okendo's terms allow collection. They don't: they ban scraping
+"without the express prior written consent of Okendo". It also overstated Feefo's permission, gave its 12-month review count as
+the total, and said the REVIEWS.io API needs keys.
 
 **Removed: Google Play and Apple App Store.** Both work technically but conflict with their terms:
 Apple bans automated analysis **and** AI training; Google's `robots.txt` blocks the endpoint the scraper uses and its Terms make that binding.
@@ -43,12 +47,12 @@ python -m probes.run_all okendo feefo # selected probes
 
 | Source | Evidence | Covers | Result | Permission | Verdict |
 |---|---|---|---|---|---|
-| [**Feefo**](docs/data_retrieved.md#feefo) | ✅ | Products + services | 14k reviews / retailer; 16/20 sampled merchants have reviews | Keyless API documented by Feefo | **Primary** |
-| [**Okendo**](docs/data_retrieved.md#okendo) | ✅ | Consumer products | 29k–325k reviews / brand; history to 2022 | Published interface; terms allow it | **Primary** |
+| [**Feefo**](docs/data_retrieved.md#feefo) | ✅ | Products + services | One retailer: 14k reviews in 12 months, 498k in total; 16/20 sampled merchants have reviews | Keyless, but docs ask to be contacted before storing reviews in bulk | **Primary, once Feefo agrees** |
+| [**Okendo**](docs/data_retrieved.md#okendo) | ✅ | Consumer products | 29k–325k reviews / brand; history to 2022 | **Terms ban scraping without written consent** | **On hold until Okendo consents** |
 | [Inside Airbnb](docs/data_retrieved.md#inside-airbnb) | ✅ | Hospitality | 30k reviews for one city | CC BY 4.0 | Complement |
 | [NHTSA](docs/data_retrieved.md#nhtsa-vehicle-complaints) | ✅ | Vehicles | 72–445 complaints / model, daily file | US gov, public | Complement |
 | [Trusted Shops](docs/data_retrieved.md#trusted-shops) | ✅ | EU online shops | Median 713 reviews / shop, but API returns **only newest 10** | Keyless; terms silent | Backup |
-| [Reviews.io](docs/data_retrieved.md#reviewsio) | ✅ | Retail brands | 211–1,803 / brand, unverified reviewers | Widget feed; official API needs keys | Backup |
+| [Reviews.io](docs/data_retrieved.md#reviewsio) | ✅ | Large companies, mostly services | 41–75,093 / company, mostly unverified; some pages full of spam | Docs: store reviews work without a key; terms ban collecting information about people | Services, without names |
 | [openFDA](docs/data_retrieved.md#openfda-device-reports) | ✅ | Medical devices | 365k reports / 60 days, manufacturer-written | CC0 | Niche |
 | [Bluesky](docs/data_retrieved.md#bluesky) | ✅ | Social mentions | ~24 posts / query, no ratings | Terms silent | Not reviews |
 | [CFPB live](docs/data_retrieved.md#cfpb-complaints-live-api) | ✅ | Financial services | 20M records, **0 with text** | CC0 | Metadata only |
