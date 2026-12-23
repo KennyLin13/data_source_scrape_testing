@@ -5,25 +5,31 @@ structure them, and store them in a relational database.
 
 | Step | Status | Where |
 |---|---|---|
-| 1. Identify data sources | Done; permission still needed from Okendo and Feefo | [source_testing/](source_testing/README.md) |
-| 2. Automated ingestion | Working | [data_ingestion/](data_ingestion/README.md) |
+| 1. Identify data sources | Candidates for larger commercial sources [listed](source_testing/docs/commercial_candidates.md); access to be requested | [source_testing/](source_testing/README.md) |
+| 2. Automated ingestion | Working; only REVIEWS.io is switched on | [data_ingestion/](data_ingestion/README.md) |
 | 3. Database | Working, SQLite | [database/](database/README.md) |
 | 4. Cleaning and loading | Working | [data_cleaning/](data_cleaning/README.md) |
 
-**Result on 2026-12-21:** 105,119 clean reviews of 93 businesses in the database, and a
-balanced training file of 53,430 reviews.
+## What can be used now
+Status on 2026-12-23. Okendo was switched off and taken out of the training files.
 
-> **Before using this data:** Okendo's terms ban scraping without its written consent, and
-> Feefo asks to be contacted before its reviews are stored in bulk. Neither has agreed yet.
-> Okendo supplies two thirds of the reviews.
+| Part | Can be used? |
+|---|---|
+| Collector, cleaning steps, database | **Yes.** They don't depend on any one source: a new source needs one collector file and one mapping function |
+| REVIEWS.io: 29,293 reviews | **With care.** Commercial use is not addressed, and some text [names people](data_cleaning/README.md#personal-information-in-reviewsio) |
+| Feefo: 5,334 reviews | **Paused.** Existing reviews are still in the training files; nothing new is collected until Feefo explains its storage conditions |
+| Okendo: 70,492 reviews | **No.** Needs written consent. Still stored locally, but not used |
+
+**Training files without Okendo:** 33,351 usable reviews of 51 businesses. Only 805 are neutral, so
+the balanced file has 2,415. [Balanced and real ratings compared](data_cleaning/README.md#balanced-sample-and-real-ratings).
 
 ## Sources
 
 | Source | Businesses | Clean reviews | Covers | Permission |
 |---|---|---|---|---|
-| Okendo | 42 | 70,492 | Products: clothing, beauty, home, food, pets | **Written consent needed** |
+| Okendo | 42 | 70,492 | Products: clothing, beauty, home, food, pets | **On hold: written consent needed** |
 | REVIEWS.io | 41 | 29,293 | Services: delivery, telecom, energy, travel, retail | API docs allow store reviews without a key; terms ban collecting information about people, so names are dropped. Commercial use not addressed |
-| Feefo | 10 | 5,334 | Services and products: travel, insurance, health, cars | **Contact them first** |
+| Feefo | 10 | 5,334 | Services and products: travel, insurance, health, cars | **Paused: contact them first** |
 
 Currys and Samsung on REVIEWS.io were tried and removed, because many of their positive
 "reviews" were adverts. How the sources were chosen: [source_testing/](source_testing/README.md).
@@ -73,14 +79,15 @@ There is no table of reviewers, because names are personal data that training do
 | Does loading twice change anything? | No, the database is identical |
 | Does the whole process work from an empty start? | Yes, on 2 Okendo brands: collected, cleaned and loaded, with all health checks passing |
 | Health checks on the database | 11 of 11 pass |
-| Cleaning tests with deliberately bad data | 15 of 15 pass |
-| Can a model learn from it? | Yes. A simple trial model (word counts) got 77% right on 5,401 unseen reviews; guessing gives about 33% |
+| Cleaning tests with deliberately bad data | 16 of 16 pass |
+| Are the switched-off sources really off? | Yes. Running them makes no requests, and neither training file has an Okendo review |
+| Can a model learn from it without Okendo? | Partly. A simple trial model (word counts) got 75% right on 268 unseen balanced reviews. Trained on the unbalanced file it got 94%, but found only 4 of 91 neutral reviews |
 
 The trial model was a one-off check and is not in this repo.
 
 ## Limits
-- Star shares do not show how satisfied customers are, because low ratings were collected on purpose.
-- About 95% of the neutral training reviews are Okendo product reviews. A model will be weaker on neutral service reviews, and without Okendo there would be few neutral examples.
+- Star shares in the training files do not show how satisfied customers are.
+- Without Okendo there are few neutral reviews (805) and few product reviews.
 - Some people pick stars that don't match their words, and new kinds of spam can get past the filter.
 - Okendo and Feefo raw files contain reviewer names. They stay on the local computer. Names written inside a review are not removed.
 - Everything was collected in one evening, so reliability over weeks is not proven yet.
@@ -92,5 +99,5 @@ source myenv/bin/activate
 (cd data_ingestion && python -m ingestion run)   # collect new reviews
 python -m data_cleaning load                     # clean them and load the database
 python -m data_cleaning report                   # check the result
-python -m data_cleaning export                   # write the training file
+python -m data_cleaning export                   # write the training files
 ```

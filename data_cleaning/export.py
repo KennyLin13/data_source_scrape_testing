@@ -1,5 +1,7 @@
-"""Writes the reviews to use for training: English, at least MIN_WORDS words,
-no repeated texts, and equal numbers of negative, neutral and positive."""
+"""Writes the reviews to use for training: English, at least MIN_WORDS words, no
+repeated texts, and nothing from a source that is ON_HOLD. There are two files:
+one with everything usable, and one with equal numbers of negative, neutral and
+positive. Neither shows how satisfied customers really are (see the README)."""
 import hashlib
 import json
 from collections import Counter, defaultdict
@@ -7,6 +9,7 @@ from pathlib import Path
 
 from data_cleaning.text import fingerprint
 
+ON_HOLD = {"okendo"}   # no permission yet: never exported, even if in the database
 MIN_WORDS = 3
 QUERY = """
     SELECT s.name AS source, b.name AS business, b.category, r.review_type, r.rating, r.title, r.body, r.external_id
@@ -34,24 +37,30 @@ def choose(rows, size):
     return chosen[:size]
 
 
-def export(db, path) -> Counter:
-    by_label, texts = defaultdict(list), set()
-    for row in db.execute(QUERY + " ORDER BY r.reviewed_at, r.review_id"):
-        key = fingerprint(row["body"])
-        if len(row["body"].split()) >= MIN_WORDS and key not in texts:
-            texts.add(key)
-            by_label[label(row["rating"])].append(dict(row))
-    size = min((len(by_label[name]) for name in ("negative", "neutral", "positive")))
-
+def write(path, rows) -> Counter:
     counts = Counter()
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        for name in ("negative", "neutral", "positive"):
-            for row in choose(by_label[name], size):
-                part = stable_number("split", fingerprint(row["body"])) % 10
-                split = "test" if part == 0 else "validation" if part == 1 else "train"
-                counts[split, name] += 1
-                f.write(json.dumps({"text": row["body"], "label": name, "split": split, **{
-                    k: row[k] for k in ("title", "rating", "source", "business", "category", "review_type")}},
-                    ensure_ascii=False) + "\n")
+        for row in rows:
+            part = stable_number("split", fingerprint(row["body"])) % 10
+            split = "test" if part == 0 else "validation" if part == 1 else "train"
+            name = label(row["rating"])
+            counts[split, name] += 1
+            f.write(json.dumps({"text": row["body"], "label": name, "split": split, **{
+                k: row[k] for k in ("title", "rating", "source", "business", "category", "review_type")}},
+                ensure_ascii=False) + "\n")
     return counts
+
+
+def export(db, balanced_path, unbalanced_path) -> dict:
+    by_label, texts = {name: [] for name in ("negative", "neutral", "positive")}, set()
+    for row in db.execute(QUERY + " ORDER BY r.reviewed_at, r.review_id"):
+        key = fingerprint(row["body"])
+        if row["source"] not in ON_HOLD and len(row["body"].split()) >= MIN_WORDS and key not in texts:
+            texts.add(key)
+            by_label[label(row["rating"])].append(dict(row))
+    size = min(map(len, by_label.values()))
+    return {
+        "balanced": write(balanced_path, [row for rows in by_label.values() for row in choose(rows, size)]),
+        "unbalanced": write(unbalanced_path, [row for rows in by_label.values() for row in rows]),
+    }

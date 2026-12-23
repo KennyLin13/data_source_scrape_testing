@@ -13,38 +13,39 @@ respect_robots = true
 # some, with targets = ["skims"]). Jobs are off unless enabled = true, and any
 # [defaults] value can be overridden inside a job.
 
-# Note: Okendo's terms ban scraping without their written consent, which we do
-# not have yet. To stop collecting from Okendo, set enabled = false in its jobs.
+# ON HOLD: Okendo's terms ban scraping without their written consent, which we do
+# not have. Keep its jobs off until we do. Its stored reviews are also kept out of
+# the training files (ON_HOLD in data_cleaning/export.py).
 [[jobs]]
 source = "okendo"
-enabled = true
+enabled = false
 max_pages = 3
 
 # Most reviews are 5 stars. These jobs collect 1, 2 and 3 stars on purpose, so a
 # model also sees enough unhappy and lukewarm customers.
 [[jobs]]
 source = "okendo"
-enabled = true
+enabled = false
 max_pages = 8
 options = { start_rating = 1 }
 
 [[jobs]]
 source = "okendo"
-enabled = true
+enabled = false
 max_pages = 4
 options = { start_rating = 2 }
 
 [[jobs]]
 source = "okendo"
-enabled = true
+enabled = false
 max_pages = 5
 options = { start_rating = 3 }
 
-# Note: Feefo's API docs ask anyone who wants to batch-retrieve and self-host
-# reviews to contact them first. Keep max_pages small until that is settled.
+# PAUSED: Feefo's API docs ask anyone who wants to batch-retrieve and self-host
+# reviews to contact them first. Off until Feefo has explained its conditions.
 [[jobs]]
 source = "feefo"
-enabled = true
+enabled = false
 max_pages = 5
 min_interval_seconds = 5
 backoff_seconds = 15
@@ -52,7 +53,7 @@ options = { since_period = "year" }
 
 [[jobs]]
 source = "feefo"
-enabled = true
+enabled = false
 max_pages = 6
 min_interval_seconds = 5
 backoff_seconds = 15

@@ -5,6 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from data_cleaning import pipeline, report, text
 from data_cleaning.export import export
@@ -153,15 +154,25 @@ class Database(unittest.TestCase):
         self.db.execute("UPDATE reviews SET body = 'mail me@site.com <br> now', reviewed_at = '01/02/2026'")
         self.assertEqual(sum(1 for bad in report.run_checks(self.db).values() if bad), 3)
 
+    def export(self):
+        paths = [Path(self.folder.name) / name for name in ("balanced.jsonl", "unbalanced.jsonl")]
+        export(self.db, *paths)
+        return [[json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] for path in paths]
+
     def test_training_export_is_balanced_and_unique(self):
         self.load(*[okendo(f"{stars}-{i}", f"Review number {i} with {stars} stars", stars)
                     for stars in (1, 3, 5) for i in range(stars * 5)], okendo("fr", "Très bon produit, je suis très content "
                     "de cet achat et de la livraison", 1))
-        path = Path(self.folder.name) / "training.jsonl"
-        export(self.db, path)
-        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
-        self.assertEqual([sum(r["label"] == name for r in rows) for name in ("negative", "neutral", "positive")], [5, 5, 5])
-        self.assertEqual(len({r["text"] for r in rows}), 15)
+        with mock.patch("data_cleaning.export.ON_HOLD", set()):
+            balanced, unbalanced = self.export()
+        for rows, sizes in ((balanced, [5, 5, 5]), (unbalanced, [5, 15, 25])):
+            self.assertEqual([sum(r["label"] == name for r in rows) for name in ("negative", "neutral", "positive")], sizes)
+            self.assertEqual(len({r["text"] for r in rows}), sum(sizes))
+
+    def test_sources_on_hold_are_never_exported(self):
+        self.load(okendo("a"), okendo("b", "Lid broke after one week", 1), feefo("2026-02-01T00:00:00Z", "Such a good trip"))
+        _, unbalanced = self.export()
+        self.assertEqual({r["source"] for r in unbalanced}, {"feefo"})
 
 
 if __name__ == "__main__":

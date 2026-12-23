@@ -29,8 +29,10 @@ def main():
     db = database.connect(args.db)
     if args.command == "report":
         return 0 if report.print_report(db) else 1
-    for (split, name), count in sorted(export(db, OUTPUT / "training.jsonl").items()):
-        print(f"{split:<11} {name:<9} {count}")
+    for file, counts in export(db, OUTPUT / "training.jsonl", OUTPUT / "training_unbalanced.jsonl").items():
+        print(f"{file}: {sum(counts.values())} reviews")
+        for (split, name), count in sorted(counts.items()):
+            print(f"  {split:<11} {name:<9} {count}")
     return 0
 
 

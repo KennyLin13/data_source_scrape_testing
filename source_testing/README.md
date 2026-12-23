@@ -5,6 +5,10 @@ Goal: a **live** source with **broad commercial relevance** (physical products
 *and* services) that can be collected **repeatedly** through a **practical and
 permitted** method. Every claim was tested by a probe on **2026-12-19**.
 
+> **Update 2026-12-23:** Okendo is on hold and Feefo is paused until permission is clear. For
+> larger mainstream companies, see [commercial source candidates](docs/commercial_candidates.md),
+> which replaces the first two rows below as the way forward.
+
 ## Recommendation
 
 | Role | Source | Why | New data | Details |
@@ -61,13 +65,13 @@ python -m probes.run_all okendo feefo # selected probes
 | [Apple App Store](docs/data_retrieved.md#apple-app-store) | ✅ | Apps | 500 / country | **Terms ban analysis + AI training** | **Removed** |
 | [Best Buy](docs/endpoint_confirmed.md#best-buy) | 🟡 | Electronics | 403 key needed; docs show rating averages only | Official API | Get key to settle |
 | [Google Places](docs/endpoint_confirmed.md#google-places) | 🟡 | Local businesses | Docs: max 5 reviews / place | Paid API | Too few |
-| [Yelp](docs/endpoint_confirmed.md#yelp) | 🟡 | Local businesses | Docs: 3 excerpts × 160 chars | Terms ban scraping | Rejected |
+| [Yelp](docs/endpoint_confirmed.md#yelp) | 🟡 | Local businesses | Docs: 3 excerpts × 160 chars | Terms ban scraping | Free route rejected; [licence possible](docs/commercial_candidates.md#yelp-insights) |
 | [TripAdvisor](docs/endpoint_confirmed.md#tripadvisor) | 🟡 | Travel | 401 key needed | Terms ban scraping | Rejected |
 | [Etsy](docs/endpoint_confirmed.md#etsy) | 🟡 | Handmade goods | 403 key needed | *(not verified)* | Not pursued |
 | [Bazaarvoice](docs/endpoint_confirmed.md#bazaarvoice) | 🟡 | Retail widgets | Client passkey required | Client-only keys | Rejected |
 | [Reddit](docs/endpoint_confirmed.md#reddit) | 🟡 | Discussion | 403 | Commercial use needs agreement | Rejected |
 | [eBay](docs/endpoint_confirmed.md#ebay) | 🟡 | Marketplace | 403 | Terms ban scraping | Rejected |
-| [Trustpilot](docs/endpoint_confirmed.md#trustpilot) | 🟡 | Cross-industry | 403 site + API | Terms ban scrapers | Rejected |
+| [Trustpilot](docs/endpoint_confirmed.md#trustpilot) | 🟡 | Cross-industry | 403 site + API | Terms ban scrapers | Scraping rejected; [licence possible](docs/commercial_candidates.md#trustpilot-data-solutions) |
 | [CPSC SaferProducts](docs/endpoint_confirmed.md#cpsc-saferproducts) | 🟡 | Consumer products | 401 credentials | Gov API, registration | Maybe later |
 | [Goodreads](docs/no_route.md#goodreads) | ❌ | Books | — | Terms ban robots | Rejected |
 | [IMDb](docs/no_route.md#imdb) | ❌ | Movies | Datasets: ratings only | Non-commercial | Rejected |

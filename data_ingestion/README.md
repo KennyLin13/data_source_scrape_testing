@@ -2,15 +2,15 @@
 
 Collects raw reviews from any source that is plugged in.
 
-| Source | What it holds | Businesses |
-|---|---|---|
-| Okendo | Product reviews of consumer brands | 42 |
-| REVIEWS.io | Service reviews of large companies: delivery, telecom, energy, travel, retail | 41 |
-| Feefo | Service and product reviews: travel, insurance, health, cars | 10 |
+| Source | What it holds | Businesses | Collection |
+|---|---|---|---|
+| Okendo | Product reviews of consumer brands | 42 | **Off** |
+| REVIEWS.io | Service reviews of large companies: delivery, telecom, energy, travel, retail | 41 | On |
+| Feefo | Service and product reviews: travel, insurance, health, cars | 10 | **Paused** |
 
-**Permission is not settled:**
-- Okendo's terms ban scraping "without the express prior written consent of Okendo". We don't have that consent.
-- Feefo's API docs ask anyone who wants to store reviews in bulk to contact them first.
+**Why two sources are off** (since 2026-12-23, `enabled = false` in the config):
+- Okendo's terms ban scraping "without the express prior written consent of Okendo". We don't have that consent, so keep it off.
+- Feefo's API docs ask anyone who wants to store reviews in bulk to contact them first. It stays paused until they have explained their conditions.
 
 | File | Job |
 |---|---|
@@ -41,7 +41,7 @@ cd data_ingestion
 pip install -r requirements.txt
 python -m ingestion list          # sources available
 python -m ingestion run           # run enabled jobs
-python -m ingestion run --source feefo    # only one source
+python -m ingestion run --source reviews_io    # only one source
 ```
 
 Output goes to `data/raw/<source>/<target>/<run>.jsonl`, one review per line,

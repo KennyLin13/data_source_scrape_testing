@@ -39,7 +39,7 @@ def collect_target(source, target, client, store, max_pages, result):
         following = source.next_request(response, request, target)
         result.pages += 1
 
-        new = [r for record_id, r in page.items() if record_id not in known | seen_this_run]
+        new = [r for record_id, r in page.items() if record_id not in known and record_id not in seen_this_run]
         store.save(source.name, target, new)
         result.new_records += len(new)
         log.info("%s/%s page %d: %d reviews, %d new", source.name, target, result.pages, len(page), len(new))
