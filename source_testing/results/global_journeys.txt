@@ -1,0 +1,44 @@
+# probe: global_journeys  run_at: 2026-12-23T21:18:50-06:00
+
+===== robots.txt and terms =====
+[robots] https://www.globaljourneys.com/reviews -> ALLOWED for '*' agents
+[robots] https://www.globaljourneys.com/terms -> ALLOWED for '*' agents
+[GET https://www.globaljourneys.com/terms] status=200 content-type=text/html;charset=UTF-8
+[terms] https://www.globaljourneys.com/terms: 0 quote(s) for ['scrap', 'robot', 'automated', 'data mining', 'commercial use', 'reproduc', 'copyright']
+
+===== Newest reviews of each operator =====
+[GET https://www.globaljourneys.com/reviews] status=200 content-type=text/html;charset=UTF-8
+  all operators: reviews=10,264 read=20 with_text=20 with_rating=20 newest=2026-12-14
+[GET https://www.globaljourneys.com/reviews/trafalgar] status=200 content-type=text/html;charset=UTF-8
+  trafalgar: reviews=1,777 read=20 with_text=20 with_rating=20 newest=2026-11-16
+[GET https://www.globaljourneys.com/reviews/apt] status=200 content-type=text/html;charset=UTF-8
+  apt: reviews=496 read=20 with_text=20 with_rating=20 newest=2026-12-11
+[GET https://www.globaljourneys.com/reviews/intrepid] status=200 content-type=text/html;charset=UTF-8
+  intrepid: reviews=185 read=20 with_text=20 with_rating=20 newest=2026-11-02
+[GET https://www.globaljourneys.com/reviews/gadventures] status=200 content-type=text/html;charset=UTF-8
+  gadventures: reviews=156 read=20 with_text=20 with_rating=20 newest=2026-12-14
+[GET https://www.globaljourneys.com/reviews/viking] status=200 content-type=text/html;charset=UTF-8
+  viking: reviews=127 read=20 with_text=20 with_rating=20 newest=2026-12-09
+[GET https://www.globaljourneys.com/reviews/royal-caribbean] status=200 content-type=text/html;charset=UTF-8
+  royal-caribbean: reviews=22 read=20 with_text=20 with_rating=20 newest=2026-11-27
+[GET https://www.globaljourneys.com/reviews/celebrity-cruises] status=200 content-type=text/html;charset=UTF-8
+  celebrity-cruises: reviews=30 read=20 with_text=20 with_rating=20 newest=2026-11-05
+[GET https://www.globaljourneys.com/reviews/princess] status=200 content-type=text/html;charset=UTF-8
+  princess: reviews=89 read=20 with_text=20 with_rating=20 newest=2026-12-03
+[GET https://www.globaljourneys.com/reviews/ncl] status=200 content-type=text/html;charset=UTF-8
+  ncl: reviews=16 read=16 with_text=16 with_rating=16 newest=2026-11-06
+median length: 76 words
+
+===== Paging: Trafalgar page 1 vs page 2 =====
+[GET https://www.globaljourneys.com/reviews/trafalgar?Page=2] status=200 content-type=text/html;charset=UTF-8
+page 1: 20; page 2: 20; on both: 0
+
+===== Sample review (no reviewer name) =====
+{
+  "id": "10458",
+  "rating": "5",
+  "title": "",
+  "date": "",
+  "trip": "Silver Origin",
+  "text": "Great tour , lots of unique animal and good excursions from Silversea. The booking process from Global Journeys is very easy and Georgie has been very helpful."
+}

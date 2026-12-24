@@ -1,0 +1,53 @@
+# probe: mangrove  run_at: 2026-12-23T18:41:33-06:00
+
+===== robots.txt and licence =====
+[robots] https://api.mangrove.reviews/reviews -> ALLOWED for '*' agents
+[robots] https://mangrove.reviews/terms -> ALLOWED for '*' agents
+[GET https://mangrove.reviews/terms] status=200 content-type=text/html
+[terms] https://mangrove.reviews/terms: 1 quote(s) for ['even commercially']
+   > ...ites, companies, and books, and add media files to your reviews. Read reviews, comment/answer to, and flag reviews. Share and re-use the review dataset under a free and open license, for any purpose, even commercially. Under the following conditions: You take full responsibility for your reviews (since we only host your content). You do not violate copyright or other laws. You support a civil environment and do no...
+
+===== All reviews with text =====
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+[GET https://api.mangrove.reviews/reviews] status=200 content-type=application/json
+with_text=19973 with_stars_and_text=16998 english=9159 newest=2026-12-24
+english, last 12 months: 3449
+english stars: {1: 372, 2: 450, 3: 997, 4: 2169, 5: 5171}
+english median words: 27
+licence stated in the review: Counter({'none (site licence)': 6445, 'CC-BY-SA-3.0': 2073, 'CC-BY-SA-4.0': 630, 'CC-BY-4.0': 11})
+
+===== Quality: who writes them, and where =====
+reviewers=2240 share_of_10_most_active=21%
+apps: [('https://mangrove.reviews/import', 2409), ('urn:mangrove:critiquebrainz-importer', 2073), ('https://mangrove.reviews', 1773), ('urn:mangrove:lib-reviews-importer', 630), ('https://gitlab.com/open-reviews/mangrove/-/tree/master/widget/extension', 36), ('https://app.polarismaps.app', 34)]
+reviews whose text appears more than once: 134
+
+===== Well-known chains (English reviews) =====
+  restaurants and cafes: 138 {'mcdonald': 20, 'starbucks': 20, 'subway': 11, 'taco bell': 9, 'domino': 8, 'chick-fil-a': 7, 'tim hortons': 7, 'chipotle': 7, 'burger king': 6, 'wendy': 5, 'dairy queen': 5, 'jimmy john': 5, 'kfc': 4, 'pizza hut': 4, 'in-n-out': 4, 'whataburger': 3, 'culver': 3, 'jersey mike': 3, 'five guys': 2, 'costa coffee': 2, 'dunkin': 1, 'popeyes': 1, 'panera': 1}
+  shops: 79 {'lidl': 9, 'aldi': 8, 'carrefour': 8, 'ikea': 7, 'coop': 7, 'sainsbury': 6, 'tesco': 5, 'best buy': 5, 'walmart': 4, 'dollar general': 4, 'walgreens': 3, 'albert heijn': 3, 'target': 2, 'costco': 2, 'cvs': 2, '7-eleven': 1, 'asda': 1, 'morrisons': 1, 'boots': 1}
+  hotels: 180 {'hotel': 117, 'hostel': 20, 'hilton': 9, 'best western': 6, 'marriott': 5, 'radisson': 5, 'holiday inn': 4, 'hyatt': 4, 'ibis': 3, 'hampton inn': 3, 'premier inn': 2, 'mercure': 2}
+
+===== Sample review (no reviewer fields) =====
+{
+  "iat": 1797867206,
+  "sub": "geo:36.7192152,-4.4231123?q=Starbucks&u=30",
+  "rating": 80,
+  "opinion": "Usual Starbucks but bery little space inside."
+}

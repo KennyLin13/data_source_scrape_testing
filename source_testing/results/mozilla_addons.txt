@@ -1,0 +1,82 @@
+# probe: mozilla_addons  run_at: 2026-12-23T18:46:30-06:00
+
+===== robots.txt and licence =====
+[robots] https://addons.mozilla.org/api/v5/ratings/rating/ -> ALLOWED for '*' agents
+[robots] https://addons.mozilla.org/en-US/firefox/ -> ALLOWED for '*' agents
+[GET https://addons.mozilla.org/en-US/firefox/] status=200 content-type=text/html; charset=utf-8
+[terms] https://addons.mozilla.org/en-US/firefox/: 1 quote(s) for ['Except where otherwise noted']
+   > ...uilds Nightly Beta Firefox for Business Enterprise Community Connect Contribute Developer Follow Instagram YouTube TikTok Bluesky Podcast Privacy Cookies Legal Except where otherwise noted , content on this site is licensed under the Creative Commons Attribution Share-Alike License v3.0 or any later version. Change language Čeština Deutsch Dolnos...
+[robots] https://www.mozilla.org/en-US/about/legal/terms/mozilla/ -> ALLOWED for '*' agents
+[GET https://www.mozilla.org/en-US/about/legal/terms/mozilla/] status=200 content-type=text/html; charset=utf-8
+[terms] https://www.mozilla.org/en-US/about/legal/terms/mozilla/: 2 quote(s) for ['footer will display', 'agree to license it in a manner']
+   > ...nt in our Communications is acquired from sources that prohibit further use of their Content without advance permission. Where possible, the Content or Website footer will display a notice with the applicable license. You agree to abide by such notices. Note the following specifics: Some Content expressly indicates that the author does n...
+   > ...ions may be accessible by other registered users of the applicable service or the public. If your Submission contains expressive material or software code, you agree to license it in a manner that is compatible with the particular Website you are making a Submission to. You represent and warrant that you have the rights necessary to grant the rights...
+
+===== Add-ons of known products =====
+[GET https://addons.mozilla.org/api/v5/addons/addon/honey/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  PayPal Honey: Automated Coupons & Rewards: reviews=8181 stars={'1': 4163, '2': 90, '3': 114, '4': 391, '5': 3423} with_text=4054 newest=2026-12-19
+[GET https://addons.mozilla.org/api/v5/addons/addon/wikibuy-for-firefox/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Capital One Shopping: Save Now: reviews=828 stars={'1': 104, '2': 15, '3': 28, '4': 74, '5': 607} with_text=194 newest=2026-12-23
+[GET https://addons.mozilla.org/api/v5/addons/addon/capital-one-eno/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Eno®  from Capital One®: reviews=734 stars={'1': 292, '2': 35, '3': 52, '4': 54, '5': 301} with_text=440 newest=2026-12-15
+[GET https://addons.mozilla.org/api/v5/addons/addon/ebates/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Rakuten: Get Cash Back For Shopping: reviews=910 stars={'1': 72, '2': 17, '3': 45, '4': 86, '5': 690} with_text=552 newest=2026-10-06
+[GET https://addons.mozilla.org/api/v5/addons/addon/grammarly-1/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Grammarly: AI Writing and Grammar Checker App: reviews=3229 stars={'1': 430, '2': 135, '3': 187, '4': 488, '5': 1989} with_text=1078 newest=2026-12-20
+[GET https://addons.mozilla.org/api/v5/addons/addon/lastpass-password-manager/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  LastPass Password Manager: reviews=8931 stars={'1': 2001, '2': 560, '3': 551, '4': 1240, '5': 4579} with_text=3387 newest=2026-12-03
+[GET https://addons.mozilla.org/api/v5/addons/addon/1password-x-password-manager/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  1Password: Password Manager: reviews=1987 stars={'1': 384, '2': 115, '3': 115, '4': 192, '5': 1181} with_text=720 newest=2026-12-23
+[GET https://addons.mozilla.org/api/v5/addons/addon/dashlane/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Dashlane Password Manager: reviews=1015 stars={'1': 115, '2': 37, '3': 36, '4': 164, '5': 663} with_text=187 newest=2026-11-02
+[GET https://addons.mozilla.org/api/v5/addons/addon/icloud-passwords/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  iCloud Passwords: reviews=544 stars={'1': 253, '2': 44, '3': 40, '4': 59, '5': 148} with_text=353 newest=2026-12-23
+[GET https://addons.mozilla.org/api/v5/addons/addon/nordvpn-proxy-extension/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  NordVPN - a VPN proxy extension for Firefox: reviews=2795 stars={'1': 676, '2': 115, '3': 130, '4': 265, '5': 1609} with_text=1153 newest=2026-12-22
+[GET https://addons.mozilla.org/api/v5/addons/addon/expressvpn/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  ExpressVPN: VPN proxy for a better internet: reviews=1577 stars={'1': 258, '2': 24, '3': 35, '4': 128, '5': 1132} with_text=374 newest=2026-12-16
+[GET https://addons.mozilla.org/api/v5/addons/addon/surfshark-vpn-proxy/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Surfshark VPN - Extension — fast & private: reviews=1260 stars={'1': 313, '2': 59, '3': 72, '4': 150, '5': 666} with_text=447 newest=2026-12-23
+[GET https://addons.mozilla.org/api/v5/addons/addon/norton-password-manager/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Norton Password Manager: reviews=756 stars={'1': 187, '2': 52, '3': 50, '4': 93, '5': 374} with_text=336 newest=2026-12-16
+[GET https://addons.mozilla.org/api/v5/addons/addon/kaspersky-protection-2021/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Kaspersky Protection 2021: reviews=5540 stars={'1': 174, '2': 60, '3': 177, '4': 862, '5': 4267} with_text=998 newest=2026-12-18
+[GET https://addons.mozilla.org/api/v5/addons/addon/malwarebytes/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Malwarebytes Browser Guard: reviews=963 stars={'1': 112, '2': 34, '3': 73, '4': 128, '5': 616} with_text=385 newest=2026-12-09
+[GET https://addons.mozilla.org/api/v5/addons/addon/evernote-web-clipper/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Evernote Web Clipper: reviews=1228 stars={'1': 334, '2': 76, '3': 77, '4': 163, '5': 578} with_text=636 newest=2026-12-12
+[GET https://addons.mozilla.org/api/v5/addons/addon/todoist/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Todoist for Firefox: reviews=935 stars={'1': 28, '2': 9, '3': 18, '4': 148, '5': 732} with_text=336 newest=2026-11-27
+[GET https://addons.mozilla.org/api/v5/addons/addon/zoom-new-scheduler/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  Zoom Extension: reviews=1013 stars={'1': 131, '2': 33, '3': 87, '4': 155, '5': 607} with_text=152 newest=2026-12-04
+[GET https://addons.mozilla.org/api/v5/addons/addon/duckduckgo-for-firefox/] status=200 content-type=application/json
+[GET https://addons.mozilla.org/api/v5/ratings/rating/] status=200 content-type=application/json
+  DuckDuckGo Search & Tracker Protection: reviews=2374 stars={'1': 253, '2': 49, '3': 83, '4': 236, '5': 1753} with_text=676 newest=2026-12-22
+in total: ratings=44800 with_text=16458 stars_1_to_5=[10280, 1559, 1970, 5076, 25915]
+newest reviews read: 412; with 5+ words: 359; of those in English: 312
+
+===== Sample review (no user fields) =====
+{
+  "id": 2809287,
+  "score": 1,
+  "body": "Honey is involved in a class action lawsuit. Avoid using Honey, they steal data from users, alongside personal discount codes, and intervene in content creator's  links, replacing those links with their own when you click on them.",
+  "created": "2026-12-19T05:32:27Z"
+}

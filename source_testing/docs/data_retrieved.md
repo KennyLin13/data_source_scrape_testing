@@ -2,7 +2,124 @@
 Sources we pulled real reviews / complaints from ourselves, in the same order as the README table.
 Raw output for each is in [`results/`](../results/).
 
-**Contents:** [Feefo](#feefo) · [Okendo](#okendo) · [Inside Airbnb](#inside-airbnb) · [NHTSA vehicle complaints](#nhtsa-vehicle-complaints) · [Trusted Shops](#trusted-shops) · [Reviews.io](#reviewsio) · [openFDA device reports](#openfda-device-reports) · [Bluesky](#bluesky) · [CFPB complaints (live API)](#cfpb-complaints-live-api) · [Steam](#steam) · [Google Play](#google-play) · [Apple App Store](#apple-app-store)
+**Contents:** [Reviews.io](#reviewsio) · [WordPress.org plugin reviews](#wordpressorg-plugin-reviews) · [Firefox add-on reviews](#firefox-add-on-reviews) · [Mangrove](#mangrove) · [SaferProducts.gov](#saferproductsgov) · [Feefo](#feefo) · [Okendo](#okendo) · [Inside Airbnb](#inside-airbnb) · [NHTSA vehicle complaints](#nhtsa-vehicle-complaints) · [Trusted Shops](#trusted-shops) · [openFDA device reports](#openfda-device-reports) · [Bluesky](#bluesky) · [CFPB complaints (live API)](#cfpb-complaints-live-api) · [Steam](#steam) · [Google Play](#google-play) · [Apple App Store](#apple-app-store)
+
+---
+
+## Reviews.io
+*recommended; retested 2026-12-23*
+Probe: [`probes/reviews_io.py`](../probes/reviews_io.py) · Raw output: [`results/reviews_io.txt`](../results/reviews_io.txt)
+
+**What it is:** review platform where customers rate large companies, mostly on their service. Already in the pipeline.
+
+### Verified
+- **No key needed.** The [docs](https://developer.reviews.io/reference/899f58c2c4431ec1000ec59a38b2916b.md) say `type=store_review` "will work without an apikey"; `robots.txt` allows it
+- **Terms**: no scraping or non-commercial clause found. They do ban anything that "harvests or otherwise collects information about others without their express consent", so names and user IDs are dropped
+- **Volume**: 127,158 reviews of 47 companies: the 41 already in the collector (117,612) and 6 new ones (9,546). A second round added [8 more companies](new_candidates.md#more-companies-on-reviewsio) (20,036), for 147,194 in total
+
+  | Area | Reviews by company |
+  |---|---|
+  | Retail and marketplaces | Wowcher 42,851 · StubHub 15,369 · eBay 4,206 · ASOS 2,149 · boohoo 1,804 · Very 1,727 · IKEA 1,644 |
+  | Delivery | Yodel 7,027 · Parcelforce 3,066 · Royal Mail 3,015 · DHL 1,663 |
+  | Telecom | Vodafone 2,014 · EE 1,368 · BT 839 · Sky 778 |
+  | Energy | Octopus Energy 9,934 · British Gas 3,269 |
+  | Banking and payments | Barclays 1,058 · PayPal 528 · **Tesco Bank 589** (new) |
+  | Insurance and roadside | **RAC 3,134 · The AA 2,148 · esure 1,928 · Saga 1,065 · Aviva 682** (all new) |
+  | Travel | easyJet 402 · British Airways 308 · TUI 160 |
+
+- **Stars**: 50,971 × 1 · 2,095 × 2 · 2,316 × 3 · 10,639 × 4 · 61,137 × 5
+- **Text**: all 1,410 newest reviews read had text; 1,381 were in English (98%)
+- **Live**: 38 of the 47 companies had a new review in the last 60 days. **Paging works**: no overlap between pages 1 and 2
+
+### Caveats
+- **Lopsided**: Wowcher, StubHub and Octopus Energy hold 84% of the 5-star reviews; most other companies are mostly 1 star, because unhappy customers post on their own
+- Few neutral reviews (2% have 3 stars), and few reviews of airlines
+- Some pages are full of adverts posted as reviews (Currys, Samsung, so both are left out). The cleaning step removes most adverts on other pages, not all
+
+**Use for: main source. Service reviews of large companies, without reviewer names.**
+
+---
+
+## WordPress.org plugin reviews
+➕ *new, 2026-12-23*
+Probe: [`probes/wordpress_org.py`](../probes/wordpress_org.py) · Raw output: [`results/wordpress_org.txt`](../results/wordpress_org.txt)
+
+**What it is:** star ratings and reviews of website plugins, many made by large companies. Read from the public web pages, not an API.
+
+### Verified
+- `robots.txt` allows the review pages; no scraping ban in the forum guidelines or privacy page
+- **Volume**: 50,811 reviews of 12 plugins: Yoast SEO 27,830 · Elementor 7,341 · Wordfence 5,083 · WooCommerce 4,839 · Jetpack 2,418 · Google Site Kit 1,021 · Mailchimp 726 · PayPal 601 · Facebook 483 · Stripe 238 · HubSpot 207 · Klaviyo 24
+- **Stars**: 3,834 × 1 · 652 × 2 · 701 × 3 · 1,501 × 4 · 44,123 × 5. PayPal (289 of 601) and Facebook (316 of 483) have many 1-star reviews
+- **Text**: all 36 reviews opened had text and a date; 35 were in English
+- **Live**: newest review same day. **Paging works**: 30 per page, no overlap between pages 1 and 2, and a filter by stars
+
+### Caveats
+- Reviewers are **website owners**, not shoppers
+- The list shows at most 49 pages (about 1,470 reviews) per plugin; the star filter may reach more
+- The full text needs one page load per review, so collecting is slow: about 1,000 reviews in 20 minutes at 1 per second
+- Pages show the reviewer's name; the probe does not save it
+
+**Use for: reviews of business software from well-known companies.**
+
+---
+
+## Firefox add-on reviews
+➕ *new, 2026-12-23*
+Probe: [`probes/mozilla_addons.py`](../probes/mozilla_addons.py) · Raw output: [`results/mozilla_addons.txt`](../results/mozilla_addons.txt)
+
+**What it is:** star ratings and reviews of browser add-ons on Mozilla's site, including products of large companies.
+
+### Verified
+- Mozilla's API answers **without a key**; `robots.txt` allows it; true star totals are included
+- **Volume**: 44,800 ratings for 19 products, 16,458 of them with text
+- **Written reviews**: PayPal Honey 4,054 · LastPass 3,387 · NordVPN 1,153 · Grammarly 1,078 · Kaspersky 998 · 1Password 720 · Evernote 636 · Rakuten 552 · Capital One 634 (two products) · Apple iCloud Passwords 353 · Norton 336 · Zoom 152
+- **Positive and negative**: 10,280 × 1 · 1,559 × 2 · 1,970 × 3 · 5,076 × 4 · 25,915 × 5
+- **Live**: newest review same day. **English**: 312 of the 359 newest longer reviews (87%)
+- **Licence** (site footer, quoted): "Except where otherwise noted, content on this site is licensed under the Creative Commons Attribution Share-Alike License v3.0 or any later version". Mozilla's [terms](https://www.mozilla.org/en-US/about/legal/terms/mozilla/) say the footer shows the licence that applies, and that people must license what they submit "in a manner that is compatible" with the site
+
+### Caveats
+- **Share-alike**: credit is required, and published adaptations must carry the same licence
+- About the companies' browser products, not their other services
+- Only about a third of ratings have text, and many are short
+- Records include the reviewer's name; the probe does not print it, and a collector should not save it
+
+**Use for: English reviews with real star ratings of well-known software and online services.**
+
+---
+
+## Mangrove
+➕ *new, 2026-12-23*
+Probe: [`probes/mangrove.py`](../probes/mangrove.py) · Raw output: [`results/mangrove.txt`](../results/mangrove.txt)
+
+- Open review database, no key. Terms allow reuse "for any purpose, even commercially"
+- 16,998 reviews with stars and text, 9,159 in English (3,449 in the last 12 months), mostly positive
+- **Few per company**: McDonald's 20, Starbucks 20, Lidl 9, Hilton 9
+- 2,073 of the English reviews are music and book reviews imported from CritiqueBrainz
+- The 10 most active people wrote 21% of the English reviews
+
+**Clear to use, but too thin to say anything about a company.**
+
+---
+
+## SaferProducts.gov
+➕ *new, 2026-12-23*
+Probe: [`probes/saferproducts.py`](../probes/saferproducts.py) · Raw output: [`results/saferproducts.txt`](../results/saferproducts.txt)
+
+**What it is:** US government site where consumers describe products that failed or were unsafe.
+
+### Verified
+- The site links to a **download of the whole database** ("Public Database Export"): one 39 MB file, **no key**, updated the same day
+- **Volume**: 67,894 consumer reports with text since 2011; 8,331 in the last 12 months; median 87 words
+- **Brands**: Samsung 3,424 · Kenmore 2,660 · Frigidaire 2,396 · GE 1,618 · LG 1,437 · Whirlpool 1,246 · Bosch 407 · Fisher Price 336 · Apple 330
+- Fields: date, brand, manufacturer, product category and type, description
+
+### Caveats
+- **No star ratings, and only problems**, mostly about safety
+- Newest report is about 3 weeks old, because reports are published after a delay
+- US government publication, but no licence text that spells out commercial use was found
+- `robots.txt` does not exist (404), so nothing is disallowed
+
+**Rejected: complaints only.**
 
 ---
 
@@ -121,25 +238,6 @@ Probe: [`probes/trusted_shops.py`](../probes/trusted_shops.py) · Raw output: [`
 - So collection = poll each shop regularly and keep new reviews. Busy shops (reuter.de ≈ 33 reviews / day) would still be under-sampled
 
 **Use for: backup / European shop-service signal; too shallow to be primary.**
-
----
-
-## Reviews.io
-➕ *new*
-Probe: [`probes/reviews_io.py`](../probes/reviews_io.py) · Raw output: [`results/reviews_io.txt`](../results/reviews_io.txt)
-
-### Verified
-- `api.reviews.io/merchant/reviews?store=…` answers without a key; `robots.txt` allows it; pagination works (no overlap page 0 vs 5)
-- Volume: lookfantastic 1,439 · boohoo 1,803 · superdry 253 · gymshark 211 · the body shop 219
-- Terms page has no scraping / robot clause, but bans anything that "harvests or otherwise collects information about others without their express consent" → drop names and user IDs
-- **Docs** for `api.reviews.io/reviews`: `type=store_review` "will work without an apikey" ([source](https://developer.reviews.io/reference/899f58c2c4431ec1000ec59a38b2916b.md), read 2026-12-21)
-
-### Caveats
-- Low averages (lookfantastic 1.3, gymshark 1.7, boohoo 2.1) and `verified_buyer: "no"` → unclaimed company pages, not merchant-collected reviews
-- Some pages are full of adverts posted as reviews (Currys, Samsung)
-- Silent on commercial and AI use → ask before relying on it
-
-**Use for: service reviews of large companies, without reviewer names.**
 
 ---
 

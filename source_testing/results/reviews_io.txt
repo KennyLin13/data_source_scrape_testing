@@ -1,51 +1,123 @@
-# probe: reviews_io  run_at: 2026-12-19T18:59:30-06:00
+# probe: reviews_io  run_at: 2026-12-23T20:59:32-06:00
 
-===== robots.txt and terms =====
-[robots] https://api.reviews.io/merchant/reviews -> ALLOWED for '*' agents
+===== robots.txt, terms and docs =====
+[robots] https://api.reviews.io/reviews -> ALLOWED for '*' agents
 [robots] https://www.reviews.io/legal/termsconditions -> ALLOWED for '*' agents
 [GET https://www.reviews.io/legal/termsconditions] status=200 content-type=text/html; charset=utf-8
-[terms] https://www.reviews.io/legal/termsconditions: 0 quote(s) for ['scrap', 'robot', 'automated', 'data mining']
+[terms] https://www.reviews.io/legal/termsconditions: 1 quote(s) for ['scrap', 'robot', 'automated', 'data mining', 'commercial use', 'harvests']
+   > ...foreign law or regulation, including, without limitation, (where applicable) the UK GDPR and Data Protection Act 2018; harvests or otherwise collects information about others without their express consent; Interferes with or disrupts networks conn...
+[robots] https://developer.reviews.io/reference/899f58c2c4431ec1000ec59a38b2916b.md -> ALLOWED for '*' agents
+[GET https://developer.reviews.io/reference/899f58c2c4431ec1000ec59a38b2916b.md] status=200 content-type=text/markdown; charset=utf-8
+[terms] https://developer.reviews.io/reference/899f58c2c4431ec1000ec59a38b2916b.md: 1 quote(s) for ['without an apikey']
+   > ...also fetches `store_third_party_review`, which requires apikey validation. Specifying the `type` as `store_review`, `product_review`, or `questions` will work without an apikey. # OpenAPI definition ```json { "openapi": "3.0.0", "info": { "title": "REVIEWS.io API", "version": "0.1" }, "servers": [ { "url": "https://api.reviews.io", "d...
 
-===== Merchant reviews without a key =====
-[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
-lookfantastic: stats={'total_reviews': 1439, 'average_rating': '1.28'} total_pages=480 newest=2026-12-13 20:06:44
-[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
-boohoo: stats={'total_reviews': 1803, 'average_rating': '2.13'} total_pages=601 newest=2026-08-07 03:19:57
-[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
-gymshark: stats={'total_reviews': 211, 'average_rating': '1.69'} total_pages=71 newest=2026-12-10 20:21:20
-[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
-superdry: stats={'total_reviews': 253, 'average_rating': '3.34'} total_pages=85 newest=2026-03-14 08:32:28
-[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
-the-body-shop: stats={'total_reviews': 219, 'average_rating': '3.48'} total_pages=73 newest=2026-11-29 09:29:58
+===== Companies: all in the collector's config, then new ones =====
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  lookfantastic (retail): reviews=1440 stars_1_to_5=[1308, 31, 11, 14, 76] read=30 with_text=30 newest=2026-12-13
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  boohoo (retail): reviews=1804 stars_1_to_5=[1155, 120, 53, 99, 377] read=30 with_text=30 newest=2026-08-07
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  gymshark (retail): reviews=195 stars_1_to_5=[162, 10, 3, 2, 18] read=30 with_text=30 newest=2026-12-10
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  superdry (retail): reviews=253 stars_1_to_5=[96, 8, 1, 11, 137] read=30 with_text=30 newest=2026-03-14
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  the-body-shop (retail): reviews=219 stars_1_to_5=[72, 4, 6, 21, 116] read=30 with_text=30 newest=2026-11-29
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  asos (retail): reviews=2149 stars_1_to_5=[964, 42, 59, 149, 935] read=30 with_text=30 newest=2026-12-22
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  missguided (retail): reviews=1073 stars_1_to_5=[537, 55, 28, 59, 394] read=30 with_text=30 newest=2026-12-20
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  jd-sports (retail): reviews=1365 stars_1_to_5=[942, 44, 26, 64, 289] read=30 with_text=30 newest=2026-12-19
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  very (retail): reviews=1727 stars_1_to_5=[1377, 31, 22, 44, 253] read=30 with_text=30 newest=2026-12-21
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  ikea (retail): reviews=1644 stars_1_to_5=[1358, 73, 34, 29, 150] read=30 with_text=30 newest=2026-12-08
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  zara (retail): reviews=1019 stars_1_to_5=[567, 32, 12, 57, 351] read=30 with_text=30 newest=2026-12-20
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  beauty-bay (retail): reviews=412 stars_1_to_5=[293, 10, 7, 7, 95] read=30 with_text=30 newest=2026-09-25
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  zavvi (retail): reviews=675 stars_1_to_5=[630, 11, 4, 8, 22] read=30 with_text=30 newest=2026-05-19
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  myprotein (retail): reviews=201 stars_1_to_5=[113, 4, 6, 12, 66] read=30 with_text=30 newest=2026-08-13
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  dell (electronics): reviews=1085 stars_1_to_5=[1002, 42, 11, 3, 27] read=30 with_text=30 newest=2026-12-23
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  ebay (marketplace): reviews=4206 stars_1_to_5=[1820, 112, 105, 432, 1737] read=30 with_text=30 newest=2026-12-22
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  groupon (marketplace): reviews=1167 stars_1_to_5=[824, 56, 23, 53, 211] read=30 with_text=30 newest=2026-11-06
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  wowcher (marketplace): reviews=42851 stars_1_to_5=[2286, 250, 873, 6452, 32990] read=30 with_text=30 newest=2026-12-22
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  stubhub (marketplace): reviews=15369 stars_1_to_5=[2868, 194, 405, 1515, 10387] read=30 with_text=30 newest=2026-12-24
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  ticketmaster (marketplace): reviews=295 stars_1_to_5=[254, 2, 3, 13, 23] read=30 with_text=30 newest=2026-11-23
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  hermes (delivery): reviews=248 stars_1_to_5=[202, 14, 1, 3, 28] read=30 with_text=30 newest=2026-08-28
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  yodel (delivery): reviews=7027 stars_1_to_5=[6796, 72, 15, 22, 122] read=30 with_text=30 newest=2026-11-17
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  royal-mail (delivery): reviews=3015 stars_1_to_5=[2840, 61, 20, 11, 83] read=30 with_text=30 newest=2026-12-16
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  dhl (delivery): reviews=1663 stars_1_to_5=[1539, 16, 6, 10, 92] read=30 with_text=30 newest=2026-12-18
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  parcelforce (delivery): reviews=3066 stars_1_to_5=[2916, 38, 6, 14, 92] read=30 with_text=30 newest=2026-12-23
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  british-airways (travel): reviews=308 stars_1_to_5=[233, 17, 9, 14, 35] read=30 with_text=30 newest=2026-02-28
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  easyjet (travel): reviews=402 stars_1_to_5=[290, 22, 8, 29, 53] read=30 with_text=30 newest=2026-04-21
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  ryanair (travel): reviews=59 stars_1_to_5=[48, 2, 1, 3, 5] read=30 with_text=30 newest=2026-12-19
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  tui (travel): reviews=160 stars_1_to_5=[124, 3, 4, 7, 22] read=30 with_text=30 newest=2026-12-18
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  just-eat (food_delivery): reviews=793 stars_1_to_5=[775, 5, 4, 3, 6] read=30 with_text=30 newest=2026-11-17
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  vodafone (telecom): reviews=2014 stars_1_to_5=[1867, 39, 12, 19, 77] read=30 with_text=30 newest=2026-12-09
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  ee (telecom): reviews=1368 stars_1_to_5=[1138, 42, 11, 27, 150] read=30 with_text=30 newest=2026-12-16
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  three (telecom): reviews=173 stars_1_to_5=[158, 2, 1, 1, 11] read=30 with_text=30 newest=2026-12-13
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  sky (telecom): reviews=778 stars_1_to_5=[647, 23, 12, 12, 84] read=30 with_text=30 newest=2026-12-22
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  bt (telecom): reviews=839 stars_1_to_5=[726, 23, 17, 12, 61] read=30 with_text=30 newest=2026-12-20
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  british-gas (energy): reviews=3269 stars_1_to_5=[3032, 59, 22, 16, 140] read=30 with_text=30 newest=2026-12-23
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  octopus-energy (energy): reviews=9934 stars_1_to_5=[1376, 87, 85, 425, 7961] read=30 with_text=30 newest=2026-12-08
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  eon (energy): reviews=306 stars_1_to_5=[284, 8, 2, 4, 8] read=30 with_text=30 newest=2026-08-24
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  paypal (finance): reviews=528 stars_1_to_5=[366, 23, 20, 32, 87] read=30 with_text=30 newest=2026-12-14
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  barclays (finance): reviews=1058 stars_1_to_5=[831, 27, 11, 15, 174] read=30 with_text=30 newest=2026-12-10
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  halfords (automotive): reviews=1455 stars_1_to_5=[814, 83, 31, 86, 441] read=30 with_text=30 newest=2026-12-21
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  the-aa (roadside): reviews=2148 stars_1_to_5=[1016, 67, 94, 215, 756] read=30 with_text=30 newest=2026-12-03
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  rac (roadside): reviews=3134 stars_1_to_5=[2744, 48, 18, 19, 305] read=30 with_text=30 newest=2026-12-18
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  esure (insurance): reviews=1928 stars_1_to_5=[586, 76, 103, 306, 857] read=30 with_text=30 newest=2026-10-24
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  saga (insurance and travel): reviews=1065 stars_1_to_5=[352, 65, 65, 152, 431] read=30 with_text=30 newest=2026-11-28
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  aviva (insurance): reviews=682 stars_1_to_5=[470, 23, 19, 39, 131] read=30 with_text=30 newest=2026-12-17
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  tesco-bank (finance): reviews=589 stars_1_to_5=[173, 19, 27, 99, 271] read=30 with_text=30 newest=2026-12-18
+configured: companies=41 reviews=117612 stars_1_to_5=[45630, 1797, 1990, 9809, 58386] newest_read=1230 with_text=1230 in_english=1204
+new: companies=6 reviews=9546 stars_1_to_5=[5341, 298, 326, 830, 2751] newest_read=180 with_text=180 in_english=177
 
-===== Pagination: page 0 vs page 5 for lookfantastic =====
-[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
-page=0 got=20
-[GET https://api.reviews.io/merchant/reviews] status=200 content-type=application/json
-page=5 got=20
-overlap: 0
+===== Paging: page 1 vs page 2 of rac =====
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+page 1: 29 different reviews; page 2: 30; on both: 0
 
-===== Sample review (raw) =====
+===== Sample review (no reviewer fields) =====
 {
-  "store_review_id": 31521790,
-  "title": "",
-  "comments": "Ότι πιο απαράδεκτο υπάρχει σε κατάστημα body shop στην κυπρο... Δεν κάνουν αλλαγές σε προϊόν που είχα αγοράσει την ίδια ώρα και άλλαξα γνώμη αφού πλήρωσα μέσα στο κατάστημα,επίσης η πωλήτρια ούτε καν με ενημέρωσε ότι δεν γίνεται αλλαγή ενώ σε όλα τα καταστήματα της Ελλάδος γίνονται...και η απάντηση της ήταν έπρεπε να με ρωτήσετε εσείς.",
-  "date_created": "2026-11-29 09:29:58",
-  "order_number": "",
   "rating": 1,
-  "user_id": 78679376,
-  "store_branch_id": null,
-  "timeago": "2 weeks ago",
-  "date_formatted": "29th November 2026",
-  "reviewer": {
-    "first_name": "Δεσποινα",
-    "last_name": "Σταυρου",
-    "verified_buyer": "no",
-    "address": ""
-  },
-  "ratings": [],
-  "branch": null,
-  "images": [],
-  "tags": [],
-  "replies": []
+  "title": "",
+  "comments": "​I placed an order with Lookfantastic (total around £51) with two items listed: the NYX Professional Makeup Highlight & Contour Pro Palette and the NARS Natural Radiant Longwear Foundation 30ml. Only the NYX palette arrived—the NARS foundation was completely missing from the parcel. Trying to get a straightforward partial refund for an item I paid for but never received has been slow, exhausting, and frustrating. Very disappointing service when a fulfillment ",
+  "date_created": "2026-12-13 20:06:44"
 }

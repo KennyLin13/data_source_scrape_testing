@@ -49,4 +49,4 @@ Probes: [`probes/bestbuy.py`](../probes/bestbuy.py), [`probes/restricted_sites.p
 
 ## CPSC SaferProducts
 - Incidents API → 401 (credentials required). Recalls API works but recalls are not consumer reviews
-- **Possible later** if registration is granted
+- Not needed: the site also offers the [whole database as a download](data_retrieved.md#saferproductsgov)

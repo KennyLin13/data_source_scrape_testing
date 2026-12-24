@@ -22,3 +22,8 @@ Each file was checked by reading a slice of it (HTTP Range request).
 ## Yelp Open Dataset
 - Page (quoted): "intended for educational use"; download needs a licence form (not done); HF mirror tagged `license:other`
 - **Not for a commercial pilot**
+
+## Review datasets by other researchers (Zenodo, Hugging Face, Kaggle)
+- Many carry an open licence such as CC BY, for example [TripAdvisor hotel reviews](https://zenodo.org/records/7967494) and [Play Store reviews](https://zenodo.org/records/10823148) (seen in a Zenodo search on 2026-12-23, not downloaded)
+- The text was copied from TripAdvisor, Google Play or Amazon. The uploader's licence doesn't give permission on behalf of those sites, and the files are not updated
+- **Not recommended for a commercial product**

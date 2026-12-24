@@ -1,4 +1,4 @@
-# probe: nhtsa  run_at: 2026-12-19T18:59:51-06:00
+# probe: nhtsa  run_at: 2026-12-23T18:12:55-06:00
 
 ===== Licence / access metadata (data.gov) =====
 [robots] https://catalog.data.gov/dataset/nhtsas-office-of-defects-investigation-odi-complaints-nhtsa-api -> ALLOWED for '*' agents
@@ -15,9 +15,9 @@ tesla 2023 models: ['MODEL 3', 'MODEL 3', 'MODEL Y (All Variants)', 'MODEL S (AL
 [GET https://api.nhtsa.gov/complaints/complaintsByVehicle] status=200 content-type=application/json;charset=UTF-8
 2022 toyota camry: complaints=72 newest_filed=12/16/2026
 [GET https://api.nhtsa.gov/complaints/complaintsByVehicle] status=200 content-type=application/json;charset=UTF-8
-2023 tesla MODEL 3: complaints=445 newest_filed=12/12/2026
+2023 tesla MODEL 3: complaints=449 newest_filed=12/21/2026
 [GET https://api.nhtsa.gov/complaints/complaintsByVehicle] status=200 content-type=application/json;charset=UTF-8
-2021 ford ESCAPE: complaints=395 newest_filed=12/17/2026
+2021 ford ESCAPE: complaints=396 newest_filed=12/17/2026
 
 ===== Sample complaint (raw) =====
 {
@@ -35,4 +35,4 @@ tesla 2023 models: ['MODEL 3', 'MODEL 3', 'MODEL Y (All Variants)', 'MODEL S (AL
 
 ===== Bulk flat file (HEAD only) =====
 [GET https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip] status=200 content-type=application/octet-stream
-size_bytes: 379939393 last_modified: Sat, 19 Dec 2026 10:13:58 GMT
+size_bytes: 380269245 last_modified: Wed, 23 Dec 2026 10:51:46 GMT

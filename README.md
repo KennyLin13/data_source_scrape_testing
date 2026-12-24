@@ -5,31 +5,53 @@ structure them, and store them in a relational database.
 
 | Step | Status | Where |
 |---|---|---|
-| 1. Identify data sources | Candidates for larger commercial sources [listed](source_testing/docs/commercial_candidates.md); access to be requested | [source_testing/](source_testing/README.md) |
+| 1. Identify data sources | Four free sources [recommended](#recommended-sources); one is in the pipeline | [source_testing/](source_testing/README.md) |
 | 2. Automated ingestion | Working; only REVIEWS.io is switched on | [data_ingestion/](data_ingestion/README.md) |
 | 3. Database | Working, SQLite | [database/](database/README.md) |
 | 4. Cleaning and loading | Working | [data_cleaning/](data_cleaning/README.md) |
 
 ## What can be used now
-Status on 2026-12-23. Okendo was switched off and taken out of the training files.
+Status on 2026-12-23. Sources whose permission is unclear are switched off and left out of this page;
+the step READMEs explain why.
 
 | Part | Can be used? |
 |---|---|
 | Collector, cleaning steps, database | **Yes.** They don't depend on any one source: a new source needs one collector file and one mapping function |
-| REVIEWS.io: 29,293 reviews | **With care.** Commercial use is not addressed, and some text [names people](data_cleaning/README.md#personal-information-in-reviewsio) |
-| Feefo: 5,334 reviews | **Paused.** Existing reviews are still in the training files; nothing new is collected until Feefo explains its storage conditions |
-| Okendo: 70,492 reviews | **No.** Needs written consent. Still stored locally, but not used |
+| REVIEWS.io: 29,293 reviews | **Yes, without reviewer names.** Some review text still [names people](data_cleaning/README.md#personal-information-in-reviewsio) |
 
-**Training files without Okendo:** 33,351 usable reviews of 51 businesses. Only 805 are neutral, so
-the balanced file has 2,415. [Balanced and real ratings compared](data_cleaning/README.md#balanced-sample-and-real-ratings).
+**For training:** REVIEWS.io gives 28,541 usable reviews: 22,122 negative, 358 neutral and 6,061 positive.
+The training files still include some reviews from a paused source; see [step 4](data_cleaning/README.md#training-files).
 
-## Sources
+## Recommended sources
+Each one is free, needs no key or account, is in English, and has real 1–5 star reviews of well-known
+companies. Nothing in their terms or `robots.txt` forbids using them. Tested on 2026-12-23.
+
+| Source | What it covers | Size | New data | In the pipeline? |
+|---|---|---|---|---|
+| **[REVIEWS.io](https://www.reviews.io)** (main source) | **Retail:** Amazon UK, Tesco, Sainsbury's, Next, Primark, ASOS, IKEA, eBay. **Delivery:** Royal Mail, DHL. **Travel:** easyJet, TUI, Jet2holidays. **Telecom:** Vodafone, EE, BT. **Energy:** British Gas. **Insurance and roadside:** Aviva, RAC, The AA. **Banking:** Barclays, Tesco Bank | 147,194 reviews of 55 companies | Same day | **Yes**, 41 companies. 14 more are tested but not added yet |
+| **[WordPress.org](https://wordpress.org/plugins/)** plugin reviews | **Business software:** Google Site Kit, PayPal, Facebook, Mailchimp, Stripe, WooCommerce | 50,811 reviews of 12 plugins | Same day | Not yet |
+| **[Firefox add-ons](https://addons.mozilla.org)** | **Consumer software:** PayPal Honey, Rakuten, Capital One, Norton, NordVPN, Grammarly, Zoom | 16,458 written reviews of 19 products | Same day | Not yet |
+| **[Global Journeys](https://www.globaljourneys.com/reviews)** (travel agency) | **Tours and cruises:** Trafalgar, APT, Intrepid, G Adventures, Viking, Princess | 10,264 reviews | Every few days | Not yet |
+
+**How they fit together:** REVIEWS.io shows how customers feel about a company's service, and is mostly
+negative for many companies. WordPress.org and Firefox cover software from well-known brands: WordPress.org reviewers are
+website owners and mostly positive (87% give 5 stars), and Firefox reviewers are everyday users.
+Global Journeys adds long, detailed travel reviews, but almost all are positive (19 of 10,264 give 1 star).
+
+**Good to know**
+- REVIEWS.io's terms ban collecting information about people, so names are never saved.
+- WordPress.org and Global Journeys are scraped from their web pages. WordPress.org lists about 1,470 reviews per plugin and needs one page load per review.
+- Firefox reviews are Creative Commons: give credit, and share published adaptations under the same licence.
+- Expedia's page on REVIEWS.io is left out: 192 of its newest 200 reviews look like adverts.
+- Reviews of physical products, hotels and airlines are still thin.
+
+How each was tested, what was rejected, and paid options: [commercial source candidates](source_testing/docs/commercial_candidates.md).
+
+## Sources collected so far
 
 | Source | Businesses | Clean reviews | Covers | Permission |
 |---|---|---|---|---|
-| Okendo | 42 | 70,492 | Products: clothing, beauty, home, food, pets | **On hold: written consent needed** |
-| REVIEWS.io | 41 | 29,293 | Services: delivery, telecom, energy, travel, retail | API docs allow store reviews without a key; terms ban collecting information about people, so names are dropped. Commercial use not addressed |
-| Feefo | 10 | 5,334 | Services and products: travel, insurance, health, cars | **Paused: contact them first** |
+| REVIEWS.io | 41 | 29,293 | Services: delivery, telecom, energy, travel, retail | API docs allow store reviews without a key; terms ban collecting information about people, so names are dropped |
 
 Currys and Samsung on REVIEWS.io were tried and removed, because many of their positive
 "reviews" were adverts. How the sources were chosen: [source_testing/](source_testing/README.md).
@@ -37,12 +59,9 @@ Currys and Samsung on REVIEWS.io were tried and removed, because many of their p
 ## How the data was collected
 1. A config file lists the sources and businesses. Adding a business takes one line.
 2. The collector reads each source's web API page by page, up to 100 reviews at a time.
-3. It waits 1 to 5 seconds between requests, checks robots.txt, retries temporary errors and stops if access is refused.
+3. It waits at least 1 second between requests, checks robots.txt, retries temporary errors and stops if access is refused.
 4. It remembers which reviews it has, so later runs add only new ones.
 5. Raw reviews are saved to files on the local computer, never to git.
-
-Most reviews have 5 stars, so 1, 2 and 3 star reviews were **collected on purpose**. A
-model needs enough unhappy and lukewarm examples to learn from.
 
 ## How it was cleaned
 1. Every source's fields are given the same names.
@@ -50,12 +69,11 @@ model needs enough unhappy and lukewarm examples to learn from.
 3. Ratings must be 1 to 5, dates become UTC, and the language is detected.
 4. Bad reviews are left out and the reason is recorded:
 
-| Left out because | Reviews |
+| Left out because | REVIEWS.io reviews |
 |---|---|
-| No text, only stars or emoji | 1,834 |
-| Same text twice at one business | 1,118 |
-| Spam, mostly "we recover your lost crypto" adverts | 217 |
-| No rating | 34 |
+| No text, only stars or emoji | 12 |
+| Same text twice at one business | 324 |
+| Spam, mostly "we recover your lost crypto" adverts | 213 |
 
 ## How it is stored
 In SQLite: one database file on the local computer, designed to move to PostgreSQL later.
@@ -64,7 +82,7 @@ In SQLite: one database file on the local computer, designed to move to PostgreS
 |---|---|
 | `sources` | The review platforms |
 | `businesses` | Each company and its category |
-| `products` | 16,308 products |
+| `products` | Products, for sources that review them |
 | `reviews` | Rating, title, text, date, language, verified or not |
 | `collection_runs` | What each collection run did |
 
@@ -72,24 +90,24 @@ There is no table of reviewers, because names are personal data that training do
 
 ## What was tested
 
-| Test | Result |
+| Test (on everything collected so far) | Result |
 |---|---|
 | Is anything lost between the raw files and the database? | No. All 108,322 reviews are either stored or listed as left out, and ratings and dates match |
-| Does collecting the same businesses again create duplicates? | No, 0 added (7 businesses, all three sources) |
+| Does collecting the same businesses again create duplicates? | No, 0 added (7 businesses) |
 | Does loading twice change anything? | No, the database is identical |
-| Does the whole process work from an empty start? | Yes, on 2 Okendo brands: collected, cleaned and loaded, with all health checks passing |
+| Does the whole process work from an empty start? | Yes, on 2 brands: collected, cleaned and loaded, with all health checks passing |
 | Health checks on the database | 11 of 11 pass |
 | Cleaning tests with deliberately bad data | 16 of 16 pass |
-| Are the switched-off sources really off? | Yes. Running them makes no requests, and neither training file has an Okendo review |
-| Can a model learn from it without Okendo? | Partly. A simple trial model (word counts) got 75% right on 268 unseen balanced reviews. Trained on the unbalanced file it got 94%, but found only 4 of 91 neutral reviews |
+| Are the switched-off sources really off? | Yes. Running them makes no requests |
+| Can a model learn from it? | Partly. A simple trial model (word counts) got 75% right on 268 unseen balanced reviews. Trained on the unbalanced file it got 94%, but found only 4 of 91 neutral reviews |
 
 The trial model was a one-off check and is not in this repo.
 
 ## Limits
 - Star shares in the training files do not show how satisfied customers are.
-- Without Okendo there are few neutral reviews (805) and few product reviews.
+- REVIEWS.io has very few neutral reviews (358) and no product reviews.
 - Some people pick stars that don't match their words, and new kinds of spam can get past the filter.
-- Okendo and Feefo raw files contain reviewer names. They stay on the local computer. Names written inside a review are not removed.
+- Names written inside a review are not removed.
 - Everything was collected in one evening, so reliability over weeks is not proven yet.
 
 ## Running it

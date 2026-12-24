@@ -1,0 +1,33 @@
+# probe: reviews_io_more  run_at: 2026-12-23T21:17:38-06:00
+
+===== Newest 200 reviews of each company =====
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  amazon = Amazon UK (marketplace): reviews=13493 stars_1_to_5=[607, 138, 245, 1427, 11076] read=200 with_text=200 look_like_adverts=4 dates=2024-09-04..2026-12-16
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  tesco = Tesco Direct (supermarket): reviews=2210 stars_1_to_5=[747, 140, 119, 248, 956] read=200 with_text=200 look_like_adverts=3 dates=2022-05-25..2026-12-17
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  sainsburys = Sainsbury's (supermarket): reviews=1732 stars_1_to_5=[992, 134, 69, 117, 420] read=200 with_text=200 look_like_adverts=1 dates=2023-01-03..2026-12-20
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  next = Next (retail): reviews=1373 stars_1_to_5=[445, 55, 31, 143, 699] read=200 with_text=200 look_like_adverts=2 dates=2022-01-27..2026-12-18
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  primark = Primark (retail): reviews=406 stars_1_to_5=[138, 20, 28, 37, 183] read=200 with_text=200 look_like_adverts=2 dates=2019-05-24..2026-12-12
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  adidas = Adidas (retail): reviews=228 stars_1_to_5=[93, 1, 0, 3, 131] read=200 with_text=200 look_like_adverts=0 dates=2021-11-01..2026-12-20
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  hm = HM (retail): reviews=148 stars_1_to_5=[115, 7, 5, 7, 14] read=148 with_text=148 look_like_adverts=6 dates=2012-12-11..2026-11-17
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  lastminute-com = lastminute.com (travel): reviews=431 stars_1_to_5=[425, 2, 0, 1, 3] read=200 with_text=200 look_like_adverts=3 dates=2022-04-19..2026-11-24
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  jet2holidays = Jet2holidays (travel): reviews=163 stars_1_to_5=[121, 12, 6, 5, 19] read=163 with_text=163 look_like_adverts=0 dates=2020-06-10..2026-12-10
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+[GET https://api.reviews.io/reviews] status=200 content-type=application/json
+  expedia = Expedia (travel): reviews=75088 stars_1_to_5=[249, 133, 442, 16161, 58103] read=200 with_text=200 look_like_adverts=192 dates=2026-09-03..2026-12-18

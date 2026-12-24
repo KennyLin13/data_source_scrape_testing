@@ -1,37 +1,50 @@
 # Commercial source candidates
 
-Which sources could add mainstream brands, retail, travel, finance and telecom? Checked on
-2026-12-23 by reading each provider's documentation and calling its API without a key.
-**Nothing here has been added to the pipeline**, except where marked.
+Which sources could add mainstream brands, retail, travel, finance and telecom? Checked on 2026-12-23.
 
-Two separate questions are asked of every source:
-- **Can we reach it?** Does the data come back when we ask for it?
-- **May we keep it?** Is there an appropriate basis to collect *and store* it?
+A free source had to pass **all five** tests:
+1. Real customer reviews with ratings, not only complaints
+2. In English
+3. Well-known companies, with enough reviews of each to be useful
+4. Reachable again and again without a key, trial or payment, through an API or by reading its web pages
+5. Nothing in its terms or `robots.txt` that forbids collecting or commercial use
 
-A source is only ready when both answers are yes. This is a reading of published terms, not legal advice.
+## Passed
 
-## Recommendation
-1. **Ask Trustpilot for Data Solutions access.** It is the closest match to every requirement.
-2. **Ask Yelp for a quote for Yelp Insights** as the complement for physical locations.
-3. **Use the US government complaint data now** for finance, vehicles and household brands. It has been tested but is not part of the pipeline.
-4. **Ask clients to share their own reviews** when there is a client: this gives the clearest permission.
+| Source | Companies | Why it passes |
+|---|---|---|
+| [**REVIEWS.io**](data_retrieved.md#reviewsio) | Retail, supermarkets, delivery, travel, telecom, energy, insurance, banking | 147,194 reviews of 55 large companies ([8 added in round two](new_candidates.md#more-companies-on-reviewsio)). Its docs say store reviews work without a key |
+| [**WordPress.org plugin reviews**](data_retrieved.md#wordpressorg-plugin-reviews) | Google, PayPal, Facebook, Mailchimp, Stripe, WooCommerce | 50,811 reviews of 12 plugins, read from the web pages. No ban found |
+| [**Firefox add-on reviews**](data_retrieved.md#firefox-add-on-reviews) | PayPal Honey, Capital One, Rakuten, Norton, Grammarly, Zoom | 16,458 written reviews of 19 products. Creative Commons BY-SA: give credit, and share published adaptations under the same licence |
+| [**Global Journeys**](new_candidates.md#global-journeys) | Trafalgar, APT, Intrepid, Viking, Princess | 10,264 tour and cruise reviews, read from the web pages. No ban found. Almost all positive |
 
-## Candidates
+## Did not pass
 
-| Source | Covers | Can we reach it? | May we keep it? | Status |
-|---|---|---|---|---|
-| **Trustpilot Data Solutions** (Insights API) | Companies in all industries and countries | **Not yet.** Needs a key; there is a waitlist. Without a key: 403 | **Likely, under contract.** The docs describe storing reviews, if deletions are copied every 28 days. AI training terms not found | **Request access** |
-| **Yelp Insights** (Premium) | Physical locations: restaurants, shops, services | **Not yet.** Needs a contract | **Set by contract.** Sold for "B2B purposes and internal analysis". Storage and AI training must be agreed | **Request quote** |
-| **Booking.com Demand API** | Hotels and other stays | **Not yet.** Partners only. Without a key: 401 | **Unknown.** No storage terms found | Only if a partnership is realistic |
-| **Clients' own reviews** (Google Business Profile, Google Play, App Store, Bazaarvoice) | Whichever companies are clients | **Only with each client's authorisation** | **Clearest basis for the client's own data**, but each platform's rules still apply | Use when there is a client |
-| **NHTSA** | Car brands: Honda, Toyota, Ford, Tesla | **Yes**, tested, updated daily | **Yes, as far as found**: public US government data | Tested, not in the pipeline |
-| **SaferProducts.gov** | Household brands: Samsung, GE, LG, Whirlpool, Bosch | **Yes**, tested, live | **Yes, as far as found**: offered as a public download | Tested, not in the pipeline |
-| **CFPB** | Banks and lenders: Wells Fargo, PayPal, Capital One | **Archive only.** The live version no longer has the text (ends August 2026) | **Yes**: free to "use, analyze, and build on" | Tested, not in the pipeline |
-| **REVIEWS.io** | Telecom, delivery, energy, airlines, retail | **Yes**, tested, live, no key | **Unclear.** Commercial and AI use not addressed; see [personal information](../../data_cleaning/README.md#personal-information-in-reviewsio) | Already in the pipeline |
+More rejected sites are in the [second round](new_candidates.md#did-not-pass).
 
-The government sources are complaints without star ratings, so they show criticism but not
-satisfaction. No openly licensed source of telecom or airline reviews was found: those industries
-depend on REVIEWS.io or a licence.
+| Source | Fails on |
+|---|---|
+| [Mangrove](data_retrieved.md#mangrove) | **3.** 9,159 English reviews, but only about 20 for the biggest chain |
+| [SaferProducts.gov](data_retrieved.md#saferproductsgov), [NHTSA](data_retrieved.md#nhtsa-vehicle-complaints) | **1.** Complaints without ratings |
+| [CFPB archive](datasets.md) | **1, 4.** Complaints without ratings; ends August 2026 |
+| REVIEWS.io *product* reviews | **5.** Up to 302,826 per shop (Weird Fish), but most of the shops checked (Weird Fish, Trespass, Phase Eight, Euro Car Parts, Rohan, ASUS) forbid copying or commercial use of their site content |
+| Skytrax (airlinequality.com) | **4.** Closed; its airline reviews were deleted |
+| Sleeping in Airports | **3.** Only about 50–160 reviews per airport |
+| GNOME software ratings (ODRS) | **3.** Linux desktop users only |
+| Argos, John Lewis, Screwfix, Target, Richer Sounds, PowerReviews, Loox | **5.** Terms ban scraping or commercial use |
+| Boots, Currys, AO, Home Depot, Newegg, Wickes, Judge.me, Stamped | **4.** Block automated visits (403) |
+| Sitejabber, ProductReview.com.au, PissedConsumer, Smart Money People, WalletHub, Bankrate, WhistleOut, DealerRater, Hostelworld | **5.** Terms ban scraping or commercial use |
+| [Booking.com review dataset](https://huggingface.co/datasets/Booking-com/accommodation-reviews) | **5.** Non-commercial use only |
+| [Copies of Amazon, TripAdvisor, Trustpilot or Play Store reviews](datasets.md#review-datasets-by-other-researchers-zenodo-hugging-face-kaggle) | **5.** The uploader does not own them |
+
+## Need a contract, key or partnership
+
+| Source | Covers | Can we reach it? | May we keep it? |
+|---|---|---|---|
+| **Trustpilot Data Solutions** (Insights API) | Companies in all industries and countries | **Not yet.** Needs a key; there is a waitlist. Without a key: 403 | **Likely, under contract.** The docs describe storing reviews, if deletions are copied every 28 days. AI training terms not found |
+| **Yelp Insights** (Premium) | Physical locations: restaurants, shops, services | **Not yet.** Needs a contract | **Set by contract.** Sold for "B2B purposes and internal analysis" |
+| **Booking.com Demand API** | Hotels and other stays | **Not yet.** Partners only. Without a key: 401 | **Unknown.** No storage terms found |
+| **Clients' own reviews** (Google Business Profile, Google Play, App Store, Bazaarvoice) | Whichever companies are clients | **Only with each client's authorisation** | **Clearest basis for the client's own data**, but each platform's rules still apply |
 
 ### Trustpilot Data Solutions
 - **What we would get:** "access to all the service reviews for a Business Unit", with stars, title, text, language, dates and a verified flag. The documented response has **no reviewer name**.

@@ -1,0 +1,26 @@
+# probe: saferproducts  run_at: 2026-12-23T18:11:57-06:00
+
+===== robots.txt and what the site says about the download =====
+[robots] https://www.saferproducts.gov/robots.txt -> status 404
+[robots] https://www.saferproducts.gov/robots.txt -> status 404
+[GET https://www.saferproducts.gov/PublicSearch] status=200 content-type=text/html; charset=utf-8
+[terms] https://www.saferproducts.gov/PublicSearch: 2 quote(s) for ['download', 'export']
+   > ...Wyoming Advanced Search Popular Searches Beds Cribs Appliances Hoverboards Tools Toys Pacifiers Candles Furniture Lead Dehumidifiers Changing Tables Download all recalls and unsafe product reports: Public Database Export Session Expire Warning Go back to Saferproducts.gov Start a New Report Continue Sessio...
+   > ...overboards Tools Toys Pacifiers Candles Furniture Lead Dehumidifiers Changing Tables Download all recalls and unsafe product reports: Public Database Export Session Expire Warning Go back to Saferproducts.gov Start a New Report Continue Session Accessibility Privacy Policy Vulnerability Disclosure Policy...
+
+===== Download (whole database) =====
+[GET https://www.saferproducts.gov/SPDB.zip] status=200 content-type=application/x-zip-compressed
+size_mb=39 last_modified=Wed, 23 Dec 2026 05:07:19 GMT
+consumer_reports_with_text=67894 oldest=2011-03-14 newest=2026-12-04 last_12_months=8331
+median_words: 87.0
+brands: [('Samsung', 3424), ('Kenmore', 2660), ('Frigidaire', 2396), ('Ge', 1618), ('Lg', 1437), ('Millie Moon', 1331), ('Whirlpool', 1246), ('Kitchenaid', 761), ('Cuisinart', 692), ('General Electric', 599), ('Maytag', 563), ('Kenmore Elite', 553), ('Pyrex', 512), ('Bosch', 407), ('Ryobi', 351), ('Fitbit', 340), ('Fisher Price', 336), ('Apple', 330), ('Skechers', 267), ('Ge Profile', 254)]
+categories: [('Kitchen', 24605), ('Home Maintenance and Structures', 11168), ('Furniture, Furnishings & Decorations', 5661), ('Baby', 5261), ('Electronics', 5222), ('Sports and Recreation', 4325), ('Toys & Children', 3373), ('Yard & Garden', 3179)]
+
+===== Sample report (trimmed) =====
+{
+  "Report Date": "8/4/2011",
+  "Product Category": "Home Maintenance and Structures",
+  "Manufacturer / Importer / Private Labeler Name": "GAF MATERIALS CORP.",
+  "Brand": "Master Flow / GAF",
+  "Incident Description": "Consumer reports that the attic vent fan failed, producing loud noise and sparks. Consumer found that the fan blades were not attached to the motor shaft, but were only pressed into place on the hub. The blades slid on the shaft, hitting the housing causing noise and sparks."
+}

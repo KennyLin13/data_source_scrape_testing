@@ -5,12 +5,14 @@ import contextlib, datetime, io, sys, time
 from pathlib import Path
 
 from probes import (okendo, trusted_shops, apple_appstore, google_play, steam, cfpb, bestbuy, feefo, reviews_io,
-                    nhtsa, openfda, inside_airbnb, bluesky, datasets, restricted_sites)
+                    nhtsa, openfda, inside_airbnb, bluesky, datasets, restricted_sites,
+                    mozilla_addons, mangrove, saferproducts, wordpress_org, reviews_io_more, global_journeys)
 from probes.common import run, PAUSE
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 
-PROBES = {m.NAME: m.main for m in (feefo, okendo, trusted_shops, reviews_io, nhtsa, openfda, inside_airbnb, bluesky,
+PROBES = {m.NAME: m.main for m in (mozilla_addons, wordpress_org, mangrove, saferproducts, feefo, okendo, trusted_shops, reviews_io, reviews_io_more, global_journeys, nhtsa,
+                                   openfda, inside_airbnb, bluesky,
                                    apple_appstore, google_play, steam, cfpb, bestbuy, datasets)}
 PROBES.update(restricted_sites.PROBES)
 
