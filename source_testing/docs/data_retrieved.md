@@ -42,45 +42,55 @@ Probe: [`probes/reviews_io.py`](../probes/reviews_io.py) · Raw output: [`result
 ---
 
 ## WordPress.org plugin reviews
-➕ *new, 2026-12-23*
+➕ *new, 2026-12-23; extended 2026-12-30*
 Probe: [`probes/wordpress_org.py`](../probes/wordpress_org.py) · Raw output: [`results/wordpress_org.txt`](../results/wordpress_org.txt)
 
 **What it is:** star ratings and reviews of website plugins, many made by large companies. Read from the public web pages, not an API.
 
 ### Verified
 - `robots.txt` allows the review pages; no scraping ban in the forum guidelines or privacy page
-- **Volume**: 50,811 reviews of 12 plugins: Yoast SEO 27,830 · Elementor 7,341 · Wordfence 5,083 · WooCommerce 4,839 · Jetpack 2,418 · Google Site Kit 1,021 · Mailchimp 726 · PayPal 601 · Facebook 483 · Stripe 238 · HubSpot 207 · Klaviyo 24
-- **Stars**: 3,834 × 1 · 652 × 2 · 701 × 3 · 1,501 × 4 · 44,123 × 5. PayPal (289 of 601) and Facebook (316 of 483) have many 1-star reviews
-- **Text**: all 36 reviews opened had text and a date; 35 were in English
+- **Volume**: 109,529 reviews of 30 plugins
+  - First 12: Yoast SEO 27,830 · Elementor 7,348 · Wordfence 5,084 · WooCommerce 4,844 · Jetpack 2,419 · Google Site Kit 1,022 · Mailchimp 727 · PayPal 601 · Facebook 483 · Stripe 238 · HubSpot 207 · Klaviyo 24
+  - Added 2026-12-30: WPForms 14,413 · UpdraftPlus 8,799 · Rank Math 7,551 · Smush 6,054 · All in One SEO 5,264 · CookieYes 3,242 · MonsterInsights 3,164 · LiteSpeed 2,787 · The Events Calendar 2,470 · MailPoet 1,439 · Akismet 1,187 · OptinMonster 823 · SiteGround 643 · Google for WooCommerce 272 · WooPayments 185 · Cloudflare 181 · Square 121 · Constant Contact 107
+- **Can be collected**: 38,602, because the site shows at most 49 pages of 30 for each star level of a plugin
+- **Stars**: 6,679 × 1 · 1,197 × 2 · 1,342 × 3 · 3,255 × 4 · 97,056 × 5. PayPal (289 of 601) and Facebook (316 of 483) have many 1-star reviews
+- **Text**: 89 of the 90 newest reviews opened had text; 80 were in English
+- **Quality** (100 reviews of the first 12 plugins read one by one, 20 per star level): 96 looked genuine, 94 matched their stars, 88 named something specific
 - **Live**: newest review same day. **Paging works**: 30 per page, no overlap between pages 1 and 2, and a filter by stars
 
 ### Caveats
 - Reviewers are **website owners**, not shoppers
-- The list shows at most 49 pages (about 1,470 reviews) per plugin; the star filter may reach more
-- The full text needs one page load per review, so collecting is slow: about 1,000 reviews in 20 minutes at 1 per second
-- Pages show the reviewer's name; the probe does not save it
+- Mostly positive, and the largest plugins add mainly 5-star reviews
+- The products added on 2026-12-30 had a smaller check: 6 reviews each
+- The full text needs one page load per review, so collecting is slow: all 38,602 would take about 13 hours
+- Pages show the reviewer's name; the probe does not save it. Edited reviews carry a "modified by" note with the name inside the text, which a collector must remove (the probe does)
 
 **Use for: reviews of business software from well-known companies.**
 
 ---
 
 ## Firefox add-on reviews
-➕ *new, 2026-12-23*
+➕ *new, 2026-12-23; extended 2026-12-30*
 Probe: [`probes/mozilla_addons.py`](../probes/mozilla_addons.py) · Raw output: [`results/mozilla_addons.txt`](../results/mozilla_addons.txt)
 
 **What it is:** star ratings and reviews of browser add-ons on Mozilla's site, including products of large companies.
 
 ### Verified
 - Mozilla's API answers **without a key**; `robots.txt` allows it; true star totals are included
-- **Volume**: 44,800 ratings for 19 products, 16,458 of them with text
-- **Written reviews**: PayPal Honey 4,054 · LastPass 3,387 · NordVPN 1,153 · Grammarly 1,078 · Kaspersky 998 · 1Password 720 · Evernote 636 · Rakuten 552 · Capital One 634 (two products) · Apple iCloud Passwords 353 · Norton 336 · Zoom 152
-- **Positive and negative**: 10,280 × 1 · 1,559 × 2 · 1,970 × 3 · 5,076 × 4 · 25,915 × 5
-- **Live**: newest review same day. **English**: 312 of the 359 newest longer reviews (87%)
+- **Volume**: 102,033 ratings for 37 products, 34,064 of them with text. About 23,000 are in English with 5 or more words (estimated from samples of about 40 to 130 reviews per product)
+- **Written reviews**: LastPass 3,387 · NordVPN 1,155 · Grammarly 1,078 · Kaspersky 998 · 1Password 723 · Evernote 636 · Capital One 635 (two products) · Rakuten 552 · Apple iCloud Passwords 356 · Norton 336 · Zoom 152
+- **Added 2026-12-30**: Adblock Plus 3,267 · Bitwarden 3,171 · AdGuard 2,184 · Ghostery 2,050 · LanguageTool 2,025 · Proton 1,640 (two products) · RoboForm 1,358 · Windscribe 1,332 · Awesome Screenshot 1,100 · MetaMask 974 · DeepL 520 · Keeper 400 · NordPass 392 · Web of Trust 307 · Momentum 265 · Ecosia 245 · Keepa 220 · Private Internet Access 201
+- **Tested and left out** (fewer than 140 usable reviews, or under 40% usable): Browsec, Avast, AVG, CyberGhost, Startpage, Wappalyzer, Coupert, Trusted Shops, AdGuard VPN
+- **Positive and negative**: 12,102 × 1 · 2,874 × 2 · 3,919 × 3 · 10,812 × 4 · 72,326 × 5
+- **Live**: newest review same day. **English**: 665 of the 781 newest longer reviews (85%)
+- **Quality** (100 reviews of the first products read one by one, 20 per star level, PayPal Honey still included): 97 looked genuine, 95 matched their stars, 81 named something specific
 - **Licence** (site footer, quoted): "Except where otherwise noted, content on this site is licensed under the Creative Commons Attribution Share-Alike License v3.0 or any later version". Mozilla's [terms](https://www.mozilla.org/en-US/about/legal/terms/mozilla/) say the footer shows the licence that applies, and that people must license what they submit "in a manner that is compatible" with the site
 
 ### Caveats
 - **Share-alike**: credit is required, and published adaptations must carry the same licence
 - About the companies' browser products, not their other services
+- **Mostly old**: for the first 18 products, about 64% are from before 2022 and 16% from 2024 or later, so many describe older versions
+- **PayPal Honey was removed**: its listing says it leaves Firefox on December 30, 2026. Capital One Eno's listing gives an end date of September 30, 2026, but it was still online
 - Only about a third of ratings have text, and many are short
 - Records include the reviewer's name; the probe does not print it, and a collector should not save it
 

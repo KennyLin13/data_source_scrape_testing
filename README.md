@@ -24,23 +24,25 @@ The training files still include some reviews from a paused source; see [step 4]
 
 ## Recommended sources
 Each one is free, needs no key or account, is in English, and has real 1–5 star reviews of well-known
-companies. Nothing in their terms or `robots.txt` forbids using them. Tested on 2026-12-23; REVIEWS.io companies extended on 2026-12-29.
+companies. Nothing in their terms or `robots.txt` forbids using them. Tested on 2026-12-23; REVIEWS.io companies extended on 2026-12-29, WordPress.org and Firefox products on 2026-12-30.
 
 | Source | What it covers | Size | New data | In the pipeline? |
 |---|---|---|---|---|
 | **[REVIEWS.io](https://www.reviews.io)** (main source) | **Retail:** Next, Primark, Pandora, ASOS, IKEA, eBay. **Home and DIY:** Wayfair, The Range, Home Depot, Screwfix. **Supermarkets:** Tesco, Asda, Aldi, M&S. **Beauty:** Boots, Notino, Ulta. **Food:** Uber Eats, Pizza Hut, Subway. **Delivery:** Royal Mail, DHL, Evri, DPD. **Travel:** easyJet, TUI, Trainline, Jet2holidays. **Telecom:** Vodafone, EE, BT. **Energy:** British Gas. **Insurance and roadside:** esure, RAC, The AA. **Banking:** Barclays | About 263,000 reviews of 146 companies | Same day | **Yes**. 41 companies collected; 105 more are set up but not collected yet |
-| **[WordPress.org](https://wordpress.org/plugins/)** plugin reviews | **Business software:** Google Site Kit, PayPal, Facebook, Mailchimp, Stripe, WooCommerce | 50,811 reviews of 12 plugins | Same day | Not yet |
-| **[Firefox add-ons](https://addons.mozilla.org)** | **Consumer software:** PayPal Honey, Rakuten, Capital One, Norton, NordVPN, Grammarly, Zoom | 16,458 written reviews of 19 products | Same day | Not yet |
+| **[WordPress.org](https://wordpress.org/plugins/)** plugin reviews | **Business software:** Google, PayPal, Facebook, Mailchimp, Stripe, Square, WooCommerce, Cloudflare, Constant Contact, SiteGround, WPForms | 109,529 reviews of 30 plugins; 38,602 can be collected | Same day | Not yet |
+| **[Firefox add-ons](https://addons.mozilla.org)** | **Consumer software:** LastPass, Bitwarden, NordVPN, Proton, Adblock Plus, Grammarly, DeepL, MetaMask, Rakuten, Capital One, Norton, Zoom | 34,064 written reviews of 37 products; about 23,000 are usable (English, 5+ words) | Same day | Not yet |
 | **[Global Journeys](https://www.globaljourneys.com/reviews)** (travel agency) | **Tours and cruises:** Trafalgar, APT, Intrepid, G Adventures, Viking, Princess | 10,264 reviews | Every few days | Not yet |
 
 **How they fit together:** REVIEWS.io shows how customers feel about a company's service, and is mostly
 negative for many companies. WordPress.org and Firefox cover software from well-known brands: WordPress.org reviewers are
-website owners and mostly positive (87% give 5 stars), and Firefox reviewers are everyday users.
+website owners and mostly positive (89% give 5 stars), and Firefox reviewers are everyday users.
 Global Journeys adds long, detailed travel reviews, but almost all are positive (19 of 10,264 give 1 star).
 
 **Good to know**
 - REVIEWS.io's terms ban collecting information about people, so names are never saved.
-- WordPress.org and Global Journeys are scraped from their web pages. WordPress.org lists about 1,470 reviews per plugin and needs one page load per review.
+- WordPress.org and Global Journeys are scraped from their web pages. WordPress.org shows at most 1,470 reviews per star level of a plugin and needs one page load per review, so all 38,602 would take about 13 hours.
+- Firefox reviews are only about browser extensions and mostly old (about 64% are from before 2022 for the first 18 products).
+- **Read one by one, 20 per star level:** 97 of 100 Firefox reviews and 96 of 100 WordPress.org reviews looked genuine. The products added on 2026-12-30 had a smaller check.
 - Firefox reviews are Creative Commons: give credit, and share published adaptations under the same licence.
 - **How the 105 new REVIEWS.io companies were chosen:** well-known brands with at least 150 reviews, a review in 2026, and at most 5 fakes in the newest 100. The fake count is a text search, so it is approximate.
 - **Left out for too many fakes:** Amazon UK, Walmart, Best Buy, Etsy, Expedia, Santander, Capital One, Coinbase, Aviva and Tesco Bank, among others.
@@ -109,7 +111,7 @@ The trial model was a one-off check and is not in this repo.
 - Star shares in the training files do not show how satisfied customers are.
 - REVIEWS.io has very few neutral reviews (358) and no product reviews.
 - Some people pick stars that don't match their words.
-- Some fake reviews get past the filter: vague praise such as "thankful for the team's consistent support", with no advert wording. The filter should be improved before the 105 new companies are loaded.
+- Some fake reviews get past the filter: vague praise such as "thankful for the team's consistent support", with no advert wording. A closer check of the 29,293 stored reviews found about 157 (0.5%), mostly "fund recovery" scams. The filter should be improved before the 105 new companies are loaded.
 - Names written inside a review are not removed.
 - Everything was collected in one evening, so reliability over weeks is not proven yet.
 

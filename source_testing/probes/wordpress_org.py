@@ -12,7 +12,11 @@ from probes.mozilla_addons import is_english
 NAME = "wordpress_org"
 SITE = "https://wordpress.org/support"
 PLUGINS = ["elementor", "woocommerce", "jetpack", "google-site-kit", "woocommerce-paypal-payments", "woocommerce-gateway-stripe",
-           "mailchimp-for-woocommerce", "facebook-for-woocommerce", "leadin", "klaviyo", "wordpress-seo", "wordfence"]
+           "mailchimp-for-woocommerce", "facebook-for-woocommerce", "leadin", "klaviyo", "wordpress-seo", "wordfence",
+           # added 2026-12-30
+           "wpforms-lite", "updraftplus", "seo-by-rank-math", "wp-smushit", "all-in-one-seo-pack", "cookie-law-info",
+           "google-analytics-for-wordpress", "litespeed-cache", "the-events-calendar", "mailpoet", "akismet", "optinmonster",
+           "sg-cachepress", "google-listings-and-ads", "woocommerce-payments", "cloudflare", "woocommerce-square", "constant-contact-forms"]
 TEXTS_EACH = 3      # review pages opened per plugin
 
 
@@ -30,7 +34,9 @@ def read_review(page):
     """Text and date of one review page; the first post is the review."""
     text = re.search(r'<div class="bbp-topic-content">(.*?)</div><!-- \.bbp-topic-content -->', page, re.S)
     date = re.search(r'bbp-topic-post-date"><a [^>]*title="([^"]+)"', page)
-    return (plain(text[1]) if text else "",
+    # An edited review carries a "modified by <name>" note: drop it.
+    body = re.sub(r'<ul id="bbp-topic-revision-log-\d+".*?</ul>', "", text[1], flags=re.S) if text else ""
+    return (plain(body),
             datetime.strptime(date[1], "%B %d, %Y at %I:%M %p").date().isoformat() if date else None)
 
 
@@ -43,7 +49,7 @@ def main():
     quote_terms("https://wordpress.org/support/guidelines/", ["scrap", "crawl", "automated", "commercial"], 3)
 
     section("Plugins of known companies")
-    total, stars_all, texts, sample = 0, [0] * 5, [], None
+    total, reachable, stars_all, texts, sample = 0, 0, [0] * 5, [], None
     for slug in PLUGINS:
         time.sleep(1)
         first = get(f"{SITE}/plugin/{slug}/reviews/")
@@ -61,9 +67,10 @@ def main():
             if sample is None and text:
                 sample = {"url": url, "title": title, "rating": stars, "date": date, "text": text}
         total += sum(bars)
+        reachable += sum(min(n, 49 * 30) for n in bars)      # at most 49 pages of 30 per star level
         stars_all = [a + b for a, b in zip(stars_all, reversed(bars))]
         print(f"  {slug}: reviews={sum(bars)} stars_5_to_1={bars} on_page={len(rows)} pages={pages} dates_read={dates}")
-    print(f"in total: reviews={total} stars_1_to_5={stars_all}")
+    print(f"in total: plugins={len(PLUGINS)} reviews={total} listed_with_star_filter={reachable} stars_1_to_5={stars_all}")
     print(f"reviews opened: {len(texts)}; with text: {sum(map(bool, texts))}; in English: {sum(map(is_english, texts))}")
 
     section("Paging")

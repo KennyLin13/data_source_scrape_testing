@@ -9,9 +9,14 @@ from probes.common import get, section, dump, robots_allows, quote_terms, PAUSE
 
 NAME = "mozilla_addons"
 API = "https://addons.mozilla.org/api/v5"
-ADDONS = ["honey", "wikibuy-for-firefox", "capital-one-eno", "ebates", "grammarly-1", "lastpass-password-manager", "1password-x-password-manager",
+ADDONS = ["wikibuy-for-firefox", "capital-one-eno", "ebates", "grammarly-1", "lastpass-password-manager", "1password-x-password-manager",
           "dashlane", "icloud-passwords", "nordvpn-proxy-extension", "expressvpn", "surfshark-vpn-proxy", "norton-password-manager",
-          "kaspersky-protection-2021", "malwarebytes", "evernote-web-clipper", "todoist", "zoom-new-scheduler", "duckduckgo-for-firefox"]
+          "kaspersky-protection-2021", "malwarebytes", "evernote-web-clipper", "todoist", "zoom-new-scheduler", "duckduckgo-for-firefox",
+          # added 2026-12-30
+          "bitwarden-password-manager", "adblock-plus", "ghostery", "languagetool", "adguard-adblocker", "roboform", "proton-pass",
+          "screenshot-capture-annotate", "ether-metamask", "windscribe", "proton-vpn-firefox-extension", "keeper-password-manager",
+          "deepl-translate", "nordpass-password-management", "momentumdash", "wot-safe-browsing-tool", "private-internet-access-ext",
+          "keepa", "ecosia-the-green-search"]
 
 
 def is_english(text):

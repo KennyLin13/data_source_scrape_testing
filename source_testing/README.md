@@ -12,9 +12,9 @@ and have nothing in its terms or `robots.txt` that forbids using it. All tests a
 | Role | Source | Why | New data | Details |
 |---|---|---|---|---|
 | **Main: services of large companies** | **REVIEWS.io** | About 263,000 reviews of 146 companies in retail, home, supermarkets, food, delivery, travel, telecom, energy and insurance. 1–5 stars, no key. Set up in the pipeline (41 companies collected so far). | **Continuous**: newest review same day | [reviews.io](docs/data_retrieved.md#reviewsio) |
-| **Business software** | **WordPress.org plugin reviews** | 50,811 reviews of 12 plugins from Google, PayPal, Facebook, Mailchimp, Stripe and others. 1–5 stars, read from the web pages. | **Continuous**: newest review same day | [wordpress](docs/data_retrieved.md#wordpressorg-plugin-reviews) |
+| **Business software** | **WordPress.org plugin reviews** | 109,529 reviews of 30 plugins; 38,602 can be collected. From Google, PayPal, Facebook, Mailchimp, Stripe, Square, Cloudflare and others. 1–5 stars, read from the web pages. | **Continuous**: newest review same day | [wordpress](docs/data_retrieved.md#wordpressorg-plugin-reviews) |
 | **Tours and cruises** | **Global Journeys** | 10,264 reviews of operators such as Trafalgar, APT, Intrepid, Viking and Princess. 1–5 stars but almost all positive, read from the web pages. | **Every few days**: newest review 9 days old when tested | [global journeys](docs/new_candidates.md#global-journeys) |
-| **Consumer software** | **Firefox add-on reviews** | 16,458 written reviews of 19 products from PayPal, Capital One, Rakuten, Norton, Grammarly, Zoom and others. 1–5 stars, no key. | **Continuous**: newest review same day | [firefox](docs/data_retrieved.md#firefox-add-on-reviews) |
+| **Consumer software** | **Firefox add-on reviews** | 34,064 written reviews of 37 products from LastPass, Bitwarden, Proton, Capital One, Rakuten, Norton, Grammarly, Zoom and others. 1–5 stars, no key. | **Continuous**: newest review same day | [firefox](docs/data_retrieved.md#firefox-add-on-reviews) |
 
 **Still thin:** reviews of physical products, hotels and airlines.
 
@@ -50,8 +50,8 @@ python -m probes.run_all okendo feefo # selected probes
 | Source | Evidence | Covers | Result | Permission | Verdict |
 |---|---|---|---|---|---|
 | [**REVIEWS.io**](docs/data_retrieved.md#reviewsio) | ✅ | Large companies, mostly services | About 263,000 reviews of 146 companies | Docs: store reviews work without a key; terms ban collecting information about people, so names are dropped | **Recommended, main source** |
-| [**WordPress.org plugins**](docs/data_retrieved.md#wordpressorg-plugin-reviews) | ✅ | Business software | 50,811 reviews of 12 plugins | No ban found; `robots.txt` allows it | **Recommended** |
-| [**Firefox add-ons**](docs/data_retrieved.md#firefox-add-on-reviews) | ✅ | Software, online shopping, security | 16,458 written reviews of 19 products | Creative Commons BY-SA | **Recommended** |
+| [**WordPress.org plugins**](docs/data_retrieved.md#wordpressorg-plugin-reviews) | ✅ | Business software | 109,529 reviews of 30 plugins; 38,602 can be collected | No ban found; `robots.txt` allows it | **Recommended** |
+| [**Firefox add-ons**](docs/data_retrieved.md#firefox-add-on-reviews) | ✅ | Software, online shopping, security | 34,064 written reviews of 37 products, mostly old | Creative Commons BY-SA | **Recommended** |
 | [**Global Journeys**](docs/new_candidates.md#global-journeys) | ✅ | Tours and cruises | 10,264 reviews | No ban found; `robots.txt` allows it | **Recommended** |
 | [Mangrove](docs/data_retrieved.md#mangrove) | ✅ | Restaurants, shops, hotels, books, music | 9,159 English reviews; about 220 of well-known shop and restaurant chains | Creative Commons, "even commercially" | Clear, but too few per company |
 | [SaferProducts.gov](docs/data_retrieved.md#saferproductsgov) | ✅ | Household products | 67,894 consumer reports | US gov, public | Rejected: complaints only |

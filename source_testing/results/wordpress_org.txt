@@ -1,4 +1,4 @@
-# probe: wordpress_org  run_at: 2026-12-23T19:07:15-06:00
+# probe: wordpress_org  run_at: 2026-12-29T23:30:46-06:00
 
 ===== robots.txt and terms =====
 [robots] https://wordpress.org/support/plugin/woocommerce/reviews/page/2/ -> ALLOWED for '*' agents
@@ -15,25 +15,25 @@
 
 ===== Plugins of known companies =====
 [GET https://wordpress.org/support/plugin/elementor/reviews/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/a-construction-solution-that-simplifies-things/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/bloated-and-bugged-2/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/makes-website-building-much-easier/] status=200 content-type=text/html; charset=UTF-8
-  elementor: reviews=7341 stars_5_to_1=[6167, 233, 123, 123, 695] on_page=30 pages=49 dates_read=['2026-12-23', '2026-12-22', '2026-12-14']
+[GET https://wordpress.org/support/topic/heavy-for-a-small-store-and-no-flexibility-on-refunds/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/best-of-best-37/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/flexible-website-design-without-the-coding-hassle/] status=200 content-type=text/html; charset=UTF-8
+  elementor: reviews=7348 stars_5_to_1=[6172, 233, 123, 124, 696] on_page=30 pages=49 dates_read=['2026-12-29', '2026-12-28', '2026-12-28']
 [GET https://wordpress.org/support/plugin/woocommerce/reviews/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/great-solution-288/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/a-solid-choice-for-selling-online/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/everything-you-need-to-run-an-online-store/] status=200 content-type=text/html; charset=UTF-8
-  woocommerce: reviews=4839 stars_5_to_1=[4011, 197, 112, 109, 410] on_page=30 pages=49 dates_read=['2026-12-23', '2026-12-15', '2026-12-14']
+[GET https://wordpress.org/support/topic/a-reliable-foundation-for-building-an-online-store/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/a-solid-foundation-for-any-online-store/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/plenty-of-room-to-grow-2/] status=200 content-type=text/html; charset=UTF-8
+  woocommerce: reviews=4844 stars_5_to_1=[4016, 197, 112, 109, 410] on_page=30 pages=49 dates_read=['2026-12-28', '2026-12-27', '2026-12-27']
 [GET https://wordpress.org/support/plugin/jetpack/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/exceptional-support-even-before-installing-the-plugin/] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/dont-update-of-latest-version-16-5-3/] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/excellent-technical-support-and-clear-guidance/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/very-good-support-438/] status=200 content-type=text/html; charset=UTF-8
-  jetpack: reviews=2418 stars_5_to_1=[1458, 174, 97, 104, 585] on_page=30 pages=49 dates_read=['2026-12-23', '2026-12-21', '2026-12-19']
+  jetpack: reviews=2419 stars_5_to_1=[1459, 174, 97, 104, 585] on_page=30 pages=49 dates_read=['2026-12-25', '2026-12-23', '2026-12-21']
 [GET https://wordpress.org/support/plugin/google-site-kit/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/uninstall-immediately-at-least-when-your-site-is-hoste] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/just-fine-26/] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/bad-tool-2/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/google-site-kit-22/] status=200 content-type=text/html; charset=UTF-8
-  google-site-kit: reviews=1021 stars_5_to_1=[741, 51, 37, 42, 150] on_page=30 pages=35 dates_read=['2026-12-16', '2026-12-14', '2026-12-13']
+  google-site-kit: reviews=1022 stars_5_to_1=[741, 51, 37, 42, 151] on_page=30 pages=35 dates_read=['2026-12-26', '2026-12-16', '2026-12-14']
 [GET https://wordpress.org/support/plugin/woocommerce-paypal-payments/reviews/] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/good-support-917/] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/excellent-support-when-our-customers-needed-it/] status=200 content-type=text/html; charset=UTF-8
@@ -45,10 +45,10 @@
 [GET https://wordpress.org/support/topic/updates-force-features-to-turn-on-magically/] status=200 content-type=text/html; charset=UTF-8
   woocommerce-gateway-stripe: reviews=238 stars_5_to_1=[105, 13, 13, 13, 94] on_page=30 pages=8 dates_read=['2026-11-08', '2026-09-09', '2026-09-02']
 [GET https://wordpress.org/support/plugin/mailchimp-for-woocommerce/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/a-convenient-way-to-connect-woocommerce-with-email-mar] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/great-support-from-lori/] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/doesnt-work-and-support-cant-fix-it/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/not-good-value-for-money/] status=200 content-type=text/html; charset=UTF-8
-  mailchimp-for-woocommerce: reviews=726 stars_5_to_1=[505, 25, 16, 23, 157] on_page=30 pages=25 dates_read=['2026-10-07', '2026-03-24', '2026-02-28']
+  mailchimp-for-woocommerce: reviews=727 stars_5_to_1=[506, 25, 16, 23, 157] on_page=30 pages=25 dates_read=['2026-12-28', '2026-10-07', '2026-03-24']
 [GET https://wordpress.org/support/plugin/facebook-for-woocommerce/reviews/] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/complete-waste-of-time-does-not-work-2/] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/use-chrome-to-connect-this-to-meta-great-for-importing] status=200 content-type=text/html; charset=UTF-8
@@ -70,12 +70,102 @@
 [GET https://wordpress.org/support/topic/my-go-to-seo-plugin-20/] status=200 content-type=text/html; charset=UTF-8
   wordpress-seo: reviews=27830 stars_5_to_1=[25999, 642, 202, 139, 848] on_page=30 pages=49 dates_read=['2026-12-23', '2026-12-11', '2026-12-11']
 [GET https://wordpress.org/support/plugin/wordfence/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/works-easy-to-use-17/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/%e3%81%99%e3%81%b0%e3%82%89%e3%81%97%e3%81%84-6/] status=200 content-type=text/html; charset=UTF-8
 [GET https://wordpress.org/support/topic/great-and-essential-plugin-7/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/excellent-plugin-10045/] status=200 content-type=text/html; charset=UTF-8
-[GET https://wordpress.org/support/topic/great-protection-29/] status=200 content-type=text/html; charset=UTF-8
-  wordfence: reviews=5083 stars_5_to_1=[4591, 120, 69, 45, 258] on_page=30 pages=49 dates_read=['2026-12-22', '2026-12-22', '2026-12-21']
-in total: reviews=50811 stars_1_to_5=[3834, 652, 701, 1501, 44123]
-reviews opened: 36; with text: 36; in English: 35
+  wordfence: reviews=5084 stars_5_to_1=[4593, 120, 69, 45, 257] on_page=30 pages=49 dates_read=['2026-12-26', '2026-12-26', '2026-12-22']
+[GET https://wordpress.org/support/plugin/wpforms-lite/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/wonder-full-3/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/wery-heplful-financial-team/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/%e3%82%b7%e3%83%b3%e3%83%97%e3%83%ab%e3%81%ab%e4%bd%bf] status=200 content-type=text/html; charset=UTF-8
+  wpforms-lite: reviews=14413 stars_5_to_1=[13549, 314, 104, 79, 367] on_page=30 pages=49 dates_read=['2026-12-28', '2026-12-26', '2026-12-24']
+[GET https://wordpress.org/support/plugin/updraftplus/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/its-automatic-backup-saved-our-shop/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/one-of-the-best-backup-plugins-i-used/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/top-notch-backup-solution-for-wp-sites/] status=200 content-type=text/html; charset=UTF-8
+  updraftplus: reviews=8799 stars_5_to_1=[8287, 166, 54, 44, 248] on_page=30 pages=49 dates_read=['2026-12-30', '2026-12-29', '2026-12-28']
+[GET https://wordpress.org/support/plugin/seo-by-rank-math/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/very-good-7851/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/%d8%b1%d9%86%da%a9-%d9%85%d8%ab-%d8%a8%d9%87%d8%aa%d8%] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/good-range-of-seo-features/] status=200 content-type=text/html; charset=UTF-8
+  seo-by-rank-math: reviews=7551 stars_5_to_1=[7106, 148, 53, 44, 200] on_page=30 pages=49 dates_read=['2026-12-29', '2026-12-28', '2026-12-27']
+[GET https://wordpress.org/support/plugin/wp-smushit/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/awesome-plugin-7542/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/works-really-well-294/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/ekstra-i-kvalitetan-plagin-funkcionalan-stabilan-ubrza] status=200 content-type=text/html; charset=UTF-8
+  wp-smushit: reviews=6054 stars_5_to_1=[5467, 338, 53, 31, 165] on_page=30 pages=49 dates_read=['2026-11-28', '2026-10-04', '2026-09-19']
+[GET https://wordpress.org/support/plugin/all-in-one-seo-pack/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/the-best-2781/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/excellent-and-professional-support-2/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/parfait-479/] status=200 content-type=text/html; charset=UTF-8
+  all-in-one-seo-pack: reviews=5264 stars_5_to_1=[4767, 155, 42, 41, 259] on_page=30 pages=49 dates_read=['2026-12-28', '2026-12-28', '2026-12-21']
+[GET https://wordpress.org/support/plugin/cookie-law-info/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/nutze-die-kostenlose-version/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/a-rip-off-2/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/facil-de-usar-y-personalizar/] status=200 content-type=text/html; charset=UTF-8
+  cookie-law-info: reviews=3242 stars_5_to_1=[2981, 108, 30, 31, 92] on_page=30 pages=49 dates_read=['2026-12-29', '2026-12-17', '2026-12-01']
+[GET https://wordpress.org/support/plugin/google-analytics-for-wordpress/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/good-for-seoul-options-services-rates/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/helpful-free-plugin-2/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/exceptional-service-genuine-support/] status=200 content-type=text/html; charset=UTF-8
+  google-analytics-for-wordpress: reviews=3164 stars_5_to_1=[2692, 100, 47, 53, 272] on_page=30 pages=49 dates_read=['2026-12-28', '2026-12-07', '2026-12-07']
+[GET https://wordpress.org/support/plugin/litespeed-cache/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/cant-get-better5-stars/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/one-performance-plugin-that-just-works/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/in-depth-page-caching-plugin/] status=200 content-type=text/html; charset=UTF-8
+  litespeed-cache: reviews=2787 stars_5_to_1=[2569, 65, 28, 21, 104] on_page=30 pages=49 dates_read=['2026-12-15', '2026-12-09', '2026-11-24']
+[GET https://wordpress.org/support/plugin/the-events-calendar/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/great-little-plugin-even-better-service/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/better-than-nothing-5/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/prompt-thorough-support-went-above-beyond/] status=200 content-type=text/html; charset=UTF-8
+  the-events-calendar: reviews=2470 stars_5_to_1=[1839, 138, 90, 75, 328] on_page=30 pages=49 dates_read=['2026-12-17', '2026-12-15', '2026-12-03']
+[GET https://wordpress.org/support/plugin/mailpoet/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/excellent-14412/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/klantendienst-doet-wel-altijd-veel-moeite/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/excellent-free-tier/] status=200 content-type=text/html; charset=UTF-8
+  mailpoet: reviews=1439 stars_5_to_1=[1149, 77, 34, 30, 149] on_page=30 pages=49 dates_read=['2026-12-27', '2026-12-16', '2026-12-01']
+[GET https://wordpress.org/support/plugin/akismet/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/keeps-the-spam-away-2/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/respect-18/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/set-it-and-forget-it-35/] status=200 content-type=text/html; charset=UTF-8
+  akismet: reviews=1187 stars_5_to_1=[1035, 67, 16, 12, 57] on_page=30 pages=40 dates_read=['2026-12-06', '2026-09-13', '2026-08-04']
+[GET https://wordpress.org/support/plugin/optinmonster/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/great-customer-support-401/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/great-support-6783/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/optinmonster-support-is-great/] status=200 content-type=text/html; charset=UTF-8
+  optinmonster: reviews=823 stars_5_to_1=[659, 19, 5, 7, 133] on_page=30 pages=28 dates_read=['2026-11-23', '2026-11-04', '2026-10-21']
+[GET https://wordpress.org/support/plugin/sg-cachepress/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/aggressive-unnecessary/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/works-without-issues-14/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/broken-733/] status=200 content-type=text/html; charset=UTF-8
+  sg-cachepress: reviews=643 stars_5_to_1=[463, 26, 35, 27, 92] on_page=30 pages=22 dates_read=['2026-12-28', '2026-12-01', '2026-10-14']
+[GET https://wordpress.org/support/plugin/google-listings-and-ads/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/solid-merchant-center-feed-and-a-team-that-listens/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/this-is-just-a-very-sloppy-craftsmenship/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/frustrating-experience-5/] status=200 content-type=text/html; charset=UTF-8
+  google-listings-and-ads: reviews=272 stars_5_to_1=[97, 8, 17, 15, 135] on_page=30 pages=10 dates_read=['2026-12-17', '2026-12-15', '2026-12-14']
+[GET https://wordpress.org/support/plugin/woocommerce-payments/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/helpful-support-transaction-checked-and-explained/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/incredible-customer-service-24/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/excellent-support-and-quick-resolution-4/] status=200 content-type=text/html; charset=UTF-8
+  woocommerce-payments: reviews=185 stars_5_to_1=[108, 5, 5, 5, 62] on_page=30 pages=7 dates_read=['2026-12-10', '2026-12-05', '2026-11-16']
+[GET https://wordpress.org/support/plugin/cloudflare/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/nothing-works-83/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/please-update-152/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/powerful-integration-unfortunately-abandoned-by-cloudf] status=200 content-type=text/html; charset=UTF-8
+  cloudflare: reviews=181 stars_5_to_1=[95, 13, 10, 10, 53] on_page=30 pages=7 dates_read=['2026-10-01', '2026-04-09', '2025-08-07']
+[GET https://wordpress.org/support/plugin/woocommerce-square/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/the-worst-plugin-ever-move-to-stripe/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/no-longer-works-zero-support/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/works-well-with-caveats/] status=200 content-type=text/html; charset=UTF-8
+  woocommerce-square: reviews=121 stars_5_to_1=[26, 4, 6, 3, 82] on_page=30 pages=5 dates_read=['2026-04-21', '2026-04-07', '2026-02-03']
+[GET https://wordpress.org/support/plugin/constant-contact-forms/reviews/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/truly-bad-2/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/doesnt-stay-connected-2/] status=200 content-type=text/html; charset=UTF-8
+[GET https://wordpress.org/support/topic/such-a-mess-poor-quality/] status=200 content-type=text/html; charset=UTF-8
+  constant-contact-forms: reviews=107 stars_5_to_1=[30, 3, 12, 16, 46] on_page=30 pages=4 dates_read=['2026-10-12', '2026-09-23', '2026-09-17']
+in total: plugins=30 reviews=109529 listed_with_star_filter=38602 stars_1_to_5=[6679, 1197, 1342, 3255, 97056]
+reviews opened: 90; with text: 89; in English: 80
 
 ===== Paging =====
 [GET https://wordpress.org/support/plugin/woocommerce/reviews/] status=200 content-type=text/html; charset=UTF-8
@@ -85,9 +175,9 @@ page 1: 30 reviews; page 2: 30; on both: 0; filter=1 gives stars [1]
 
 ===== Sample review (no user fields) =====
 {
-  "url": "https://wordpress.org/support/topic/a-construction-solution-that-simplifies-things/",
-  "title": "A construction solution that simplifies things.",
-  "rating": 5,
-  "date": "2026-12-23",
-  "text": "A construction solution that simplifies things."
+  "url": "https://wordpress.org/support/topic/heavy-for-a-small-store-and-no-flexibility-on-refunds/",
+  "title": "Heavy for a small store, and no flexibility on refunds",
+  "rating": 2,
+  "date": "2026-12-29",
+  "text": "We used Elementor Pro to build our WooCommerce store. It got the pages up quickly, but it added a lot of page weight and the layouts kept breaking during updates, so a little under three months in we rebuilt the site without it. The yearly license had about nine and a half months left, and support declined even a partial refund because we were past the 30-day window. Fine for quick mockups, but if speed and stability matter for your store, test it carefully before you buy the yearly plan."
 }

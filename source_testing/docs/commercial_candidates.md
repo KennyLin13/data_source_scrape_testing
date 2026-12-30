@@ -14,8 +14,8 @@ A free source had to pass **all five** tests:
 | Source | Companies | Why it passes |
 |---|---|---|
 | [**REVIEWS.io**](data_retrieved.md#reviewsio) | Retail, home, supermarkets, food, delivery, travel, telecom, energy, insurance | About 263,000 reviews of 146 large companies ([how they were chosen](data_retrieved.md#reviewsio)). Its docs say store reviews work without a key |
-| [**WordPress.org plugin reviews**](data_retrieved.md#wordpressorg-plugin-reviews) | Google, PayPal, Facebook, Mailchimp, Stripe, WooCommerce | 50,811 reviews of 12 plugins, read from the web pages. No ban found |
-| [**Firefox add-on reviews**](data_retrieved.md#firefox-add-on-reviews) | PayPal Honey, Capital One, Rakuten, Norton, Grammarly, Zoom | 16,458 written reviews of 19 products. Creative Commons BY-SA: give credit, and share published adaptations under the same licence |
+| [**WordPress.org plugin reviews**](data_retrieved.md#wordpressorg-plugin-reviews) | Google, PayPal, Facebook, Mailchimp, Stripe, Square, Cloudflare, WooCommerce | 109,529 reviews of 30 plugins; 38,602 can be collected, read from the web pages. No ban found |
+| [**Firefox add-on reviews**](data_retrieved.md#firefox-add-on-reviews) | LastPass, Bitwarden, Proton, Capital One, Rakuten, Norton, Grammarly, Zoom | 34,064 written reviews of 37 products. Creative Commons BY-SA: give credit, and share published adaptations under the same licence |
 | [**Global Journeys**](new_candidates.md#global-journeys) | Trafalgar, APT, Intrepid, Viking, Princess | 10,264 tour and cruise reviews, read from the web pages. No ban found. Almost all positive |
 
 ## Did not pass
