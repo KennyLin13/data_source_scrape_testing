@@ -24,11 +24,11 @@ The training files still include some reviews from a paused source; see [step 4]
 
 ## Recommended sources
 Each one is free, needs no key or account, is in English, and has real 1–5 star reviews of well-known
-companies. Nothing in their terms or `robots.txt` forbids using them. Tested on 2026-12-23.
+companies. Nothing in their terms or `robots.txt` forbids using them. Tested on 2026-12-23; REVIEWS.io companies extended on 2026-12-29.
 
 | Source | What it covers | Size | New data | In the pipeline? |
 |---|---|---|---|---|
-| **[REVIEWS.io](https://www.reviews.io)** (main source) | **Retail:** Amazon UK, Tesco, Sainsbury's, Next, Primark, ASOS, IKEA, eBay. **Delivery:** Royal Mail, DHL. **Travel:** easyJet, TUI, Jet2holidays. **Telecom:** Vodafone, EE, BT. **Energy:** British Gas. **Insurance and roadside:** Aviva, RAC, The AA. **Banking:** Barclays, Tesco Bank | 147,194 reviews of 55 companies | Same day | **Yes**, 41 companies. 14 more are tested but not added yet |
+| **[REVIEWS.io](https://www.reviews.io)** (main source) | **Retail:** Next, Primark, Pandora, ASOS, IKEA, eBay. **Home and DIY:** Wayfair, The Range, Home Depot, Screwfix. **Supermarkets:** Tesco, Asda, Aldi, M&S. **Beauty:** Boots, Notino, Ulta. **Food:** Uber Eats, Pizza Hut, Subway. **Delivery:** Royal Mail, DHL, Evri, DPD. **Travel:** easyJet, TUI, Trainline, Jet2holidays. **Telecom:** Vodafone, EE, BT. **Energy:** British Gas. **Insurance and roadside:** esure, RAC, The AA. **Banking:** Barclays | About 263,000 reviews of 146 companies | Same day | **Yes**. 41 companies collected; 105 more are set up but not collected yet |
 | **[WordPress.org](https://wordpress.org/plugins/)** plugin reviews | **Business software:** Google Site Kit, PayPal, Facebook, Mailchimp, Stripe, WooCommerce | 50,811 reviews of 12 plugins | Same day | Not yet |
 | **[Firefox add-ons](https://addons.mozilla.org)** | **Consumer software:** PayPal Honey, Rakuten, Capital One, Norton, NordVPN, Grammarly, Zoom | 16,458 written reviews of 19 products | Same day | Not yet |
 | **[Global Journeys](https://www.globaljourneys.com/reviews)** (travel agency) | **Tours and cruises:** Trafalgar, APT, Intrepid, G Adventures, Viking, Princess | 10,264 reviews | Every few days | Not yet |
@@ -42,8 +42,10 @@ Global Journeys adds long, detailed travel reviews, but almost all are positive 
 - REVIEWS.io's terms ban collecting information about people, so names are never saved.
 - WordPress.org and Global Journeys are scraped from their web pages. WordPress.org lists about 1,470 reviews per plugin and needs one page load per review.
 - Firefox reviews are Creative Commons: give credit, and share published adaptations under the same licence.
-- Expedia's page on REVIEWS.io is left out: 192 of its newest 200 reviews look like adverts.
-- Reviews of physical products, hotels and airlines are still thin.
+- **How the 105 new REVIEWS.io companies were chosen:** well-known brands with at least 150 reviews, a review in 2026, and at most 5 fakes in the newest 100. The fake count is a text search, so it is approximate.
+- **Left out for too many fakes:** Amazon UK, Walmart, Best Buy, Etsy, Expedia, Santander, Capital One, Coinbase, Aviva and Tesco Bank, among others.
+- The collector takes at most 1,000 reviews per company and run, so the 105 companies would add up to about 66,000.
+- Reviews of physical products, hotels, airlines and banks are still thin.
 
 How each was tested, what was rejected, and paid options: [commercial source candidates](source_testing/docs/commercial_candidates.md).
 
@@ -106,7 +108,8 @@ The trial model was a one-off check and is not in this repo.
 ## Limits
 - Star shares in the training files do not show how satisfied customers are.
 - REVIEWS.io has very few neutral reviews (358) and no product reviews.
-- Some people pick stars that don't match their words, and new kinds of spam can get past the filter.
+- Some people pick stars that don't match their words.
+- Some fake reviews get past the filter: vague praise such as "thankful for the team's consistent support", with no advert wording. The filter should be improved before the 105 new companies are loaded.
 - Names written inside a review are not removed.
 - Everything was collected in one evening, so reliability over weeks is not proven yet.
 

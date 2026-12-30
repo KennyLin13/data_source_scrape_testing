@@ -15,7 +15,8 @@ Probe: [`probes/reviews_io.py`](../probes/reviews_io.py) · Raw output: [`result
 ### Verified
 - **No key needed.** The [docs](https://developer.reviews.io/reference/899f58c2c4431ec1000ec59a38b2916b.md) say `type=store_review` "will work without an apikey"; `robots.txt` allows it
 - **Terms**: no scraping or non-commercial clause found. They do ban anything that "harvests or otherwise collects information about others without their express consent", so names and user IDs are dropped
-- **Volume**: 127,158 reviews of 47 companies: the 41 already in the collector (117,612) and 6 new ones (9,546). A second round added [8 more companies](new_candidates.md#more-companies-on-reviewsio) (20,036), for 147,194 in total
+- **Volume**: 127,158 reviews of 47 companies: the 41 already in the collector (117,612) and 6 new ones (9,546). A second round added [8 more companies](new_candidates.md#more-companies-on-reviewsio) (20,036)
+- **Extended on 2026-12-29**: 679 listings of well-known brands, plus the 14 tested earlier, were checked. 105 passed (at least 150 reviews, a review in 2026, at most 5 fakes in the newest 100) and are in the [collector's config](../../data_ingestion/config/ingestion.toml), not collected yet. They hold 145,279 reviews (stars 1–5: 79,630 / 4,416 / 3,149 / 10,524 / 47,560), so the 146 companies have about 263,000. Amazon UK, Aviva and Tesco Bank from the earlier rounds were left out for fakes
 
   | Area | Reviews by company |
   |---|---|

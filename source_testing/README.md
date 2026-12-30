@@ -11,7 +11,7 @@ and have nothing in its terms or `robots.txt` that forbids using it. All tests a
 
 | Role | Source | Why | New data | Details |
 |---|---|---|---|---|
-| **Main: services of large companies** | **REVIEWS.io** | 147,194 reviews of 55 companies in retail, supermarkets, delivery, travel, telecom, energy, insurance and banking. 1–5 stars, no key. Already in the pipeline (41 companies). | **Continuous**: newest review same day | [reviews.io](docs/data_retrieved.md#reviewsio) |
+| **Main: services of large companies** | **REVIEWS.io** | About 263,000 reviews of 146 companies in retail, home, supermarkets, food, delivery, travel, telecom, energy and insurance. 1–5 stars, no key. Set up in the pipeline (41 companies collected so far). | **Continuous**: newest review same day | [reviews.io](docs/data_retrieved.md#reviewsio) |
 | **Business software** | **WordPress.org plugin reviews** | 50,811 reviews of 12 plugins from Google, PayPal, Facebook, Mailchimp, Stripe and others. 1–5 stars, read from the web pages. | **Continuous**: newest review same day | [wordpress](docs/data_retrieved.md#wordpressorg-plugin-reviews) |
 | **Tours and cruises** | **Global Journeys** | 10,264 reviews of operators such as Trafalgar, APT, Intrepid, Viking and Princess. 1–5 stars but almost all positive, read from the web pages. | **Every few days**: newest review 9 days old when tested | [global journeys](docs/new_candidates.md#global-journeys) |
 | **Consumer software** | **Firefox add-on reviews** | 16,458 written reviews of 19 products from PayPal, Capital One, Rakuten, Norton, Grammarly, Zoom and others. 1–5 stars, no key. | **Continuous**: newest review same day | [firefox](docs/data_retrieved.md#firefox-add-on-reviews) |
@@ -49,7 +49,7 @@ python -m probes.run_all okendo feefo # selected probes
 
 | Source | Evidence | Covers | Result | Permission | Verdict |
 |---|---|---|---|---|---|
-| [**REVIEWS.io**](docs/data_retrieved.md#reviewsio) | ✅ | Large companies, mostly services | 147,194 reviews of 55 companies | Docs: store reviews work without a key; terms ban collecting information about people, so names are dropped | **Recommended, main source** |
+| [**REVIEWS.io**](docs/data_retrieved.md#reviewsio) | ✅ | Large companies, mostly services | About 263,000 reviews of 146 companies | Docs: store reviews work without a key; terms ban collecting information about people, so names are dropped | **Recommended, main source** |
 | [**WordPress.org plugins**](docs/data_retrieved.md#wordpressorg-plugin-reviews) | ✅ | Business software | 50,811 reviews of 12 plugins | No ban found; `robots.txt` allows it | **Recommended** |
 | [**Firefox add-ons**](docs/data_retrieved.md#firefox-add-on-reviews) | ✅ | Software, online shopping, security | 16,458 written reviews of 19 products | Creative Commons BY-SA | **Recommended** |
 | [**Global Journeys**](docs/new_candidates.md#global-journeys) | ✅ | Tours and cruises | 10,264 reviews | No ban found; `robots.txt` allows it | **Recommended** |

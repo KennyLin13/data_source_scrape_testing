@@ -37,7 +37,7 @@ def main():
     section("Companies: all in the collector's config, then new ones")
     known = {k: v["category"] for k, v in tomllib.loads(CONFIG.read_text())["businesses"]["reviews_io"].items()}
     totals, sample = {}, None
-    for group, stores in (("configured", known), ("new", NEW)):
+    for group, stores in (("configured", known), ("new", {k: v for k, v in NEW.items() if k not in known})):
         count, stars_all, read, text, english = 0, [0] * 5, 0, 0, 0
         for store, category in stores.items():
             time.sleep(1)

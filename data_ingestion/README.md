@@ -5,7 +5,7 @@ Collects raw reviews from any source that is plugged in.
 | Source | What it holds | Businesses | Collection |
 |---|---|---|---|
 | Okendo | Product reviews of consumer brands | 42 | **Off** |
-| REVIEWS.io | Service reviews of large companies: delivery, telecom, energy, travel, retail | 41 | On |
+| REVIEWS.io | Service reviews of large companies: retail, home, supermarkets, food, delivery, travel, telecom, energy | 146 (41 collected so far) | On |
 | Feefo | Service and product reviews: travel, insurance, health, cars | 10 | **Paused** |
 
 **Why two sources are off** (since 2026-12-23, `enabled = false` in the config):

@@ -1,7 +1,8 @@
 # Second round of testing
 
 Tested on 2026-12-23. Both sources in the first table were added to the
-recommended list on 2026-12-24. Neither is in the pipeline yet.
+recommended list on 2026-12-24. On 2026-12-29 seven of the eight companies were added to the collector's config;
+Amazon UK was left out because 9 of its newest 100 reviews looked fake. Global Journeys is not in the pipeline.
 About 300 sites were looked at in physical products, travel, company services, and apps and media.
 Many were dropped early, as soon as their terms showed a ban or the site blocked automated visits.
 
